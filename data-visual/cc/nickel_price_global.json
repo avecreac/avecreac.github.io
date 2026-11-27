@@ -1,0 +1,21 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Global nickel price, monthly, IMF via FRED.",
+  "title": {
+    "text": "Nickel prices spiked in 2022, then settled back",
+    "subtitle": "Global price of nickel, USD per metric ton, monthly average | Source: IMF via FRED",
+    "anchor": "start"
+  },
+  "width": 600,
+  "height": 350,
+  "data": {"url": "nickel_price_global.csv"},
+  "mark": {"type": "line", "color": "#4269d0", "strokeWidth": 2},
+  "encoding": {
+    "x": {"field": "observation_date", "type": "temporal", "title": null},
+    "y": {"field": "PNICKUSDM", "type": "quantitative", "title": "USD per metric ton", "axis": {"format": ",.0f"}},
+    "tooltip": [
+      {"field": "observation_date", "type": "temporal", "title": "Month", "format": "%b %Y"},
+      {"field": "PNICKUSDM", "type": "quantitative", "title": "USD per tonne", "format": ",.0f"}
+    ]
+  }
+}

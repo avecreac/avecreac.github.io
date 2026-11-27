@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Where Indonesia's nickel exports go",
+    "subtitle": [
+      "Nickel exports by destination, 2015-2024, USD billions.",
+      "China became the dominant destination from 2022."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 600,
+  "height": 380,
+  "data": {"url": "nickel_by_destination.csv"},
+  "transform": [
+    {"joinaggregate": [{"op": "sum", "field": "value_usd_bn", "as": "year_total"}], "groupby": ["year"]},
+    {"calculate": "datum.year_total > 0 ? datum.value_usd_bn / datum.year_total * 100 : 0", "as": "share_pct"}
+  ],
+  "mark": {"type": "bar", "cornerRadiusTopLeft": 2, "cornerRadiusTopRight": 2},
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": null, "axis": {"labelAngle": 0}},
+    "y": {"field": "value_usd_bn", "type": "quantitative", "title": "USD billions"},
+    "color": {
+      "field": "partner",
+      "type": "nominal",
+      "title": "Destination",
+      "scale": {
+        "domain": ["China", "Japan", "Republic of Korea", "Taiwan", "Singapore", "Other Asia", "Outside Asia"],
+        "range": ["#d1495b", "#edae49", "#00798c", "#66a182", "#2e4057", "#b8b8b8", "#8d6a9f"]
+      }
+    },
+    "order": {"field": "partner", "type": "nominal", "sort": "descending"},
+    "tooltip": [
+      {"field": "year", "title": "Year", "format": "d"},
+      {"field": "partner", "title": "Destination"},
+      {"field": "value_usd_bn", "title": "USD billions", "format": ".2f"},
+      {"field": "share_pct", "title": "Share of year (%)", "format": ".0f"}
+    ]
+  }
+}

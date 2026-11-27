@@ -1,0 +1,143 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Grid coal sits mostly on Java; captive coal is concentrated in Sulawesi and Maluku",
+    "subtitle": [
+      "Coal power plants (operating and planned), sized by capacity. Faded circles = under construction, permitted, pre-permit or announced.",
+      "Source: Global Energy Monitor, Global Coal Plant Tracker, July 2026."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 780,
+  "height": 360,
+  "projection": {
+    "type": "mercator",
+    "scale": 900,
+    "center": [
+      118,
+      -2.5
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2/data/world-110m.json",
+        "format": {
+          "type": "topojson",
+          "feature": "countries"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e8e8e2",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "indonesia_coal_units.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "latitude": "number",
+            "longitude": "number",
+            "capacity_mw": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "indexof(['operating','construction','permitted','pre-permit','announced'], datum.status) >= 0"
+        },
+        {
+          "calculate": "isValid(datum.captive) && datum.captive !== '' ? 'Captive' : 'Grid (non-captive)'",
+          "as": "plant_type"
+        },
+        {
+          "calculate": "datum.status === 'operating' ? 'Operating' : 'Planned'",
+          "as": "stage"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "title": "Capacity (MW)",
+          "scale": {
+            "range": [
+              20,
+              1100
+            ]
+          },
+          "legend": {
+            "values": [
+              500,
+              2000,
+              4000
+            ]
+          }
+        },
+        "color": {
+          "field": "plant_type",
+          "type": "nominal",
+          "title": "Plant type",
+          "scale": {
+            "domain": [
+              "Grid (non-captive)",
+              "Captive"
+            ],
+            "range": [
+              "#4269d0",
+              "#ff725c"
+            ]
+          }
+        },
+        "opacity": {
+          "field": "stage",
+          "type": "nominal",
+          "title": "Status",
+          "sort": [
+            "Operating",
+            "Planned"
+          ],
+          "scale": {
+            "domain": [
+              "Operating",
+              "Planned"
+            ],
+            "range": [
+              0.85,
+              0.35
+            ]
+          }
+        },
+        "order": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "sort": "descending"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

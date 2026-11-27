@@ -1,0 +1,30 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Indonesia: tax revenue by type, 2015-2024 (IDR billions)",
+  "data": {"url": "tax_composition.csv"},
+  "width": 800,
+  "height": 350,
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {"labelAngle": 0}
+    },
+    "xOffset": {"field": "category"},
+    "y": {"field": "revenue_idr_bn", "type": "quantitative", "title": "IDR billions"},
+    "color": {
+      "field": "category",
+      "type": "nominal",
+      "title": "Tax type",
+      "sort": ["Income & profits", "Goods & services", "Social security", "Other taxes", "Property"]
+    },
+    "tooltip": [
+      {"field": "category", "title": "Tax type"},
+      {"field": "year", "title": "Year"},
+      {"field": "revenue_idr_bn", "title": "IDR billions", "format": ","},
+      {"field": "share_pct", "title": "Share of total (%)"}
+    ]
+  }
+}

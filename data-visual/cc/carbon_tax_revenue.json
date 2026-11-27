@@ -1,0 +1,200 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Today's carbon tax floor would raise a small fraction of the electricity subsidy",
+    "subtitle": [
+      "Potential annual revenue if all coal-plant CO2 were taxed, Rp trillion. Dashed line = 2025 electricity subsidy.",
+      "Emissions: Global Energy Monitor estimates, operating Indonesian coal units, July 2026."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 600,
+  "height": 380,
+  "layer": [
+    {
+      "data": {
+        "url": "indonesia_coal_units.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "annual_co2_mt": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.status === 'operating'"
+        },
+        {
+          "calculate": "isValid(datum.captive) && datum.captive !== '' ? ['Grid + captive coal'] : ['Grid coal only', 'Grid + captive coal']",
+          "as": "coverage"
+        },
+        {
+          "flatten": [
+            "coverage"
+          ]
+        },
+        {
+          "calculate": "[30000, 80000, 400000, 800000]",
+          "as": "rate"
+        },
+        {
+          "flatten": [
+            "rate"
+          ]
+        },
+        {
+          "calculate": "datum.annual_co2_mt * 1000000 * datum.rate / 1000000000000",
+          "as": "revenue_tn"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "revenue_tn",
+              "as": "revenue_idr_tn"
+            },
+            {
+              "op": "sum",
+              "field": "annual_co2_mt",
+              "as": "emissions_mt"
+            }
+          ],
+          "groupby": [
+            "coverage",
+            "rate"
+          ]
+        },
+        {
+          "calculate": "datum.rate === 30000 ? 'A. Minimum (Rp30k)' : datum.rate === 80000 ? 'B. Low (Rp80k)' : datum.rate === 400000 ? 'C. Medium (Rp400k)' : 'D. High (Rp800k)'",
+          "as": "scenario"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "scenario",
+          "type": "nominal",
+          "title": "Carbon tax rate scenario (Rp per tCO2e)",
+          "axis": {
+            "labelAngle": 0
+          },
+          "sort": [
+            "A. Minimum (Rp30k)",
+            "B. Low (Rp80k)",
+            "C. Medium (Rp400k)",
+            "D. High (Rp800k)"
+          ]
+        },
+        "xOffset": {
+          "field": "coverage",
+          "sort": [
+            "Grid coal only",
+            "Grid + captive coal"
+          ]
+        },
+        "y": {
+          "field": "revenue_idr_tn",
+          "type": "quantitative",
+          "title": "Rp trillion per year"
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "cornerRadiusTopLeft": 2,
+            "cornerRadiusTopRight": 2
+          },
+          "encoding": {
+            "color": {
+              "field": "coverage",
+              "type": "nominal",
+              "title": "Plants covered",
+              "scale": {
+                "domain": [
+                  "Grid coal only",
+                  "Grid + captive coal"
+                ],
+                "scheme": "observable10"
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "dy": -6,
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "text": {
+              "field": "revenue_idr_tn",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "subsidy": 87.7
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "color": "#555555"
+      },
+      "encoding": {
+        "y": {
+          "field": "subsidy",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "subsidy": 87.7,
+            "label": "Electricity subsidy, 2025: Rp87.7 trillion"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 4,
+        "dy": -4,
+        "x": 0,
+        "fontSize": 11,
+        "color": "#555555"
+      },
+      "encoding": {
+        "y": {
+          "field": "subsidy",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

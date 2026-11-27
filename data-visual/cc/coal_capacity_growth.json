@@ -1,0 +1,205 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Captive coal capacity has grown nearly eightfold since 2015; grid coal less than doubled",
+    "subtitle": [
+      "Cumulative capacity of currently operating Indonesian coal units, by start year, GW.",
+      "Source: Global Energy Monitor, Global Coal Plant Tracker, July 2026."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 620,
+  "height": 360,
+  "data": {
+    "url": "indonesia_coal_units.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "capacity_mw": "number",
+        "start_year": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.status === 'operating' && isValid(datum.start_year)"
+    },
+    {
+      "calculate": "isValid(datum.captive) && datum.captive !== '' ? 'Captive' : 'Grid (non-captive)'",
+      "as": "plant_type"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "capacity_mw",
+          "as": "mw"
+        }
+      ],
+      "groupby": [
+        "start_year",
+        "plant_type"
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "sum",
+          "field": "mw",
+          "as": "cum_mw"
+        }
+      ],
+      "sort": [
+        {
+          "field": "start_year"
+        }
+      ],
+      "groupby": [
+        "plant_type"
+      ],
+      "frame": [
+        null,
+        0
+      ]
+    },
+    {
+      "calculate": "datum.cum_mw / 1000",
+      "as": "cum_gw"
+    },
+    {
+      "filter": "datum.start_year >= 2005"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "start_year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2005,
+          2030
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          2005,
+          2010,
+          2015,
+          2020,
+          2025
+        ],
+        "format": "d",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "cum_gw",
+      "type": "quantitative",
+      "title": "GW of operating coal capacity (cumulative)"
+    },
+    "color": {
+      "field": "plant_type",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "domain": [
+          "Grid (non-captive)",
+          "Captive"
+        ],
+        "range": [
+          "#4269d0",
+          "#ff725c"
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "step-after",
+        "strokeWidth": 3
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.start_year === 2025"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.start_year === 2025"
+        },
+        {
+          "calculate": "datum.plant_type + ': ' + format(datum.cum_gw, '.1f') + ' GW'",
+          "as": "end_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "end_label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.start_year === 2015 && datum.plant_type === 'Captive'"
+        },
+        {
+          "calculate": "'2015: ' + format(datum.cum_gw, '.1f') + ' GW'",
+          "as": "start_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -8,
+        "dy": -10,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "start_label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.start_year === 2015 && datum.plant_type === 'Captive'"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
