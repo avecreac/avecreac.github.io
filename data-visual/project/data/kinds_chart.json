@@ -1,0 +1,454 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Stacked columns of the share of all workers in each of seven types of work, 2018 to 2025, for Indonesia or a chosen province. Employees and employers with permanent workers are formal; five other types count as informal. A line below shows the total informal share, with a shaded band for 2020.",
+  "title": {
+    "text": "What kinds of work do people do?",
+    "subtitle": [
+      "Share of all workers by type of work (BPS status in main job), 2018 to 2025. Blue is formal work; red shades are informal.",
+      "The line below adds up the five informal types. Choose a province on the right."
+    ],
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "fontSize": 13,
+    "anchor": "start",
+    "offset": 22
+  },
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "data": {
+    "name": "kdata"
+  },
+  "transform": [
+    {
+      "calculate": "datum.informal ? 'Informal' : 'Formal'",
+      "as": "kind"
+    },
+    {
+      "stack": "share",
+      "groupby": [
+        "year"
+      ],
+      "sort": [
+        {
+          "field": "ord",
+          "order": "ascending"
+        }
+      ],
+      "as": [
+        "y0",
+        "y1"
+      ],
+      "offset": "zero"
+    },
+    {
+      "calculate": "(datum.y0 + datum.y1) / 2",
+      "as": "mid"
+    }
+  ],
+  "vconcat": [
+    {
+      "width": 650,
+      "height": 270,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.year == 2020"
+            },
+            {
+              "window": [
+                {
+                  "op": "row_number",
+                  "as": "rn"
+                }
+              ]
+            },
+            {
+              "filter": "datum.rn == 1"
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "color": "#EFEFEF"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": {
+              "value": 0
+            },
+            "y2": {
+              "value": 270
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year == 2020"
+            },
+            {
+              "window": [
+                {
+                  "op": "row_number",
+                  "as": "rn"
+                }
+              ]
+            },
+            {
+              "filter": "datum.rn == 1"
+            },
+            {
+              "calculate": "'COVID-19 year'",
+              "as": "t"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "baseline": "bottom",
+            "dy": -4,
+            "fontSize": 10,
+            "color": "#666666"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": {
+              "value": 0
+            },
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "stroke": "white",
+            "strokeWidth": 0.6,
+            "width": {
+              "band": 0.78
+            }
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": null,
+              "axis": {
+                "labels": false,
+                "ticks": false
+              }
+            },
+            "y": {
+              "field": "y0",
+              "type": "quantitative",
+              "title": "Share of all workers (%)",
+              "scale": {
+                "domain": [
+                  0,
+                  100
+                ]
+              },
+              "axis": {
+                "values": [
+                  0,
+                  25,
+                  50,
+                  75,
+                  100
+                ]
+              }
+            },
+            "y2": {
+              "field": "y1"
+            },
+            "color": {
+              "field": "status",
+              "type": "nominal",
+              "title": null,
+              "sort": [
+                "Employee",
+                "Employer (permanent workers)",
+                "Own-account worker",
+                "Own-account, temporary/unpaid helpers",
+                "Casual worker, non-agriculture",
+                "Casual worker, agriculture",
+                "Unpaid family worker"
+              ],
+              "scale": {
+                "domain": [
+                  "Employee",
+                  "Employer (permanent workers)",
+                  "Own-account worker",
+                  "Own-account, temporary/unpaid helpers",
+                  "Casual worker, non-agriculture",
+                  "Casual worker, agriculture",
+                  "Unpaid family worker"
+                ],
+                "range": [
+                  "#005AB5",
+                  "#80ADDA",
+                  "#DC3220",
+                  "#E97F6C",
+                  "#F2B1A5",
+                  "#F7D2CB",
+                  "#8F2316"
+                ]
+              },
+              "legend": {
+                "orient": "bottom",
+                "columns": 3,
+                "labelFontSize": 10,
+                "symbolType": "square",
+                "labelLimit": 300
+              }
+            },
+            "tooltip": [
+              {
+                "field": "status",
+                "title": "Type of work"
+              },
+              {
+                "field": "kind",
+                "title": "Counts as"
+              },
+              {
+                "field": "year",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "share",
+                "title": "Share of workers (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "workers_m",
+                "title": "Workers (million)",
+                "format": ".2f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.share >= 6"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "fontSize": 10,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": {
+              "field": "mid",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "share",
+              "type": "quantitative",
+              "format": ".0f"
+            },
+            "color": {
+              "condition": {
+                "test": "indexof([\"Employer (permanent workers)\", \"Own-account, temporary/unpaid helpers\", \"Casual worker, non-agriculture\", \"Casual worker, agriculture\"], datum.status) >= 0",
+                "value": "#222222"
+              },
+              "value": "#FFFFFF"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 650,
+      "height": 110,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.year == 2020"
+            },
+            {
+              "window": [
+                {
+                  "op": "row_number",
+                  "as": "rn"
+                }
+              ]
+            },
+            {
+              "filter": "datum.rn == 1"
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "color": "#EFEFEF"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal"
+            },
+            "y": {
+              "value": 0
+            },
+            "y2": {
+              "value": 110
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.informal"
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "sum",
+                  "field": "share",
+                  "as": "inf_total"
+                }
+              ],
+              "groupby": [
+                "year"
+              ]
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "count",
+                  "as": "n_years"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "op": "rank",
+                  "as": "rk"
+                }
+              ],
+              "sort": [
+                {
+                  "field": "inf_total",
+                  "order": "descending"
+                }
+              ]
+            }
+          ],
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "ordinal",
+              "title": null,
+              "axis": {
+                "labelAngle": 0
+              }
+            },
+            "y": {
+              "field": "inf_total",
+              "type": "quantitative",
+              "title": "Informal total (%)",
+              "scale": {
+                "zero": false,
+                "padding": 14
+              },
+              "axis": {
+                "tickCount": 3
+              }
+            }
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "line",
+                "color": "#DC3220",
+                "strokeWidth": 2.5,
+                "interpolate": "monotone"
+              }
+            },
+            {
+              "mark": {
+                "type": "circle",
+                "color": "#DC3220",
+                "size": 60,
+                "opacity": 1
+              },
+              "encoding": {
+                "tooltip": [
+                  {
+                    "field": "year",
+                    "title": "Year",
+                    "format": "d"
+                  },
+                  {
+                    "field": "inf_total",
+                    "title": "Informal total (%)",
+                    "format": ".1f"
+                  }
+                ]
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "dy": -11,
+                "fontSize": 10,
+                "color": "#222222"
+              },
+              "encoding": {
+                "text": {
+                  "field": "inf_total",
+                  "type": "quantitative",
+                  "format": ".1f"
+                }
+              }
+            },
+            {
+              "transform": [
+                {
+                  "filter": "datum.rk == 1 && datum.n_years >= 4"
+                }
+              ],
+              "mark": {
+                "type": "text",
+                "dy": -25,
+                "fontSize": 10,
+                "fontWeight": "bold",
+                "color": "#DC3220"
+              },
+              "encoding": {
+                "text": {
+                  "value": "Peak"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "x": "shared"
+    }
+  }
+}

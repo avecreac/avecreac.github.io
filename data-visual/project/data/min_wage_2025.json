@@ -1,0 +1,154 @@
+[
+ {
+  "province": "ACEH",
+  "min_wage_million": 3.686
+ },
+ {
+  "province": "SUMATERA UTARA",
+  "min_wage_million": 2.993
+ },
+ {
+  "province": "SUMATERA BARAT",
+  "min_wage_million": 2.994
+ },
+ {
+  "province": "RIAU",
+  "min_wage_million": 3.509
+ },
+ {
+  "province": "JAMBI",
+  "min_wage_million": 3.235
+ },
+ {
+  "province": "SUMATERA SELATAN",
+  "min_wage_million": 3.682
+ },
+ {
+  "province": "BENGKULU",
+  "min_wage_million": 2.67
+ },
+ {
+  "province": "LAMPUNG",
+  "min_wage_million": 2.893
+ },
+ {
+  "province": "KEP. BANGKA BELITUNG",
+  "min_wage_million": 3.877
+ },
+ {
+  "province": "KEP. RIAU",
+  "min_wage_million": 3.624
+ },
+ {
+  "province": "DKI JAKARTA",
+  "min_wage_million": 5.397
+ },
+ {
+  "province": "JAWA BARAT",
+  "min_wage_million": 2.191
+ },
+ {
+  "province": "JAWA TENGAH",
+  "min_wage_million": 2.169
+ },
+ {
+  "province": "DI YOGYAKARTA",
+  "min_wage_million": 2.264
+ },
+ {
+  "province": "JAWA TIMUR",
+  "min_wage_million": 2.306
+ },
+ {
+  "province": "BANTEN",
+  "min_wage_million": 2.905
+ },
+ {
+  "province": "BALI",
+  "min_wage_million": 2.997
+ },
+ {
+  "province": "NUSA TENGGARA BARAT",
+  "min_wage_million": 2.603
+ },
+ {
+  "province": "NUSA TENGGARA TIMUR",
+  "min_wage_million": 2.329
+ },
+ {
+  "province": "KALIMANTAN BARAT",
+  "min_wage_million": 2.878
+ },
+ {
+  "province": "KALIMANTAN TENGAH",
+  "min_wage_million": 3.474
+ },
+ {
+  "province": "KALIMANTAN SELATAN",
+  "min_wage_million": 3.496
+ },
+ {
+  "province": "KALIMANTAN TIMUR",
+  "min_wage_million": 3.579
+ },
+ {
+  "province": "KALIMANTAN UTARA",
+  "min_wage_million": 3.58
+ },
+ {
+  "province": "SULAWESI UTARA",
+  "min_wage_million": 3.775
+ },
+ {
+  "province": "SULAWESI TENGAH",
+  "min_wage_million": 2.915
+ },
+ {
+  "province": "SULAWESI SELATAN",
+  "min_wage_million": 3.658
+ },
+ {
+  "province": "SULAWESI TENGGARA",
+  "min_wage_million": 3.074
+ },
+ {
+  "province": "SULAWESI BARAT",
+  "min_wage_million": 3.104
+ },
+ {
+  "province": "GORONTALO",
+  "min_wage_million": 3.222
+ },
+ {
+  "province": "MALUKU",
+  "min_wage_million": 3.142
+ },
+ {
+  "province": "MALUKU UTARA",
+  "min_wage_million": 3.408
+ },
+ {
+  "province": "PAPUA",
+  "min_wage_million": 4.286
+ },
+ {
+  "province": "PAPUA BARAT",
+  "min_wage_million": 3.615
+ },
+ {
+  "province": "PAPUA BARAT DAYA",
+  "min_wage_million": 3.614
+ },
+ {
+  "province": "PAPUA SELATAN",
+  "min_wage_million": 4.286
+ },
+ {
+  "province": "PAPUA TENGAH",
+  "min_wage_million": 4.286
+ },
+ {
+  "province": "PAPUA PEGUNUNGAN",
+  "min_wage_million": 4.286
+ }
+]

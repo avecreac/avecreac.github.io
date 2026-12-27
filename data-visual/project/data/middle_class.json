@@ -1,0 +1,38 @@
+[
+ {
+  "year": 2019,
+  "middle_class_m": 57.33,
+  "share_pct": 21.45,
+  "source": "BPS"
+ },
+ {
+  "year": 2021,
+  "middle_class_m": 53.83,
+  "share_pct": 19.82,
+  "source": "BPS"
+ },
+ {
+  "year": 2022,
+  "middle_class_m": 49.51,
+  "share_pct": null,
+  "source": "BPS"
+ },
+ {
+  "year": 2023,
+  "middle_class_m": 48.27,
+  "share_pct": null,
+  "source": "BPS"
+ },
+ {
+  "year": 2024,
+  "middle_class_m": 47.85,
+  "share_pct": 17.13,
+  "source": "BPS"
+ },
+ {
+  "year": 2025,
+  "middle_class_m": 46.7,
+  "share_pct": 16.6,
+  "source": "Mandiri Institute (2025 BPS survey)"
+ }
+]
