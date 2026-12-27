@@ -1,0 +1,295 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Proportional symbol map of Indonesia's provinces. Each circle is sized by the number of informal workers in the province and coloured by the informal share of workers. The largest circles are in Java, while the darkest circles are in the east.",
+  "title": {
+    "text": "How common is informality, and how many workers does it involve?",
+    "subtitle": [
+      "Circle size: number of informal workers. Colour: informal share of all workers (2025, BPS definition).",
+      "The two measures do not point to the same provinces. Hover for the numbers; use the menu to zoom in."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 10
+  },
+  "width": 860,
+  "height": 440,
+  "projection": {
+    "type": "mercator",
+    "center": {
+      "expr": "[cx, cy]"
+    },
+    "scale": {
+      "expr": "sc"
+    },
+    "translate": [
+      430.0,
+      220.0
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/indonesia-38-provinces.topo.json",
+        "format": {
+          "type": "topojson",
+          "feature": "indonesia-38-prov-topo"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#EEEEEE",
+        "stroke": "white",
+        "strokeWidth": 0.6
+      }
+    },
+    {
+      "data": {
+        "url": "data/province_centroids.json"
+      },
+      "transform": [
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/scenario_workers.json"
+            },
+            "key": "province",
+            "fields": [
+              "informal_workers",
+              "informal_share",
+              "employed"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.informal_workers / 1000000",
+          "as": "workers_m"
+        },
+        {
+          "window": [
+            {
+              "op": "rank",
+              "as": "rk"
+            }
+          ],
+          "sort": [
+            {
+              "field": "informal_workers",
+              "order": "descending"
+            }
+          ]
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "opacity": 0.85,
+            "stroke": "#7A1B10",
+            "strokeWidth": 0.6
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "size": {
+              "field": "workers_m",
+              "type": "quantitative",
+              "title": "Informal workers (millions)",
+              "scale": {
+                "type": "linear",
+                "zero": true,
+                "range": [
+                  25,
+                  1800
+                ]
+              },
+              "legend": {
+                "orient": "right",
+                "values": [
+                  1,
+                  5,
+                  10,
+                  15
+                ],
+                "format": ".0f",
+                "titleFontSize": 11,
+                "labelFontSize": 10,
+                "symbolFillColor": "#BBBBBB",
+                "titleLimit": 260,
+                "direction": "vertical"
+              }
+            },
+            "color": {
+              "field": "informal_share",
+              "type": "quantitative",
+              "title": "Informal share (%)",
+              "scale": {
+                "range": [
+                  "#FBE0DC",
+                  "#DC3220"
+                ]
+              },
+              "legend": {
+                "orient": "right",
+                "titleFontSize": 11,
+                "labelFontSize": 10,
+                "gradientLength": 110,
+                "titleLimit": 260,
+                "direction": "vertical"
+              }
+            },
+            "order": {
+              "field": "informal_workers",
+              "type": "quantitative",
+              "sort": "descending"
+            },
+            "tooltip": [
+              {
+                "field": "map_name",
+                "title": "Province"
+              },
+              {
+                "field": "workers_m",
+                "title": "Informal workers (millions)",
+                "format": ".2f"
+              },
+              {
+                "field": "informal_share",
+                "title": "Informal share (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "employed",
+                "title": "All employed people",
+                "format": ",.0f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.rk <= 5 && indexof(['JAWA BARAT','JAWA TIMUR','JAWA TENGAH','BANTEN'], datum.province) < 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": -22,
+            "fontSize": 10,
+            "fontWeight": "bold",
+            "color": "#222222"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "map_name",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.rk <= 5 && indexof(['JAWA BARAT','JAWA TIMUR'], datum.province) >= 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": 30,
+            "fontSize": 10,
+            "fontWeight": "bold",
+            "color": "#222222"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "map_name",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.rk <= 5 && indexof(['JAWA TENGAH','BANTEN'], datum.province) >= 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": 44,
+            "fontSize": 10,
+            "fontWeight": "bold",
+            "color": "#222222"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "map_name",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "params": [
+    {
+      "name": "region",
+      "value": "All Indonesia",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "All Indonesia",
+          "Sumatera",
+          "Java and Bali",
+          "Nusa Tenggara",
+          "Kalimantan",
+          "Sulawesi",
+          "Maluku and Papua"
+        ],
+        "name": "Zoom to: "
+      }
+    },
+    {
+      "name": "cx",
+      "value": 118
+    },
+    {
+      "name": "cy",
+      "value": -2.5
+    },
+    {
+      "name": "sc",
+      "value": 1040
+    }
+  ]
+}

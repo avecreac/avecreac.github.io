@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of informal employment against income per capita by province, with a year slider, an income measure selector, a checkbox to exclude the four new Papua provinces, and a fitted line.",
+  "title": "Informal employment vs. income per capita, by province",
+  "width": 560,
+  "height": 380,
+  "data": {"url": "data/informality_income_by_province.json"},
+  "params": [
+    {
+      "name": "xvar",
+      "value": "expenditure_pc_million",
+      "bind": {
+        "input": "select",
+        "options": ["expenditure_pc_million", "grdp_pc_million"],
+        "labels": ["Household spending per person", "GRDP per person"],
+        "name": "Income measure: "
+      }
+    },
+    {
+      "name": "yr",
+      "value": 2025,
+      "bind": {"input": "range", "min": 2018, "max": 2025, "step": 1, "name": "Year: "}
+    },
+    {
+      "name": "excl_new",
+      "value": false,
+      "bind": {"input": "checkbox", "name": "Exclude the four new Papua provinces: "}
+    }
+  ],
+  "transform": [
+    {"filter": "datum.year == yr"},
+    {"filter": "!excl_new || indexof(['PAPUA SELATAN','PAPUA TENGAH','PAPUA PEGUNUNGAN','PAPUA BARAT DAYA'], datum.province) < 0"},
+    {"calculate": "datum[xvar]", "as": "income"}
+  ],
+  "layer": [
+    {
+      "mark": {"type": "point", "filled": true, "size": 70, "opacity": 0.8, "color": "#DC3220"},
+      "encoding": {
+        "x": {"field": "income", "type": "quantitative", "title": "Income per person (Rp million)"},
+        "y": {"field": "informal_share", "type": "quantitative", "title": "Informal employment (% of workers)", "scale": {"zero": false}},
+        "tooltip": [
+          {"field": "province", "title": "Province"},
+          {"field": "informal_share", "title": "Informal %"},
+          {"field": "income", "title": "Income (Rp million)"}
+        ]
+      }
+    },
+    {
+      "mark": {"type": "line", "color": "#555555"},
+      "transform": [{"regression": "informal_share", "on": "income"}],
+      "encoding": {
+        "x": {"field": "income", "type": "quantitative"},
+        "y": {"field": "informal_share", "type": "quantitative"}
+      }
+    }
+  ]
+}

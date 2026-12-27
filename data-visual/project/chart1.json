@@ -1,0 +1,18 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Horizontal bar chart ranking Indonesian provinces by share of informal employment in 2025.",
+  "title": "Informal employment by province, 2025",
+  "width": 500,
+  "height": {"step": 16},
+  "data": {"url": "data/informality_income_by_province.json"},
+  "transform": [{"filter": "datum.year == 2025"}],
+  "mark": {"type": "bar", "color": "#DC3220"},
+  "encoding": {
+    "y": {"field": "province", "type": "nominal", "sort": "-x", "title": null},
+    "x": {"field": "informal_share", "type": "quantitative", "title": "Informal employment (% of workers)"},
+    "tooltip": [
+      {"field": "province", "title": "Province"},
+      {"field": "informal_share", "title": "Informal %"}
+    ]
+  }
+}

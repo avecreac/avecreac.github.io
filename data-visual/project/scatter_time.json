@@ -1,0 +1,546 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Animated bubble scatter plot of Indonesian provinces from 2018 to 2024: informal share of workers against income per person. Bubble area is the number of informal workers, colour is the region of Indonesia. A fitted line shows the overall relationship, and the provinces furthest from it are labelled.",
+  "width": 700,
+  "height": 460,
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "data": {
+    "name": "frame"
+  },
+  "params": [
+    {
+      "name": "focus",
+      "value": "None"
+    },
+    {
+      "name": "yvar",
+      "value": "informal_nonag"
+    },
+    {
+      "name": "xvar",
+      "value": "expenditure_pc_million"
+    },
+    {
+      "name": "excl_new",
+      "value": false
+    },
+    {
+      "name": "playing",
+      "value": false
+    },
+    {
+      "name": "xmin",
+      "value": 6
+    },
+    {
+      "name": "xmax",
+      "value": 20
+    },
+    {
+      "name": "ymin",
+      "value": 25
+    },
+    {
+      "name": "ymax",
+      "value": 70
+    }
+  ],
+  "transform": [
+    {
+      "filter": "!excl_new || indexof(['PAPUA SELATAN','PAPUA TENGAH','PAPUA PEGUNUNGAN','PAPUA BARAT DAYA'], datum.province) < 0"
+    },
+    {
+      "calculate": "datum[xvar]",
+      "as": "x"
+    },
+    {
+      "calculate": "datum[yvar]",
+      "as": "y"
+    },
+    {
+      "filter": "isValid(datum.x) && isValid(datum.y)"
+    },
+    {
+      "calculate": "isValid(datum.workers_m) ? datum.workers_m : 0.2",
+      "as": "wk"
+    },
+    {
+      "calculate": "datum.x * datum.y",
+      "as": "xy"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "x",
+          "as": "mx"
+        },
+        {
+          "op": "mean",
+          "field": "y",
+          "as": "my"
+        },
+        {
+          "op": "mean",
+          "field": "xy",
+          "as": "mxy"
+        },
+        {
+          "op": "variancep",
+          "field": "x",
+          "as": "vx"
+        },
+        {
+          "op": "variancep",
+          "field": "y",
+          "as": "vy"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.mxy - datum.mx * datum.my) / datum.vx",
+      "as": "slope"
+    },
+    {
+      "calculate": "datum.my - datum.slope * datum.mx",
+      "as": "icpt"
+    },
+    {
+      "calculate": "datum.icpt + datum.slope * datum.x",
+      "as": "fitted"
+    },
+    {
+      "calculate": "datum.y - datum.fitted",
+      "as": "resid"
+    },
+    {
+      "calculate": "(datum.mxy - datum.mx * datum.my) / sqrt(datum.vx * datum.vy)",
+      "as": "r"
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "rank_hi"
+        }
+      ],
+      "sort": [
+        {
+          "field": "resid",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "rank_lo"
+        }
+      ],
+      "sort": [
+        {
+          "field": "resid",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "calculate": "replace(replace(replace(replace(datum.province, 'NUSA TENGGARA', 'NT'), 'KALIMANTAN', 'KAL.'), 'SULAWESI', 'SUL.'), 'SUMATERA', 'SUM.')",
+      "as": "short_name"
+    },
+    {
+      "calculate": "yvar == 'informal_nonag' ? 'Non-farm work' : 'All work'",
+      "as": "ylabel"
+    },
+    {
+      "calculate": "xvar == 'expenditure_pc_million' ? 'Household spending per person' : 'GRDP per person'",
+      "as": "xlabel"
+    },
+    {
+      "calculate": "round(datum.year)",
+      "as": "year_r"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "quantitative",
+      "title": "Income per person (Rp million a year)",
+      "scale": {
+        "zero": false,
+        "domainMin": {
+          "expr": "xmin"
+        },
+        "domainMax": {
+          "expr": "xmax"
+        },
+        "clamp": true
+      }
+    },
+    "y": {
+      "field": "y",
+      "type": "quantitative",
+      "title": "Informal share of workers (%)",
+      "scale": {
+        "zero": false,
+        "domainMin": {
+          "expr": "ymin"
+        },
+        "domainMax": {
+          "expr": "ymax"
+        },
+        "clamp": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "color": "#555555",
+        "strokeWidth": 2,
+        "strokeDash": [
+          1,
+          0
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "fitted",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "trail"
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "line",
+            "color": "#111111",
+            "strokeWidth": 1.5,
+            "strokeDash": [
+              4,
+              3
+            ],
+            "interpolate": "monotone"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "order": {
+              "field": "year",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "circle",
+            "color": "#111111",
+            "size": 22
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.year == 2018 || datum.year == 2021 || datum.year == 2024"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": -8,
+            "fontSize": 9,
+            "color": "#111111"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "size": {
+          "field": "wk",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {
+            "type": "linear",
+            "zero": true,
+            "domain": [
+              0,
+              16
+            ],
+            "range": [
+              20,
+              900
+            ],
+            "clamp": true
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Sumatera",
+              "Jawa",
+              "Bali and Nusa Tenggara",
+              "Kalimantan",
+              "Sulawesi",
+              "Maluku and Papua"
+            ],
+            "range": [
+              "#0072B2",
+              "#D55E00",
+              "#009E73",
+              "#CC79A7",
+              "#E69F00",
+              "#56B4E9"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "columns": 3,
+            "labelFontSize": 10,
+            "symbolSize": 80,
+            "labelLimit": 200
+          }
+        },
+        "order": {
+          "field": "wk",
+          "type": "quantitative",
+          "sort": "descending"
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "year_r",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "ylabel",
+            "title": "Informality measure"
+          },
+          {
+            "field": "y",
+            "title": "Informality (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "xlabel",
+            "title": "Income measure"
+          },
+          {
+            "field": "x",
+            "title": "Income (Rp million)",
+            "format": ".1f"
+          },
+          {
+            "field": "wk",
+            "title": "Informal workers (million)",
+            "format": ".2f"
+          },
+          {
+            "field": "resid",
+            "title": "Gap to line (points)",
+            "format": "+.1f"
+          }
+        ],
+        "opacity": {
+          "condition": {
+            "test": "focus == 'None' || datum.province == focus",
+            "value": 0.82
+          },
+          "value": 0.18
+        },
+        "stroke": {
+          "condition": [
+            {
+              "param": "pin",
+              "empty": false,
+              "value": "#111111"
+            },
+            {
+              "test": "datum.province == focus",
+              "value": "#111111"
+            }
+          ],
+          "value": "white"
+        },
+        "strokeWidth": {
+          "condition": [
+            {
+              "param": "pin",
+              "empty": false,
+              "value": 2.2
+            },
+            {
+              "test": "datum.province == focus",
+              "value": 2.2
+            }
+          ],
+          "value": 0.8
+        }
+      },
+      "params": [
+        {
+          "name": "pin",
+          "select": {
+            "type": "point",
+            "fields": [
+              "province"
+            ],
+            "on": "click",
+            "clear": "dblclick"
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "!playing && (datum.rank_hi <= 3 || datum.rank_lo <= 2)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 9,
+        "fontSize": 9,
+        "color": "#222222"
+      },
+      "encoding": {
+        "text": {
+          "field": "short_name",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "or": [
+              {
+                "param": "pin",
+                "empty": false
+              },
+              "datum.province == focus"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#111111"
+      },
+      "encoding": {
+        "text": {
+          "field": "name",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rowi"
+            }
+          ],
+          "sort": [
+            {
+              "field": "resid",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rowi == 1"
+        },
+        {
+          "calculate": "round(datum.year) + ':  fitted line ' + format(datum.slope, '+.2f') + ' points per Rp1 million  |  correlation ' + format(datum.r, '.2f')",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -4
+        },
+        "text": {
+          "field": "readout",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

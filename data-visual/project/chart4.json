@@ -1,0 +1,31 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bar chart of the change in informal employment share between 2018 and 2025 for each province, in percentage points.",
+  "title": "Change in informal employment, 2018 to 2025",
+  "width": 500,
+  "height": {"step": 16},
+  "data": {"url": "data/informality_income_by_province.json"},
+  "transform": [
+    {"filter": "datum.year == 2018 || datum.year == 2025"},
+    {"pivot": "year", "value": "informal_share", "groupby": ["province"]},
+    {"calculate": "datum['2018']", "as": "share_2018"},
+    {"calculate": "datum['2025']", "as": "share_2025"},
+    {"filter": "datum.share_2018 != null && datum.share_2025 != null"},
+    {"calculate": "datum.share_2025 - datum.share_2018", "as": "change"}
+  ],
+  "mark": "bar",
+  "encoding": {
+    "y": {"field": "province", "type": "nominal", "sort": "x", "title": null},
+    "x": {"field": "change", "type": "quantitative", "title": "Change in informal share (percentage points)"},
+    "color": {
+      "condition": {"test": "datum.change < 0", "value": "#005AB5"},
+      "value": "#DC3220"
+    },
+    "tooltip": [
+      {"field": "province", "title": "Province"},
+      {"field": "share_2018", "type": "quantitative", "title": "2018 (%)"},
+      {"field": "share_2025", "type": "quantitative", "title": "2025 (%)"},
+      {"field": "change", "type": "quantitative", "title": "Change (pp)", "format": ".1f"}
+    ]
+  }
+}

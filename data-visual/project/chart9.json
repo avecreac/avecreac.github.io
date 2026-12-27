@@ -1,0 +1,393 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart comparing informal employment in a selected province with the national level, 2018 to 2025. The shaded area is the gap between them. Hover over a year to read the values.",
+  "width": 600,
+  "height": 320,
+  "padding": {
+    "top": 8,
+    "left": 10,
+    "right": 10,
+    "bottom": 10
+  },
+  "data": {
+    "url": "data/informality_income_by_province.json"
+  },
+  "params": [
+    {
+      "name": "sel",
+      "value": "ACEH",
+      "bind": {
+        "input": "select",
+        "options": [],
+        "name": "Province: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.province == sel"
+    },
+    {
+  "lookup": "year",
+  "from": {
+    "data": {
+      "url": "data/informal_employment_national.csv",
+      "format": {"type": "csv", "parse": {"year": "number", "informal_share": "number"}}
+    },
+    "key": "year",
+    "fields": ["informal_share"]
+  },
+  "as": ["national"]
+},
+    {
+      "calculate": "datum.informal_share - datum.national",
+      "as": "gap"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "informal_share",
+          "as": "peak"
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2018,
+          2025
+        ]
+      },
+      "axis": {
+        "format": "d",
+        "tickMinStep": 1,
+        "grid": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "color": "#F8D6D2",
+        "opacity": 0.95
+      },
+      "encoding": {
+        "y": {
+          "field": "informal_share",
+          "type": "quantitative",
+          "title": "Informal employment (% of workers)",
+          "scale": {
+            "domain": [
+              20,
+              100
+            ]
+          }
+        },
+        "y2": {
+          "field": "national"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#8c939b",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "y": {
+          "field": "national",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#DC3220",
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "informal_share",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "opacity": 0
+      },
+      "params": [
+        {
+          "name": "hover",
+          "value": [
+            {
+              "year": 2025
+            }
+          ],
+          "select": {
+            "type": "point",
+            "fields": [
+              "year"
+            ],
+            "nearest": true,
+            "on": "mouseover",
+            "clear": false
+          }
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "informal_share",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#555555",
+        "strokeDash": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 110,
+        "color": "#DC3220"
+      },
+      "encoding": {
+        "y": {
+          "field": "informal_share",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 110,
+        "color": "#8c939b"
+      },
+      "encoding": {
+        "y": {
+          "field": "national",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.informal_share == datum.peak"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "color": "white",
+        "stroke": "#222222",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "informal_share",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.informal_share == datum.peak"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -14,
+        "fontSize": 12,
+        "color": "#222222"
+      },
+      "encoding": {
+        "y": {
+          "field": "informal_share",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "Peak"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.year",
+          "as": "yr_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 44,
+        "font": "Georgia, serif",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -72
+        },
+        "text": {
+          "field": "yr_label",
+          "type": "quantitative",
+          "format": "d"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "datum.province + ': ' + format(datum.informal_share, '.1f') + '% informal   |   Indonesia: ' + format(datum.national, '.1f') + '%'",
+          "as": "line1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "value": 120
+        },
+        "y": {
+          "value": -70
+        },
+        "text": {
+          "field": "line1",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        },
+        {
+          "calculate": "(datum.gap >= 0 ? 'Above' : 'Below') + ' the national level by ' + format(abs(datum.gap), '.1f') + ' percentage points'",
+          "as": "line2"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 13,
+        "color": "#555555"
+      },
+      "encoding": {
+        "x": {
+          "value": 120
+        },
+        "y": {
+          "value": -48
+        },
+        "text": {
+          "field": "line2",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "year": 2020,
+            "label": "2020: COVID-19"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "color": "#555555",
+        "dy": -6,
+        "baseline": "bottom"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

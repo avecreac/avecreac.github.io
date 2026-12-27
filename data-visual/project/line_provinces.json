@@ -1,0 +1,426 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart of informal employment, 2018 to 2025, for six highlighted Indonesian provinces and the national average, with all other provinces in grey for context. A toggle switches between the level and the change since 2018.",
+  "title": {
+    "text": "Six provinces against the national average",
+    "subtitle": [
+      "Informal share of workers, 2018 to 2025. Grey lines are the other provinces; the dashed black line is Indonesia.",
+      "Use the buttons to switch between the level and the change since 2018."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 15,
+    "anchor": "start",
+    "offset": 10
+  },
+  "width": 560,
+  "height": 360,
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "params": [
+    {
+      "name": "view",
+      "value": "level"
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "url": "data/informality_income_by_province.json"
+      },
+      "transform": [
+        {
+          "filter": "indexof(['PAPUA','PAPUA BARAT','PAPUA SELATAN','PAPUA TENGAH','PAPUA PEGUNUNGAN','PAPUA BARAT DAYA'], datum.province) < 0"
+        },
+        {
+          "calculate": "datum.year == 2018 ? datum.informal_share : null",
+          "as": "b18"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "b18",
+              "as": "base18"
+            }
+          ],
+          "groupby": [
+            "province"
+          ]
+        },
+        {
+          "calculate": "view == 'level' ? datum.informal_share : datum.informal_share - datum.base18",
+          "as": "yv"
+        },
+        {
+          "calculate": "datum.province == 'SULAWESI BARAT' ? 'Sulawesi Barat' : datum.province == 'NUSA TENGGARA TIMUR' ? 'Nusa Tenggara Timur' : datum.province == 'ACEH' ? 'Aceh' : datum.province == 'JAWA BARAT' ? 'Jawa Barat' : datum.province == 'DKI JAKARTA' ? 'DKI Jakarta' : datum.province == 'KEP. RIAU' ? 'Kepulauan Riau' : datum.province",
+          "as": "label"
+        },
+        {
+          "calculate": "indexof(['SULAWESI BARAT','NUSA TENGGARA TIMUR','ACEH','JAWA BARAT','DKI JAKARTA','KEP. RIAU'], datum.province) >= 0 ? 'hi' : 'ctx'",
+          "as": "grp"
+        }
+      ],
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": "datum.grp == 'ctx'"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "color": "#CFCFCF",
+            "strokeWidth": 1,
+            "interpolate": "monotone"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "title": null,
+              "scale": {
+                "domain": [
+                  2018,
+                  2026.6
+                ]
+              },
+              "axis": {
+                "format": "d",
+                "values": [
+                  2018,
+                  2019,
+                  2020,
+                  2021,
+                  2022,
+                  2023,
+                  2024,
+                  2025
+                ]
+              }
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative",
+              "title": "Informal share (%) or change since 2018 (points)",
+              "scale": {
+                "zero": false
+              }
+            },
+            "detail": {
+              "field": "province",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.grp == 'hi'"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "strokeWidth": 3,
+            "interpolate": "monotone"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "label",
+              "type": "nominal",
+              "legend": {
+                "orient": "bottom",
+                "title": null,
+                "columns": 3,
+                "labelFontSize": 11,
+                "symbolType": "stroke",
+                "symbolStrokeWidth": 3,
+                "labelLimit": 220
+              },
+              "scale": {
+                "domain": [
+                  "Sulawesi Barat",
+                  "Nusa Tenggara Timur",
+                  "Aceh",
+                  "Jawa Barat",
+                  "DKI Jakarta",
+                  "Kepulauan Riau"
+                ],
+                "range": [
+                  "#DC3220",
+                  "#E69F00",
+                  "#7B3294",
+                  "#009E73",
+                  "#005AB5",
+                  "#56B4E9"
+                ]
+              }
+            },
+            "strokeDash": {
+              "field": "label",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Sulawesi Barat",
+                  "Nusa Tenggara Timur",
+                  "Aceh",
+                  "Jawa Barat",
+                  "DKI Jakarta",
+                  "Kepulauan Riau"
+                ],
+                "range": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    6,
+                    3
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "size": 60,
+            "opacity": 0
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative"
+            },
+            "tooltip": [
+              {
+                "field": "label",
+                "title": "Province"
+              },
+              {
+                "field": "year",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "informal_share",
+                "title": "Informal (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "base18",
+                "title": "Level in 2018 (%)",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "view == 'level' && datum.grp == 'hi' && datum.year == 2025"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label",
+              "type": "nominal"
+            },
+            "color": {
+              "field": "label",
+              "type": "nominal",
+              "legend": {
+                "orient": "bottom",
+                "title": null,
+                "columns": 3,
+                "labelFontSize": 11,
+                "symbolType": "stroke",
+                "symbolStrokeWidth": 3,
+                "labelLimit": 220
+              },
+              "scale": {
+                "domain": [
+                  "Sulawesi Barat",
+                  "Nusa Tenggara Timur",
+                  "Aceh",
+                  "Jawa Barat",
+                  "DKI Jakarta",
+                  "Kepulauan Riau"
+                ],
+                "range": [
+                  "#DC3220",
+                  "#E69F00",
+                  "#7B3294",
+                  "#009E73",
+                  "#005AB5",
+                  "#56B4E9"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "data/informal_employment_national.csv"
+      },
+      "transform": [
+        {
+          "calculate": "datum.year == 2018 ? datum.informal_share : null",
+          "as": "b18"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "b18",
+              "as": "base18"
+            }
+          ]
+        },
+        {
+          "calculate": "view == 'level' ? datum.informal_share : datum.informal_share - datum.base18",
+          "as": "yv"
+        },
+        {
+          "calculate": "'Indonesia'",
+          "as": "label"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "line",
+            "color": "#222222",
+            "strokeWidth": 2.5,
+            "strokeDash": [
+              5,
+              3
+            ],
+            "interpolate": "monotone"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "size": 60,
+            "opacity": 0
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative"
+            },
+            "tooltip": [
+              {
+                "field": "label",
+                "title": "Province"
+              },
+              {
+                "field": "year",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "informal_share",
+                "title": "Informal (%)",
+                "format": ".1f"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "view == 'level' && datum.year == 2025"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#222222"
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "yv",
+              "type": "quantitative"
+            },
+            "text": {
+              "value": "Indonesia"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

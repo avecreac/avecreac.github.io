@@ -3,37 +3,1316 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Informal employment and the tax base in Indonesia</title>
+  <title>Off the Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../styles.css">
+  <style>
+    body { max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+    h1, h2, h3, p { max-width: 880px; }
+    @media (max-width: 1000px) {}
+    .timebar { display: flex; align-items: center; gap: 12px; margin: 4px 0 0 8px; max-width: 700px; }
+    .timebar button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #3b3bf5; background: #fff; color: #3b3bf5; cursor: pointer; font-size: 12px; line-height: 1; padding: 0; }
+    .timebar button:hover { background: #3b3bf5; color: #fff; }
+    .timebar input[type=range] { flex: 1; }
+    .timebar span { font-weight: bold; min-width: 3em; }
+    .prov-layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+    .prov-chart, .map-layout > #main_map { flex: 0 0 920px; max-width: 100%; }
+    .prov-side { width: 220px; }
+    .map-side .pick-list input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+    .map-side .pick-list label { padding: 2px 0 2px 8px; border-left: 3px solid transparent; }
+    .map-side .pick-list label:hover span { text-decoration: underline; }
+    .map-side .pick-list label:has(input:checked) { border-left-color: #3b3bf5; }
+    .map-side .pick-list input:focus-visible + span { outline: 2px solid #3b3bf5; outline-offset: 2px; }
+    .map-side select { width: 100%; font-size: 11px; padding: 3px; }
+    .map-side .check { margin-top: 4px; }
+    .map-side input[type=range] { width: 100%; margin: 4px 0 0; transform: none; }
+    .reset-btn { font-size: 11px; padding: 3px 12px; border: 1px solid #3b3bf5; border-radius: 999px; background: #fff; color: #111; cursor: pointer; margin-bottom: 12px; }
+    .reset-btn:hover { background: #3b3bf5; color: #fff; }
+    .timebar .tl-label { white-space: nowrap; }
+    .chart-sub { font-size: 0.8rem; color: #555; margin: -4px 0 10px; max-width: 880px; line-height: 1.45; }
+    .seg-row { display: flex; flex-wrap: wrap; align-items: center; font-size: 0.8rem; margin: 2px 0 6px; }
+    .seg-row .seg-label { font-weight: bold; margin-right: 14px; }
+    .seg-row label { cursor: pointer; display: inline-flex; align-items: center; }
+    .seg-row label + label::before { content: "|"; color: #c8c8c8; margin: 0 14px; }
+    .seg-row select { font-size: 0.8rem; font-family: inherit; padding: 2px 6px; }
+    .seg-row input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; }
+    .seg-row label span { color: #8a8a8a; padding: 2px 0; border-bottom: 2px solid transparent; }
+    .seg-row label:hover span { color: #555; }
+    .seg-row input:checked + span { color: #3b3bf5; font-weight: bold; border-bottom-color: #3b3bf5; }
+    .seg-row input:focus-visible + span { outline: 2px solid #3b3bf5; outline-offset: 2px; }
+    .chart-note { font-size: 0.88rem; color: #222; max-width: 880px; margin: 6px 0 30px; padding-left: 12px; border-left: 3px solid #3b3bf5; line-height: 1.5; }
+    .text-block { max-width: 880px; }
+    .text-block ul { margin: 6px 0 12px 1.1rem; padding: 0; }
+    .text-block li { margin-bottom: 6px; line-height: 1.5; }
+    .seg-row input[type=range] { position: static; opacity: 1; width: 260px; height: auto; margin: 0 12px; accent-color: #3b3bf5; }
+    .seg-value { font-weight: bold; color: #3b3bf5; }
+    html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .slide { min-height: 100vh; box-sizing: border-box; padding: 28px 0 36px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid #ececec; }
+    .slide > * { flex: 0 0 auto; }
+    .scroll-hint { color: #888; font-size: 0.8rem; margin-top: 26px; }
+    .slide-nav { position: fixed; right: 7px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 50; }
+    .slide-nav a { display: block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #3b3bf5; background: #fff; box-sizing: border-box; }
+    .slide-nav a:hover, .slide-nav a:focus-visible { background: #c9c9fa; outline: none; }
+    .slide-nav a[aria-current="true"] { background: #3b3bf5; }
+    .js-reveal .slide > * { opacity: 0; transform: translateY(26px); transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1.05s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .js-reveal .slide.in-view > * { opacity: 1; transform: none; }
+    .js-reveal .slide.in-view > *:nth-child(2) { transition-delay: 0.10s; }
+    .js-reveal .slide.in-view > *:nth-child(3) { transition-delay: 0.20s; }
+    .js-reveal .slide.in-view > *:nth-child(4) { transition-delay: 0.30s; }
+    .js-reveal .slide.in-view > *:nth-child(5) { transition-delay: 0.40s; }
+    .js-reveal .slide.in-view > *:nth-child(n+6) { transition-delay: 0.50s; }
+    @media (prefers-reduced-motion: reduce) { .js-reveal .slide > * { opacity: 1; transform: none; transition: none; } }
+    .problem { font-size: 1.15rem; line-height: 1.55; }
+    .problem .hook { display: block; margin-top: 12px; font-family: 'Rubik', 'Source Sans 3', sans-serif; font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: #3b3bf5; }
+    .stat-src { font-size: 0.72rem; color: #888; margin-top: 3px; }
+    .stat-src a { color: #888; border-bottom: 0; }
+    .stat-src a:hover { color: #3b3bf5; opacity: 1; }
+    .data-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; max-width: 880px; margin: -20px 0 26px 15px; font-size: 0.8rem; }
+    .data-links > a { font-weight: 600; }
+    .repl summary { cursor: pointer; color: #3b3bf5; }
+    .repl[open] { flex-basis: 100%; }
+    .repl ol { margin: 8px 0 0 1.1rem; padding: 0; color: #333; line-height: 1.5; }
+    .repl li { margin-bottom: 4px; }
+    .repl code { font-size: 0.78rem; background: #f3f3fb; padding: 0 3px; }
+    .chart-note p { margin: 0 0 8px; }
+    .chart-note p:last-child { margin-bottom: 0; }
+    .chart-lead { font-size: 0.92rem; color: #222; max-width: 880px; line-height: 1.5; margin: 6px 0 14px; }
+    #who_read { font-size: 0.7rem; font-style: italic; }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 28px; margin: 22px 0 8px; }
+    .stat { border-left: 3px solid #3b3bf5; padding-left: 12px; display: flex; flex-direction: column; max-width: 230px; }
+    .stat-num { font-family: 'Rubik', 'Source Sans 3', sans-serif; font-size: 1.7rem; font-weight: 700; color: #3b3bf5; line-height: 1.15; }
+    .stat-txt { font-size: 0.85rem; color: #444; }
+    .hero-images { display: flex; gap: 6px; margin: 12px 0 22px; max-width: 920px; }
+    .hero-images figure { position: relative; overflow: hidden; margin: 0; flex: 1 1 0; min-width: 0; border-radius: 4px; }
+    .hero-images img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .hero-images figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 9px 7px; font-size: 0.72rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.25s ease; pointer-events: none; }
+    .hero-images figure:hover figcaption, .hero-images figure:focus figcaption, .hero-images figure:focus-within figcaption { opacity: 1; transform: none; }
+    .hero-images figure:focus { outline: 2px solid #3b3bf5; outline-offset: 2px; }
+    .questions { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 22px 0 4px; padding: 0; max-width: 920px; }
+    .questions li { counter-increment: q; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; margin: 0; padding: 16px 16px 18px; border-left: 3px solid #3b3bf5; background: linear-gradient(180deg, #f1f1ff 0%, #ffffff 100%); }
+    .questions li::before { content: counter(q, decimal-leading-zero); font-family: 'Rubik', 'Source Sans 3', sans-serif; font-size: 2.6rem; font-weight: 700; line-height: 1; color: #3b3bf5; }
+    .q-text { font-family: 'Rubik', 'Source Sans 3', sans-serif; font-size: 1.12rem; font-weight: 500; line-height: 1.3; }
+    .questions li { position: relative; transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .questions li:hover { z-index: 1; transform: scale(1.04); box-shadow: 0 10px 24px rgba(59, 59, 245, 0.18); }
+    @media (max-width: 720px) { .questions { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .questions li { transition: none; } .questions li:hover { transform: none; } }
+    .vg-card { position: fixed; z-index: 1000; pointer-events: none; display: none; background: #fff; color: #222; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); font-size: 12px; max-width: 250px; }
+    .tip-card { padding: 10px 12px; }
+    .tip-title { font-weight: bold; font-size: 14px; }
+    .tip-sub { color: #666; margin-bottom: 6px; }
+    .tip-block { border-top: 1px solid #eee; padding: 5px 0; }
+    .tip-label { color: #666; font-size: 11px; line-height: 1.3; }
+    .tip-value { font-weight: bold; font-size: 15px; }
+    .tip-note { border-top: 1px solid #eee; padding-top: 5px; color: #444; font-size: 11px; }
+    .map-layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+    .map-side { width: 220px; font-size: 11px; line-height: 1.35; color: #333; }
+    .map-side fieldset { border: 0; margin: 0 0 14px 0; padding: 0; }
+    .map-side legend, .map-side .side-title { font-weight: bold; font-size: 11px; padding: 0; margin-bottom: 4px; }
+    .map-side label { display: block; cursor: pointer; padding: 1px 0; }
+    .map-side input { margin: 0 6px 0 0; transform: scale(0.85); vertical-align: middle; }
+    .map-side input:checked + span { font-weight: bold; }
+    .map-side .side-block { margin-bottom: 14px; }
+    .size-key { display: flex; flex-direction: column; gap: 5px; }
+    .size-key div { display: flex; align-items: center; gap: 8px; }
+    .size-key .keycell { width: 52px; display: flex; justify-content: center; }
+    .size-key .dot { display: inline-block; border: 1px solid #7A1B10; border-radius: 50%; background: #C8C8C8; box-sizing: border-box; }
+    .colour-key .bar { width: 130px; height: 10px; border: 1px solid #999; background: linear-gradient(to right, #FBE0DC, #DC3220); }
+    .map-layout[data-mode="rate"] .size-block { display: none; }
+    .map-layout[data-mode="count"] .colour-key { display: none; }
+    .map-layout[data-mode="count"] .size-key .dot { background: #9EC1E8; border-color: #005AB5; }
+    .colour-key .ends { width: 130px; display: flex; justify-content: space-between; margin-top: 2px; }
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 <body>
-  <h1>Informal employment and the tax base in Indonesia</h1>
+  <nav class="slide-nav" id="slide_nav" aria-label="Jump to a section"></nav>
+<section class="slide" id="slide1" data-title="Title and the problem" aria-label="Title and the problem">
+<h1>Off the Books: Informality and Tax Revenue in Indonesia</h1>
+    <div class="hero-images"><figure tabindex="0"><img src="images/hero-1.jpg" alt="Informal workers in Indonesia (replace with a description of your photo)" loading="lazy" onerror="var f=this.closest('figure'),c=f.parentNode;f.remove();if(!c.querySelector('figure'))c.hidden=true"><figcaption>Photo by Unsplash</figcaption></figure><figure tabindex="0"><img src="images/hero-2.jpg" alt="Informal workers in Indonesia (replace with a description of your photo)" loading="lazy" onerror="var f=this.closest('figure'),c=f.parentNode;f.remove();if(!c.querySelector('figure'))c.hidden=true"><figcaption>Photo by Unsplash</figcaption></figure><figure tabindex="0"><img src="images/hero-3.jpg" alt="Informal workers in Indonesia (replace with a description of your photo)" loading="lazy" onerror="var f=this.closest('figure'),c=f.parentNode;f.remove();if(!c.querySelector('figure'))c.hidden=true"><figcaption>Photo by Unsplash</figcaption></figure></div>
 
-  <h2>Aims</h2>
-  <p>Write the goal of the project here.</p>
+  <div class="text-block">
+    <p class="problem">Nearly six in ten Indonesian workers are employed informally, largely beyond the reach of income tax and VAT. <span class="hook">Could Indonesia generate additional tax revenue if informal workers transitioned into formal employment?</span></p>
+  </div>
+  <div class="stat-row">
+    <div class="stat"><span class="stat-num">57.8%</span><span class="stat-txt">of workers are in informal jobs</span><span class="stat-src"><a href="https://www.bps.go.id/id/pressrelease/2025/11/05/2479" target="_blank" rel="noopener noreferrer">(BPS, August 2025)</a></span></div>
+    <div class="stat"><span class="stat-num">about 85 million</span><span class="stat-txt">informal workers</span><span class="stat-src"><a href="https://www.bps.go.id/id/pressrelease/2025/11/05/2479" target="_blank" rel="noopener noreferrer">(BPS, 2025)</a></span></div>
+    <div class="stat"><span class="stat-num">about 10%</span><span class="stat-txt">of GDP collected as tax</span><span class="stat-src">(MoF Indonesia)</span></div>
+  </div>
+<p class="scroll-hint">Scroll to read more &#8595;</p>
+</section>
+<section class="slide" id="slide2" data-title="Background and research questions" aria-label="Background and research questions">
+<h2>Background and research questions</h2>
+  <div class="text-block">
+    <p>Indonesia collects tax revenue equivalent to approximately 10% of GDP, while 57.8% of its workforce, around 85 million people, remains informally employed. Although formalisation could broaden the tax base, its fiscal benefits remain uncertain. <a href="https://ideas.repec.org/a/kap/itaxpf/v30y2023i1d10.1007_s10797-021-09724-8.html" target="_blank" rel="noopener noreferrer">Jara et al. (2023)</a> find that formalisation across five Andean countries would increase revenue primarily through social insurance contributions, with limited gains from personal income tax. Meanwhile, <a href="https://doi.org/10.1016/j.jpubeco.2026.105677" target="_blank" rel="noopener noreferrer">Farias and Rocha (2026)</a> find that the additional social security costs of Brazil’s MEI programme were 2.56 times the additional tax revenue generated. These findings suggest that the fiscal benefits of formalisation depend on the revenue sources and associated costs. Against this background, this research examines where informal employment is concentrated in Indonesia, its potential contribution to income tax revenue, and where formalisation could generate the greatest revenue gains.</p>
+    <ol class="questions" role="list">
+      <li><span class="q-text">Where is informal work concentrated?</span></li>
+      <li><span class="q-text">How does it relate to income and to tax collected?</span></li>
+      <li><span class="q-text">How much revenue could plausibly be gained if informal work shrank?</span></li>
+    </ol>
+  </div>
+</section>
+<section class="slide" id="slide3" data-title="Map: where informality is" aria-label="Map: where informality is">
+<h2>Where and how Indonesians work informally</h2>
 
-  <h2>Data</h2>
-  <p>Sources, how to access them, and notes on replication.</p>
+  <h3>Where is informal employment concentrated?</h3>
+  <p class="chart-sub">Central Agency of Statistics of Indonesia (Badan Pusat Statistik/BPS) defines an informal worker as someone who is self-employed, employs temporary or unpaid workers, works as a casual worker, or works as an unpaid family worker. Informal employment is typically characterised by a lack of basic social or legal protection and employment benefits.</p>
+  <div class="map-layout" data-mode="both">
+    <div id="main_map"></div>
+    <aside class="map-side" aria-label="Map controls and legend">
+      <button id="map_reset" class="reset-btn" type="button">Reset</button>
+      <fieldset class="pick-list">
+        <legend>Show</legend>
+        <label><input type="radio" name="mode" value="both" checked><span>Percentage and number</span></label>
+        <label><input type="radio" name="mode" value="rate"><span>% of workers in informal jobs</span></label>
+        <label><input type="radio" name="mode" value="count"><span>Number of workers in informal jobs</span></label>
+      </fieldset>
+      <fieldset class="pick-list zoom-list">
+        <legend>Zoom to</legend>
+        <label><input type="radio" name="zoom" value="All Indonesia" checked><span>All Indonesia</span></label>
+        <label><input type="radio" name="zoom" value="Java and Bali"><span>Java and Bali</span></label>
+        <label><input type="radio" name="zoom" value="Nusa Tenggara"><span>Nusa Tenggara</span></label>
+        <label><input type="radio" name="zoom" value="Sumatera"><span>Sumatera</span></label>
+        <label><input type="radio" name="zoom" value="Kalimantan"><span>Kalimantan</span></label>
+        <label><input type="radio" name="zoom" value="Sulawesi"><span>Sulawesi</span></label>
+        <label><input type="radio" name="zoom" value="Maluku and Papua"><span>Maluku and Papua</span></label>
+      </fieldset>
+      <div class="side-block size-block">
+        <div class="side-title">Circle size: number of workers in informal jobs</div>
+        <div class="size-key">
+          <div><span class="keycell"><span class="dot" style="width:14px;height:14px"></span></span><span>1 million</span></div>
+          <div><span class="keycell"><span class="dot" style="width:29px;height:29px"></span></span><span>5 million</span></div>
+          <div><span class="keycell"><span class="dot" style="width:41px;height:41px"></span></span><span>10 million</span></div>
+          <div><span class="keycell"><span class="dot" style="width:50px;height:50px"></span></span><span>15 million</span></div>
+        </div>
+      </div>
+      <div class="side-block colour-key">
+        <div class="side-title">Colour: % of workers in informal jobs</div>
+        <div class="bar"></div>
+        <div class="ends"><span>30</span><span>100</span></div>
+      </div>
+    </aside>
+  </div>
 
-  <h2>Tools and approach</h2>
-  <p>Cleaning and analysis steps, tools used, challenges and how you solved them.</p>
+  <p class="chart-note">While Java accounts for the largest number of informal workers, the highest informality rates are concentrated in eastern Indonesia, with moderate rates observed across parts of Sumatra and Sulawesi. Papua Pegunungan (95.3%) and Papua Tengah (84.7%) stand out in concentration even though relatively small. This is because the provinces are predominantly agricultural economies.</p>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li><strong>Informal share:</strong> BPS Sakernas, August 2025, share of employed people in informal jobs by province (BPS web API, variable 2153), saved as <code>data/informality_2025.json</code>.</li>
+        <li><strong>Number of workers:</strong> employed people and informal workers by province, BPS Sakernas August 2025 (<code>data/scenario_workers.json</code>).</li>
+        <li><strong>Boundaries:</strong> 38-province <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener noreferrer">TopoJSON</a> (CC BY 4.0), joined to the data by province name because it still carries the old Papua codes, and circles and label arms are anchored on <code>data/province_centroids.json</code>.</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>combined_map.json</code>.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide4" data-title="Kinds of work" aria-label="Kinds of work">
+<h3>How has structure of employment changed?</h3>
+  <p class="chart-sub">BPS classifies workers as formal or informal according to their status in their main job. Formal workers are employees and employers with permanent workers (blue shades) and all other types of work are informal (red shades).</p>
+  <div class="seg-row">
+    <span class="seg-label">Province:</span>
+    <select id="kinds_region" aria-label="Province"><option value="INDONESIA">Indonesia (National Level)</option></select>
+  </div>
+  <div class="prov-layout">
+    <div class="prov-chart">
+      <div id="kinds"></div>
+    </div>
+  </div>
 
-  <h2>Charts</h2>
-  <div id="chart1"></div>
+  <div class="chart-note">
+    <p>Informality peaked at 60.5% in 2020, 4.6 points above 2019, and has since eased to 57.8%. It has not returned to its 2018 or its 2019 level, which suggests a lasting effect.</p>
+    <p id="kinds_prov_line" aria-live="polite"></p>
+  </div>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li><strong>Data:</strong> BPS Sakernas, August rounds 2018 to 2025, workers by status in main job for Indonesia and each province (BPS web API, variable 2335), saved as <code>data/work_status.json</code>.</li>
+        <li><strong>Shares:</strong> each status as a percentage of all workers in that province and year.</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>kinds_chart.json</code>.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide5" data-title="Who is informal" aria-label="Who is informal">
+<h3>Who is becoming more likely to work informally?</h3>
+  <p class="chart-lead">Informal work in Indonesia has typically been associated with workers who are less educated, older, and living in rural areas (<a href="https://e-journal.trisakti.ac.id/index.php/medek/article/view/24294" target="_blank" rel="noopener noreferrer">Nugraha et al., 2025</a>), and women are more likely than men to be informally employed (<a href="https://www.adb.org/publications/informal-employment-indonesia" target="_blank" rel="noopener noreferrer">Cuevas et al., 2009</a>). However the chart suggests that this profile is shifting.</p>
+  <div class="seg-row" role="radiogroup" aria-label="Compare by">
+    <span class="seg-label">Compare by:</span>
+    <label><input type="radio" name="dim" value="Education" checked><span>Education</span></label>
+    <label><input type="radio" name="dim" value="Age"><span>Age</span></label>
+    <label><input type="radio" name="dim" value="Sex"><span>Sex</span></label>
+    <label><input type="radio" name="dim" value="Area"><span>Urban or rural</span></label>
+  </div>
+  <p class="chart-sub" id="who_read" aria-live="polite"></p>
+  <div class="prov-layout">
+    <div class="prov-chart">
+      <div id="who"></div>
+    </div>
+  </div>
 
-  <h2>Conclusions</h2>
-  <p>What you take from the charts.</p>
+  <p class="chart-sub" id="who_line" aria-live="polite"></p>
+
+  <p class="chart-note">According to the chart, informality rates have risen fastest among more educated workers, with sharper increases also observed among women, younger workers and urban residents, although workers with no schooling remain the most likely to work informally (92% in 2025). For graduates, a likely reason is that the supply of tertiary credentials is expanding faster than the supply of productive, secure jobs. According to the <a href="https://openknowledge.worldbank.org/server/api/core/bitstreams/229b85c1-fc35-46ad-ab26-ede5d18b51f2/content" target="_blank" rel="noopener noreferrer">World Bank (2026)</a>, the share of tertiary-educated workers in formal wage employment fell from 74.1% in 2018 to 67.8% in 2025. In cities, platform work such as online motorbike taxis adds jobs on which companies avoid the obligations of an employment contract (<a href="https://www.open-access.bcu.ac.uk/12088" target="_blank" rel="noopener noreferrer">Rachmawati et al., 2021</a>).</p>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li><strong>Data:</strong> BPS Sakernas, August rounds 2018 to 2025, share of workers in informal jobs by education, age, sex and urban or rural area (BPS web API, variables 2157, 2156, 2155 and 2154), saved as <code>data/who_informal.json</code>.</li>
+        <li><strong>Change:</strong> each bar is a group's informal share in 2025 minus its share in 2018, in percentage points.</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>who_chart.json</code>.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide6" data-title="Across countries" aria-label="Across countries">
+<h2>How does informality relate to income and to tax?</h2>
+  <p class="chart-lead">Informal employment is difficult to tax because workers and businesses often operate without registration or sufficient financial records, which limits opportunities for tax withholding and third-party reporting. Since tax enforcement is more effective when large firms report their employees’ income (<a href="https://eml.berkeley.edu/~saez/kleven-kreiner-saezEMA16.pdf" target="_blank" rel="noopener noreferrer">Kleven, Kreiner and Saez, 2016</a>), economies with higher informality tend to collect less tax revenue relative to their economic size.</p>
+  <p class="chart-lead">To examine whether this relationship holds empirically, we first compare informality, income levels and tax revenue across countries, before exploring whether similar patterns emerge across Indonesian provinces.</p>
+  <h3>Cross-Country Evidence</h3>
+  <div class="prov-layout">
+    <div class="prov-chart">
+      <div id="peers"></div>
+      <div class="timebar" style="max-width: 700px;">
+        <span class="tl-label">Time Lapse</span>
+        <button id="peers_play" type="button" aria-label="Play the countries time-lapse">&#9654;</button>
+        <input id="peers_slider" type="range" min="2016" max="2023" step="0.01" value="2023" aria-label="Year">
+        <span id="peers_year">2023</span>
+      </div>
+    </div>
+    <aside class="map-side prov-side" aria-label="Countries chart controls">
+      <button id="peers_reset" class="reset-btn" type="button">Reset</button>
+      <fieldset class="pick-list">
+        <legend>Horizontal axis</legend>
+        <label><input type="radio" name="pxm" value="tax_gdp" checked><span>Tax-to-GDP ratio</span></label>
+        <label><input type="radio" name="pxm" value="gdp_pc"><span>GDP per person</span></label>
+      </fieldset>
+      <fieldset class="pick-list">
+        <legend>Countries shown</legend>
+        <label><input type="radio" name="scope" value="all" checked><span>Selected countries</span></label>
+        <label><input type="radio" name="scope" value="peers"><span>Similar economy to Indonesia</span></label>
+      </fieldset>
+    </aside>
+  </div>
+
+  <p class="chart-note">Most countries follow a similar pattern. Where informal employment is lower, tax revenue relative to GDP tends to be higher. This is consistent with the argument that formal employment facilitates tax collection through better record-keeping, income reporting and withholding mechanisms. However, informality is not the only factor explaining differences in tax revenue across countries, as income levels, tax policy and administrative capacity also matter. The observed relationship should therefore be interpreted as an association rather than evidence that reducing informality alone would necessarily increase tax revenue.</p>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li>Informal employment comes from the International Labour Organization (ILO), accessed through Our World in Data. The ILO measures it as the share of employed people in informal jobs, including own-account workers, contributing family workers and employees in informal jobs, whether they work for formal firms, informal firms or households.</li>
+        <li>Every country is measured with the same ILO definition, which is why the ILO's figure for Indonesia (81% in 2023) is higher than BPS's (59%). Tax is revenue including social contributions as a share of GDP (UNU-WIDER), and income is GDP per person at purchasing-power prices (World Bank).</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>countries.json</code>.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide7" data-title="Provinces" aria-label="Provinces">
+<h3>Evidence from Indonesian Provinces</h3>
+  <p class="chart-lead">We explore the correlation between the share of informal employment and income per person across Indonesian provinces. This allows us to examine whether the relationship observed across countries also holds at the subnational level. In particular, we assess whether provinces with higher income levels tend to have lower rates of informal employment.</p>
+  <div class="prov-layout">
+    <div class="prov-chart">
+      <div id="scatter"></div>
+      <div class="timebar">
+        <span class="tl-label">Time Lapse</span>
+        <button id="play_btn" type="button" aria-label="Play the 2018 to 2024 time-lapse">&#9654;</button>
+        <input id="year_slider" type="range" min="2018" max="2024" step="0.01" value="2024" aria-label="Year">
+        <span id="year_label">2024</span>
+      </div>
+    </div>
+    <aside class="map-side prov-side" aria-label="Provinces chart controls">
+      <button id="prov_reset" class="reset-btn" type="button">Reset</button>
+      <div class="side-block">
+        <label class="side-title" for="focus_select">Follow a province</label>
+        <select id="focus_select"><option value="None">None</option></select>
+      </div>
+      <fieldset class="pick-list">
+        <legend>Informality</legend>
+        <label><input type="radio" name="infm" value="informal_nonag" checked><span>Non-farm work only</span></label>
+        <label><input type="radio" name="infm" value="informal_share"><span>All work</span></label>
+      </fieldset>
+      <fieldset class="pick-list">
+        <legend>Income per person</legend>
+        <label><input type="radio" name="incm" value="expenditure_pc_million" checked><span>Household spending</span></label>
+        <label><input type="radio" name="incm" value="grdp_pc_million"><span>GRDP</span></label>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="excl_new"><span>Exclude the four newest Papua provinces</span></label>
+    </aside>
+  </div>
+
+  <p class="chart-note">Our findings suggest that the relationship observed across countries also holds within Indonesia. Provinces with higher household expenditure per capita consistently have lower informality rates, with correlation coefficients ranging from -0.7 to -0.8 across the years studied. The relationship is weaker when using GRDP per capita, potentially because GRDP captures economic activities such as mining, which can generate substantial economic output without proportionately increasing household income or formal employment.</p>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li><strong>Informality:</strong> BPS Sakernas, August rounds 2018 to 2025, share of workers in informal jobs by province (BPS web API, variable 2153 for the total, 1162 for non-agricultural and 1171 for agricultural work).</li>
+        <li><strong>Income:</strong> GRDP per person (BPS, variable 288) and adjusted household expenditure per person from the human development index (BPS, variable 416), both in Rp million a year.</li>
+        <li><strong>Files:</strong> the series above are saved as <code>data/informality_sectors.json</code>, and bubble area uses the 2025 estimate of informal workers in <code>data/scenario_workers.json</code>.</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>scatter_time.json</code>, which also calculates the correlation and fitted line for the provinces shown.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide8" data-title="Step 1: what jobs pay" aria-label="Step 1: what jobs pay">
+<h2>How much tax revenue could formalisation generate?</h2>
+  <p class="chart-lead">Although the evidence on whether formalisation increases tax revenue remains mixed, this study adopts the working assumption that moving workers into formal employment could broaden the tax base. This is motivated by our findings across Indonesian provinces, where lower informality is associated with higher household expenditure and income levels. However, this relationship does not establish that formalisation leads to higher incomes. The following estimates should therefore be interpreted as optimistic scenarios of potential revenue gains rather than forecasts of actual outcomes. They capture gross tax revenue without accounting for the fiscal costs of extending social protection and employment benefits to newly formalised workers.</p>
+
+  <h3>Step 1: How much do workers earn, and how much tax would they owe?</h3>
+  <div class="seg-row">
+    <span class="seg-label">Place:</span>
+    <select id="earn_place" aria-label="Place"><option value="INDONESIA">Indonesia (National Level)</option></select>
+  </div>
+  <p class="chart-sub" id="earn_line" aria-live="polite"></p>
+  <div class="prov-layout">
+    <div class="prov-chart">
+      <div id="earn_morph"></div>
+    </div>
+  </div>
+
+  <p class="chart-note">Each grey dot is a province, the top row shows average own-account earnings (the largest informal group, about 31 million people), and the bottom row shows a full-time formal job at the legal minimum wage, used as the single yardstick for formal pay. Almost every dot lies left of the Rp4.5 million tax-free line, where no income tax is paid. The exception is the minimum wage in DKI Jakarta (Rp5.40 million), which would pay under 1%. I use the minimum wage, not BPS's average employee wage, because that average is net of tax and contributions and includes every employee, part-time and low-paid ones too. As a result, a worker on the minimum wage earns less than the tax-free threshold in almost every province. This may understate what many formal workers earn, because the minimum wage is a floor, but even BPS's average employee wage (Rp3.33 million nationally) is below the threshold in all but a few provinces.</p>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li><strong>Earnings:</strong> BPS Sakernas, August 2025, average monthly net income of own-account workers by province (BPS web API, variable 2465, in thousand rupiah): <code>data/earnings_2025.json</code>.</li>
+        <li><strong>Minimum wage:</strong> 2025 provincial minimum wages (Ministry of Manpower regulation 16/2024): <code>data/min_wage_2025.json</code>.</li>
+        <li><strong>Tax-free level:</strong> Rp54 million a year, or Rp4.5 million a month, under the 2025 income tax rules.</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>earnings_morph.json</code>.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide9" data-title="Step 2: income tax from formalisation" aria-label="Step 2: income tax from formalisation">
+<h3>Step 2: How much additional income tax could formalisation generate?</h3>
+  <p class="chart-sub">Specify the reduction in the share of informal employment with the following slider.</p>
+  <div class="seg-row">
+    <label class="seg-label" for="prize_pts">Fall in the informal share:</label>
+    <input id="prize_pts" type="range" min="0" max="10" step="0.1" value="1.9">
+    <span class="seg-value" id="prize_pts_val">1.9 points</span>
+  </div>
+  <p class="chart-sub" id="prize_line" aria-live="polite"></p>
+  <div class="prov-layout">
+    <div class="prov-chart">
+      <div id="prize"></div>
+    </div>
+  </div>
+
+  <div class="chart-note">
+    <p>The line represents the potential personal income tax revenue from newly formalised workers, with the shaded band reflecting different earnings scenarios. Earnings are assumed to follow a distribution with a Gini coefficient of 0.45, while the dashed line indicates the reduction in informality selected using the slider. The linear relationship assumes that workers entering formal employment are representative of the informal workforce. Revenue could be higher if higher-earning workers formalised first.</p>
+    <p>In general, the estimated income tax gains are relatively modest. A reduction in informality of 1.9 percentage points, equivalent to reversing the post-pandemic increase from 55.9% in 2019 to 57.8% in 2025, would generate approximately 0.05% of national tax revenue. The vertical axis is therefore adjusted to make these relatively small changes visible.</p>
+    <p>However, formalisation could also generate revenue beyond personal income tax. Dividing Indonesia’s total tax revenue in 2024 (Rp1,932 trillion) by its 60.8 million formal workers gives an illustrative average of Rp32 million per formal worker, including VAT and business taxes. Adjusting this figure for the assumed relative earnings of newly formalised workers (62-86% of average employee earnings) gives an estimated Rp20-27 million per worker annually. Under this assumption, potential revenue across all taxes could be approximately 65 times the personal income tax revenue shown for Indonesia. This should be interpreted as an illustrative upper-bound scenario rather than a causal estimate of the fiscal impact of formalisation.</p>
+  </div>
+  <div class="data-links">
+    <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer" title="Open the data and code on GitHub">Data</a>
+    <details class="repl"><summary>Notes for replication</summary>
+      <ol>
+        <li><strong>Workers:</strong> employed people and informal workers by province, BPS Sakernas August 2025: <code>data/scenario_workers.json</code>. One point of informality is 1% of a place's employed workers, which is 1.47 million workers nationally (146.54 million employed).</li>
+        <li><strong>Earnings:</strong> the low case uses average own-account earnings and the high case the 2025 minimum wage, as in Step 1 (<code>data/earnings_2025.json</code> and <code>data/min_wage_2025.json</code>).</li>
+        <li><strong>Income tax:</strong> calculated in the page script (<code>taxPerWorker</code> in <code>index.html</code>) with the 2025 rates of 5% to 35% and the Rp54 million tax-free amount, assuming earnings are spread around the average with a Gini coefficient of 0.45.</li>
+        <li><strong>All taxes:</strong> tax collected in 2024 (Rp1,932.4 trillion, Ministry of Finance) divided by formal workers in August 2024 (60.81 million, BPS), scaled by the earnings of newly formalised workers relative to the average employee wage (Rp3.33 million, BPS August 2025).</li>
+        <li><strong>Chart:</strong> one Vega-Lite specification, <code>prize.json</code>.</li>
+        <li><strong>Colab notebook:</strong> <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">Open in Google Colab</a></li>
+      </ol>
+    </details>
+  </div>
+</section>
+<section class="slide" id="slide10" data-title="Conclusions" aria-label="Conclusions">
+<h2>Conclusions</h2>
+  <div class="text-block">
+    <ul>
+      <li><strong>Informality is dominated by small-scale, self-run enterprises.</strong> In August 2025, 21.4% of Indonesian workers were own-account workers, 13.9% were employers assisted by temporary or unpaid workers, 13.0% were unpaid family workers, and 9.6% were casual workers. Although informality has gradually declined since its pandemic-related increase from 55.9% to 60.5% in 2020, it remains above its pre-pandemic level.</li>
+      <li><strong>Informality varies considerably across regions and education levels.</strong> The highest informality rates are concentrated in eastern Indonesia, particularly the Papua provinces, followed by West Sulawesi, East Nusa Tenggara and West Nusa Tenggara (approximately 68-71%). Informality remains substantially higher among workers with no schooling (92%) than among university graduates (19%). However, between 2018 and 2025, informality declined by 0.5 percentage points among workers with no schooling while increasing by 6.8 percentage points among diploma holders.</li>
+      <li><strong>Higher informality is associated with lower income and tax revenue.</strong> Indonesian provinces with higher household expenditure per capita tend to have lower informality rates, with a correlation of approximately -0.8. Across countries with comparable income levels, a 10-percentage-point increase in informality is associated with a 2.5-percentage-point reduction in the tax-to-GDP ratio (95% CI: -4.2 to -0.8).</li>
+      <li><strong>The personal income tax potential of informal workers is limited.</strong> Average monthly earnings among own-account workers (Rp2.05 million) and casual workers (Rp1.69 million) fall substantially below the tax-free threshold of Rp4.5 million. Accounting for earnings inequality using an assumed Gini coefficient of 0.45, taxing all 45 million own-account and casual workers would generate approximately Rp8 trillion annually, equivalent to 0.04% of GDP. Moreover, minimum wages in most provinces remain below the tax-free threshold, suggesting that the income tax gains from formalisation depend largely on improvements in earnings.</li>
+      <li><strong>Greater revenue potential may lie beyond personal income tax.</strong> The World Bank estimates the combined VAT and corporate income tax compliance gap at approximately 3.7% of GDP between 2016 and 2021, while only 28% of non-employee individual taxpayers required to file tax returns did so in 2024. Informality contributes to these gaps, although other factors also matter. Under an illustrative scenario in which total tax revenue scales proportionately with workers’ earnings, reversing the post-pandemic increase in informality by 1.9 percentage points could generate Rp54-76 trillion annually across all taxes, compared with approximately Rp1 trillion from personal income tax alone. These estimates represent an optimistic scenario rather than a causal estimate or a prediction of net fiscal gains.</li>
+      <li><strong>What would sharpen this.</strong> Individual earnings (not averages), and the Sakernas questions on tax registration and bookkeeping, which would show how much of the informal workforce is already inside the tax net.</li>
+    </ul>
+  </div>
+</section>
+<section class="slide" id="slide11" data-title="Data and Tools" aria-label="Data and Tools">
+<h2>Data and Tools</h2>
+  <div class="text-block">
+    <ul>
+      <li><strong>Statistics Indonesia (BPS), Sakernas labour force survey.</strong> Informal employment by province, type of work, education, age, sex and urban or rural area (August rounds, 2018 to 2025), plus average earnings of own-account, casual and employee workers, regional GRDP per person and household spending.</li>
+      <li><strong>Cross-country data.</strong> Informal employment share from the ILO (via Our World in Data), tax revenue including social contributions from UNU-WIDER, GDP per person in purchasing-power terms from the World Bank.</li>
+      <li><strong>Other.</strong>
+        <ul>
+          <li><strong>Provincial boundaries:</strong> <a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces" target="_blank" rel="noopener noreferrer">Deny Herianto’s TopoJSON file</a>.</li>
+          <li><strong>Personal income tax rules:</strong> Ministry of Finance, including the annual tax-free threshold of Rp54 million and progressive tax rates of 5-35% applicable in 2025.</li>
+          <li><strong>National tax revenue:</strong> Ministry of Finance, Rp1,869.2 trillion in 2023 and Rp1,932.4 trillion in 2024.</li>
+          <li><strong>Provincial minimum wages:</strong> Ministry of Manpower Regulation No. 16/2024, with 2025 wage figures compiled from official announcements published in the media and cross-checked across sources.</li>
+          <li><strong>Tax compliance gaps:</strong> World Bank (2025) and the Directorate General of Taxes of Indonesia.</li>
+          <li><strong>Formal employment:</strong> BPS (August 2024), recording 60.81 million formal workers, used alongside national tax revenue to estimate average tax revenue per formal worker.</li>
+          <li><strong>Average employee earnings:</strong> BPS (August 2025), recording an average monthly wage of Rp3.33 million, used as a benchmark to adjust potential tax revenue according to the assumed earnings of newly formalised workers.</li>
+        </ul>
+      </li>
+    </ul>
+    <p><strong>Access and replication.</strong></p>
+    <ul>
+      <li>BPS data come from its free web API with a personal key. BPS published national figures for August 2026 after this analysis (informal share 57.93%); the charts run to 2025.</li>
+      <li>One Google Colab notebook can be accessed <a href="https://colab.research.google.com/drive/1TWP9a3CpipiZz9v6vzkgXkDqX7khJpGp?usp=sharing" target="_blank" rel="noopener noreferrer">here</a>.</li>
+      <li>All files are in the <a href="https://github.com/avecreac/avecreac.github.io/tree/main/data-visual/project/" target="_blank" rel="noopener noreferrer">GitHub repository</a>.</li>
+    </ul>
+    <p><strong>Tools.</strong> This project uses Python (pandas) in Colab for downloading, cleaning and checking the data, Vega-Lite for all seven charts, and GitHub Pages for hosting. The blue and red palette stays distinguishable under common forms of colour-blindness. Claude is used to assist with debugging the code.</p>
+  </div>
 
   <footer>
-    <p>Layanan ini menggunakan API Badan Pusat Statistik (BPS).</p>
+    <p>This service uses the Statistics Indonesia (BPS) API.</p>
     <p>Province boundaries: denyherianto/indonesia-geojson-topojson-maps-with-38-provinces (CC BY 4.0).</p>
   </footer>
+</section>
+<script>
+    const CHART_FONT = "Source Sans 3";
+    const fontsReady = (document.fonts && document.fonts.load)
+      ? Promise.race([Promise.all([document.fonts.load('400 12px "' + CHART_FONT + '"'), document.fonts.load('700 12px "' + CHART_FONT + '"')]).catch(() => {}), new Promise(r => setTimeout(r, 1500))])
+      : Promise.resolve();
+    async function embedChart(target, spec, opts) {
+      await fontsReady;
+      opts = opts || {};
+      const plainMinus = { decimal: ".", thousands: ",", grouping: [3], currency: ["", ""], minus: "-" };
+      return vegaEmbed(target, spec, Object.assign({ formatLocale: plainMinus }, opts, { config: Object.assign({ font: CHART_FONT }, opts.config || {}) }));
+    }
 
-  <script>
-    vegaEmbed('#chart1', 'chart1.json');
+    (function () {
+      const slides = [...document.querySelectorAll(".slide")], nav = document.getElementById("slide_nav");
+      if (!nav || !slides.length) return;
+      slides.forEach(s => { const a = document.createElement("a"); a.href = "#" + s.id; a.title = s.dataset.title; a.setAttribute("aria-label", s.dataset.title); nav.appendChild(a); });
+      const dots = [...nav.children];
+      const mark = i => dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+      mark(0);
+      slides[0].classList.add("in-view");
+      if ("IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal");
+        const where = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(slides.indexOf(e.target)); }), { rootMargin: "-50% 0px -50% 0px" });
+        const arrive = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in-view"); }), { rootMargin: "-30% 0px -30% 0px" });
+        const leave = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove("in-view"); }), { threshold: 0 });
+        slides.forEach(s => { where.observe(s); arrive.observe(s); leave.observe(s); });
+      }
+    })();
+
+    const charts = [
+    ];
+
+    async function getJSON(url) {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(url + " was not found (HTTP " + r.status + ")");
+      try { return await r.json(); }
+      catch (e) { throw new Error(url + " is not valid JSON"); }
+    }
+
+    charts.forEach(([id, spec]) =>
+      embedChart(id, spec).catch(err => {
+        document.querySelector(id).textContent = "Could not load " + spec + ": " + err.message;
+        console.error(spec, err);
+      })
+    );
+
+    async function embedMainMap() {
+      const regions = {
+        "All Indonesia": [118, -2.5, 1040],
+        "Sumatera": [101, 0.5, 1900],
+        "Java and Bali": [110.8, -7.4, 3700],
+        "Nusa Tenggara": [121.5, -9.0, 3300],
+        "Kalimantan": [114, 0.3, 2700],
+        "Sulawesi": [121.8, -2.0, 2900],
+        "Maluku and Papua": [133.5, -4.5, 1900]
+      };
+      try {
+        const spec = await getJSON("combined_map.json");
+        const tip = makeCardTooltip(mapCard);
+        const result = await embedChart("#main_map", spec, { renderer: "canvas", tooltip: tip.handler });
+        const view = result.view;
+        document.getElementById("main_map").addEventListener("mouseleave", tip.hide);
+        const layout = document.querySelector(".map-layout");
+        let frame = null;
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        function zoomTo(name) {
+          const target = regions[name];
+          if (!target) return;
+          tip.hide();
+          const start = [view.signal("cx"), view.signal("cy"), view.signal("sc")];
+          const t0 = performance.now();
+          const duration = 1000;
+          cancelAnimationFrame(frame);
+          const step = now => {
+            const p = Math.min(1, (now - t0) / duration);
+            const e = ease(p);
+            view.signal("cx", start[0] + (target[0] - start[0]) * e)
+                .signal("cy", start[1] + (target[1] - start[1]) * e)
+                .signal("sc", start[2] * Math.pow(target[2] / start[2], e))
+                .run();
+            if (p < 1) frame = requestAnimationFrame(step);
+          };
+          frame = requestAnimationFrame(step);
+        }
+
+        document.querySelectorAll('input[name="zoom"]').forEach(r =>
+          r.addEventListener("change", () => { if (r.checked) zoomTo(r.value); })
+        );
+        document.querySelectorAll('input[name="mode"]').forEach(r =>
+          r.addEventListener("change", () => {
+            if (!r.checked) return;
+            view.signal("mode", r.value).run();
+            layout.setAttribute("data-mode", r.value);
+          })
+        );
+
+        document.getElementById("map_reset").addEventListener("click", () => {
+          document.querySelector('input[name="mode"][value="both"]').checked = true;
+          document.querySelector('input[name="zoom"][value="All Indonesia"]').checked = true;
+          view.signal("mode", "both").run();
+          layout.setAttribute("data-mode", "both");
+          zoomTo("All Indonesia");
+        });
+      } catch (err) {
+        document.querySelector("#main_map").textContent = "Could not load combined_map.json: " + err.message;
+        console.error("main_map", err);
+      }
+    }
+    embedMainMap();
+
+    function makeFrames(sec, workers, regionOf, nameOf) {
+      const FIELDS = ["informal_share", "informal_nonag", "expenditure_pc_million", "grdp_pc_million"];
+      const wk = {};
+      workers.forEach(d => { wk[d.province] = d.informal_workers / 1e6; });
+      const byProv = {};
+      sec.forEach(d => { (byProv[d.province] = byProv[d.province] || {})[d.year] = d; });
+      const years = [...new Set(sec.map(d => d.year))].sort((a, b) => a - b);
+      const y0min = years[0], y1max = years[years.length - 1];
+      const lerp = (a, b, f) => (a == null || b == null) ? null : a + (b - a) * f;
+
+      function frameAt(t) {
+        t = Math.max(y0min, Math.min(y1max, t));
+        const a = Math.min(Math.floor(t), y1max - 1), f = t - a, b = a + 1;
+        const rows = [];
+        Object.keys(byProv).forEach(p => {
+          const r0 = byProv[p][a], r1 = byProv[p][b];
+          let row = null;
+          if (r0 && r1) {
+            row = { province: p, name: nameOf(p), year: t, region: regionOf(p), workers_m: wk[p] != null ? wk[p] : null };
+            FIELDS.forEach(k => { row[k] = lerp(r0[k], r1[k], f); });
+          } else if (t >= y1max && r1) {
+            row = { province: p, name: nameOf(p), year: t, region: regionOf(p), workers_m: wk[p] != null ? wk[p] : null };
+            FIELDS.forEach(k => { row[k] = r1[k]; });
+          }
+          if (row) rows.push(row);
+        });
+        return rows;
+      }
+
+      function domains(xvar, yvar) {
+        let xs = [], ys = [];
+        sec.forEach(d => { if (d[xvar] != null) xs.push(d[xvar]); if (d[yvar] != null) ys.push(d[yvar]); });
+        const pad = (lo, hi) => { const p = (hi - lo) * 0.06; return [Math.floor(lo - p), Math.ceil(hi + p)]; };
+        return { x: pad(Math.min(...xs), Math.max(...xs)), y: pad(Math.min(...ys), Math.max(...ys)), years: [y0min, y1max] };
+      }
+      return { frameAt, domains };
+    }
+
+    const REGION_LISTS = {
+      "Sumatera": ["ACEH","SUMATERA UTARA","SUMATERA BARAT","RIAU","JAMBI","SUMATERA SELATAN","BENGKULU","LAMPUNG","KEP. BANGKA BELITUNG","KEP. RIAU"],
+      "Jawa": ["DKI JAKARTA","JAWA BARAT","JAWA TENGAH","DI YOGYAKARTA","JAWA TIMUR","BANTEN"],
+      "Bali and Nusa Tenggara": ["BALI","NUSA TENGGARA BARAT","NUSA TENGGARA TIMUR"],
+      "Kalimantan": ["KALIMANTAN BARAT","KALIMANTAN TENGAH","KALIMANTAN SELATAN","KALIMANTAN TIMUR","KALIMANTAN UTARA"],
+      "Sulawesi": ["SULAWESI UTARA","SULAWESI TENGAH","SULAWESI SELATAN","SULAWESI TENGGARA","GORONTALO","SULAWESI BARAT"]
+    };
+    const regionOf = p => {
+      for (const [r, list] of Object.entries(REGION_LISTS)) if (list.includes(p)) return r;
+      return "Maluku and Papua";
+    };
+
+    function prettyProvince(p) {
+      const keep = ["DKI", "DI"];
+      return p.replace("KEP.", "KEPULAUAN").split(" ")
+        .map(w => keep.includes(w) ? w : w.charAt(0) + w.slice(1).toLowerCase()).join(" ");
+    }
+
+    function tooltipCard(v) {
+      const gap = Number(String(v["Gap to line (points)"]).replace("+", ""));
+      const gapText = isNaN(gap) ? "" :
+        (Math.abs(gap) < 0.05 ? "On the fitted line"
+          : Math.abs(gap).toFixed(1) + " points " + (gap > 0 ? "above" : "below") + " the fitted line");
+      return '<div class="tip-card">' +
+        '<div class="tip-title">' + prettyProvince(v["Province"]) + '</div>' +
+        '<div class="tip-sub">' + v["Year"] + ' &middot; ' + v["Region"] + '</div>' +
+        '<div class="tip-block"><div class="tip-label">Informal share of workers (' + String(v["Informality measure"]).toLowerCase() + ')</div>' +
+          '<div class="tip-value">' + v["Informality (%)"] + '%</div></div>' +
+        '<div class="tip-block"><div class="tip-label">' + v["Income measure"] + '</div>' +
+          '<div class="tip-value">Rp' + v["Income (Rp million)"] + ' million a year</div></div>' +
+        '<div class="tip-block"><div class="tip-label">Informal workers (2025 estimate)</div>' +
+          '<div class="tip-value">' + v["Informal workers (million)"] + ' million</div></div>' +
+        '<div class="tip-note">' + gapText + '</div></div>';
+    }
+
+    async function embedProvScatter() {
+      const DEFAULT_Y = "informal_nonag", DEFAULT_X = "expenditure_pc_million";
+      try {
+        const spec = await getJSON("scatter_time.json");
+        const sec = await getJSON("data/informality_sectors.json");
+        const workers = await getJSON("data/scenario_workers.json");
+        const F = makeFrames(sec, workers, regionOf, prettyProvince);
+
+        let dom = F.domains(DEFAULT_X, DEFAULT_Y);
+        const [yStart, yEnd] = dom.years;
+        spec.params.forEach(p => {
+          if (p.name === "xmin") p.value = dom.x[0];
+          if (p.name === "xmax") p.value = dom.x[1];
+          if (p.name === "ymin") p.value = dom.y[0];
+          if (p.name === "ymax") p.value = dom.y[1];
+        });
+        spec.datasets = { frame: F.frameAt(yEnd), trail: [] };
+
+        const tip = makeCardTooltip(tooltipCard);
+        const result = await embedChart("#scatter", spec, { renderer: "canvas", tooltip: tip.handler });
+        const view = result.view;
+        document.getElementById("scatter").addEventListener("mouseleave", tip.hide);
+
+        const focusSel = document.getElementById("focus_select");
+        const exclBox = document.getElementById("excl_new");
+        const resetBtn = document.getElementById("prov_reset");
+        const provinces = [...new Set(sec.map(d => d.province))].sort();
+        focusSel.innerHTML = '<option value="None">None</option>' +
+          provinces.map(p => '<option value="' + p + '">' + prettyProvince(p) + '</option>').join("");
+
+        const slider = document.getElementById("year_slider");
+        const label = document.getElementById("year_label");
+        const btn = document.getElementById("play_btn");
+        slider.min = yStart; slider.max = yEnd; slider.value = yEnd;
+        label.textContent = Math.round(yEnd);
+
+        function show(t) {
+          tip.hide();
+          view.data("frame", F.frameAt(t)).run();
+          slider.value = t;
+          label.textContent = Math.round(t);
+        }
+
+        let playing = false, raf = null;
+        function stop() {
+          playing = false;
+          cancelAnimationFrame(raf);
+          btn.innerHTML = "&#9654;";
+          view.signal("playing", false).run();
+        }
+        function play() {
+          if (playing) { stop(); return; }
+          playing = true;
+          btn.innerHTML = "&#10074;&#10074;";
+          view.signal("playing", true);
+          let t = Number(slider.value);
+          if (t >= yEnd - 0.001) t = yStart;
+          const yearsPerSecond = 0.9;
+          let last = performance.now();
+          const step = now => {
+            t += (now - last) / 1000 * yearsPerSecond;
+            last = now;
+            if (t >= yEnd) { show(yEnd); stop(); return; }
+            show(t);
+            raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+        }
+        btn.addEventListener("click", play);
+        slider.addEventListener("input", () => { stop(); show(Number(slider.value)); });
+
+        function updateTrail() {
+          const f = view.signal("focus");
+          if (!f || f === "None") { view.data("trail", []); return; }
+          const xv = view.signal("xvar"), yv = view.signal("yvar");
+          const rows = sec.filter(d => d.province === f && d[xv] != null && d[yv] != null)
+            .sort((a, b) => a.year - b.year)
+            .map(d => ({ year: d.year, x: d[xv], y: d[yv] }));
+          view.data("trail", rows);
+        }
+
+        function applyMeasures() {
+          const xv = document.querySelector('input[name="incm"]:checked').value;
+          const yv = document.querySelector('input[name="infm"]:checked').value;
+          dom = F.domains(xv, yv);
+          view.signal("xvar", xv).signal("yvar", yv)
+              .signal("xmin", dom.x[0]).signal("xmax", dom.x[1])
+              .signal("ymin", dom.y[0]).signal("ymax", dom.y[1]);
+          updateTrail();
+          view.run();
+        }
+        document.querySelectorAll('input[name="infm"], input[name="incm"]').forEach(r =>
+          r.addEventListener("change", applyMeasures));
+        focusSel.addEventListener("change", () => {
+          view.signal("focus", focusSel.value);
+          updateTrail();
+          view.run();
+        });
+        exclBox.addEventListener("change", () => view.signal("excl_new", exclBox.checked).run());
+
+        resetBtn.addEventListener("click", () => {
+          stop();
+          focusSel.value = "None";
+          exclBox.checked = false;
+          document.querySelector('input[name="infm"][value="' + DEFAULT_Y + '"]').checked = true;
+          document.querySelector('input[name="incm"][value="' + DEFAULT_X + '"]').checked = true;
+          view.signal("focus", "None").signal("excl_new", false);
+          view.data("pin_store", []);
+          applyMeasures();
+          show(yEnd);
+        });
+      } catch (err) {
+        document.querySelector("#scatter").textContent = "Could not load scatter_time.json: " + err.message;
+        console.error("scatter", err);
+      }
+    }
+    embedProvScatter();
+
+    function makePanelFrames(panel) {
+      const FIELDS = ["informal_share", "tax_gdp", "gdp_pc", "population_m"];
+      const by = {};
+      panel.forEach(d => { (by[d.iso3] = by[d.iso3] || {})[d.year] = d; });
+      const years = [...new Set(panel.map(d => d.year))].sort((a, b) => a - b);
+      const yMin = years[0], yMax = years[years.length - 1];
+      const lerp = (a, b, f) => (a == null || b == null) ? null : a + (b - a) * f;
+
+      const ends = {};
+      Object.keys(by).forEach(iso => {
+        const ys = Object.keys(by[iso]).map(Number).sort((p, q) => p - q);
+        ends[iso] = { first: ys[0], last: ys[ys.length - 1] };
+      });
+
+      function frameAt(t) {
+        t = Math.max(yMin, Math.min(yMax, t));
+        const a = Math.min(Math.floor(t), yMax - 1), b = a + 1, f = t - a;
+        const rows = [];
+        Object.keys(by).forEach(iso => {
+          const r0 = by[iso][a], r1 = by[iso][b];
+          let row = null;
+          if (r0 && r1) {
+            row = { country: r0.country, iso3: iso, region: r0.region, group: r0.group, peer: !!r0.peer, year: t,
+                    informal_obs: f < 0.5 ? r0.informal_obs : r1.informal_obs };
+            FIELDS.forEach(k => { row[k] = lerp(r0[k], r1[k], f); });
+          } else if (t >= yMax && r1) {
+            row = { country: r1.country, iso3: iso, region: r1.region, group: r1.group, peer: !!r1.peer, year: t,
+                    informal_obs: r1.informal_obs };
+            FIELDS.forEach(k => { row[k] = r1[k]; });
+          }
+          if (row) rows.push(row);
+        });
+        const present = new Set(rows.map(r => r.iso3));
+        Object.keys(ends).forEach(iso => {
+          if (present.has(iso)) return;
+          const e = ends[iso];
+          let yr = null;
+          if (t < e.first && e.first - t <= 0.5) yr = e.first;
+          else if (t > e.last && t - e.last <= 0.5) yr = e.last;
+          else if (t === e.last) yr = e.last;
+          if (yr === null) return;
+          const r1 = by[iso][yr];
+          const row = { country: r1.country, iso3: iso, region: r1.region, group: r1.group, peer: !!r1.peer, year: t,
+                        informal_obs: r1.informal_obs };
+          FIELDS.forEach(k => { row[k] = r1[k]; });
+          rows.push(row);
+        });
+        return rows;
+      }
+
+      function domains(xvar, peersOnly) {
+        const rows = panel.filter(d => !peersOnly || d.peer || d.group === "Indonesia");
+        const xs = rows.map(d => d[xvar]).filter(v => v != null && v > 0);
+        const lo = Math.min(...xs), hi = Math.max(...xs);
+        if (xvar === "gdp_pc") return [Math.log10(lo * 0.85), Math.log10(hi * 1.15)];
+        const pad = (hi - lo) * 0.06;
+        return [Math.max(0, Math.floor(lo - pad)), Math.ceil(hi + pad)];
+      }
+      return { frameAt, domains, years: [yMin, yMax] };
+    }
+
+    function wireTimeBar(views, frameAt, yStart, yEnd, ids, yearsPerSecond, onFrame) {
+      const vs = Array.isArray(views) ? views : [views];
+      const slider = document.getElementById(ids.slider);
+      const label = document.getElementById(ids.label);
+      const btn = document.getElementById(ids.button);
+      let fa = frameAt, y0 = yStart, y1 = yEnd;
+      slider.min = y0; slider.max = y1; slider.value = y1;
+      label.textContent = Math.round(y1);
+
+      function show(t) {
+        if (onFrame) onFrame();
+        const rows = fa(t);
+        vs.forEach(v => v.data(ids.data, rows).run());
+        slider.value = t;
+        label.textContent = Math.round(t);
+      }
+      let playing = false, raf = null;
+      function stop() {
+        playing = false;
+        cancelAnimationFrame(raf);
+        btn.innerHTML = "&#9654;";
+        vs.forEach(v => v.signal("playing", false).run());
+      }
+      function play() {
+        if (playing) { stop(); return; }
+        playing = true;
+        btn.innerHTML = "&#10074;&#10074;";
+        vs.forEach(v => v.signal("playing", true));
+        let t = Number(slider.value);
+        if (t >= y1 - 0.001) t = y0;
+        let last = performance.now();
+        const step = now => {
+          t += (now - last) / 1000 * yearsPerSecond;
+          last = now;
+          if (t >= y1) { show(y1); stop(); return; }
+          show(t);
+          raf = requestAnimationFrame(step);
+        };
+        raf = requestAnimationFrame(step);
+      }
+      btn.addEventListener("click", play);
+      slider.addEventListener("input", () => { stop(); show(Number(slider.value)); });
+      function setSource(newFrameAt, a, b) {
+        stop();
+        fa = newFrameAt; y0 = a; y1 = b;
+        slider.min = a; slider.max = b;
+        show(b);
+      }
+      return { show, stop, setSource };
+    }
+
+    let sharedCard = null;
+    function makeCardTooltip(format) {
+      const ensure = () => {
+        if (!sharedCard) { sharedCard = document.createElement("div"); sharedCard.className = "vg-card"; document.body.appendChild(sharedCard); }
+        return sharedCard;
+      };
+      const hide = () => { if (sharedCard) sharedCard.style.display = "none"; };
+      const handler = (h, event, item, value) => {
+        const box = ensure();
+        if (value == null || value === "" || (event && event.type === "mouseout")) { hide(); return; }
+        box.innerHTML = format(value);
+        box.style.display = "block";
+        const gap = 14, w = box.offsetWidth, ht = box.offsetHeight;
+        let x = event.clientX + gap, y = event.clientY + gap;
+        if (x + w > window.innerWidth - 8) x = event.clientX - w - gap;
+        if (y + ht > window.innerHeight - 8) y = event.clientY - ht - gap;
+        box.style.left = Math.max(8, x) + "px";
+        box.style.top = Math.max(8, y) + "px";
+      };
+      return { handler, hide };
+    }
+
+    function mapCard(v) {
+      let html = '<div class="tip-card"><div class="tip-title">' + v["Province"] + '</div>' +
+        '<div class="tip-sub">2025</div>' +
+        '<div class="tip-block"><div class="tip-label">Share of workers in informal jobs</div>' +
+          '<div class="tip-value">' + v["Share of workers in informal jobs (%)"] + '%</div></div>';
+      if (v["Workers in informal jobs (millions)"] !== undefined) {
+        html += '<div class="tip-block"><div class="tip-label">Number of workers in informal jobs (estimate)</div>' +
+          '<div class="tip-value">' + v["Workers in informal jobs (millions)"] + ' million</div></div>' +
+          '<div class="tip-note">All employed people: ' + v["All employed people"] + '</div>';
+      }
+      return html + '</div>';
+    }
+
+    function peersCard(v) {
+      return '<div class="tip-card">' +
+        '<div class="tip-title">' + v["Country"] + '</div>' +
+        '<div class="tip-sub">' + v["Year"] + ' &middot; ' + v["Region"] + '</div>' +
+        '<div class="tip-block"><div class="tip-label">Informal employment (ILO definition)</div>' +
+          '<div class="tip-value">' + v["Informal share (%)"] + '%</div>' +
+          '<div class="tip-label">' + v["Informality data"] + '</div></div>' +
+        '<div class="tip-block"><div class="tip-label">Tax-to-GDP ratio</div>' +
+          '<div class="tip-value">' + v["Tax-to-GDP ratio (%)"] + '%</div></div>' +
+        '<div class="tip-block"><div class="tip-label">GDP per person (PPP)</div>' +
+          '<div class="tip-value">$' + v["GDP per person (PPP $)"] + '</div></div>' +
+        '<div class="tip-note">' + v["Income group"] + ' &middot; population ' + v["Population (million)"] + ' million</div></div>';
+    }
+
+    async function embedPeersTime() {
+      const DEFAULT_X = "tax_gdp", DEFAULT_SCOPE = "all";
+      try {
+        const START_YEAR = 2016, END_YEAR = 2023;
+        const FOCUS_ISO3 = new Set([
+          "ARG","AUS","BRA","CAN","CHN","FRA","DEU","IND","IDN","ITA","JPN","MEX","RUS","SAU","ZAF","TUR","USA",
+          "BRN","KHM","LAO","MYS","MMR","PHL","SGP","THA","VNM",
+          "ESP","NLD","BEL","IRL","GRC","HUN"
+        ]);
+        const panelAll = await getJSON("data/peers_panel.json");
+        if (!panelAll.some(d => d.peer !== undefined)) {
+          throw new Error("data/peers_panel.json is the older version (it has no 'peer' column and only about 35 countries). " +
+                          "Re-run peers_panel_all.py in Colab and replace the file in the data folder.");
+        }
+        const panel = panelAll.filter(d => d.year >= START_YEAR && d.year <= END_YEAR &&
+          (d.peer || d.group === "Indonesia" || FOCUS_ISO3.has(d.iso3)));
+        const F = makePanelFrames(panel);
+        const [y0, y1] = F.years;
+
+        const spec = await getJSON("countries.json");
+        const d0 = F.domains(DEFAULT_X, false);
+        spec.params.forEach(p => {
+          if (p.name === "xmin") p.value = d0[0];
+          if (p.name === "xmax") p.value = d0[1];
+        });
+        spec.datasets = { pframe: F.frameAt(y1) };
+        const tip = makeCardTooltip(peersCard);
+        const result = await embedChart("#peers", spec, { renderer: "canvas", tooltip: tip.handler });
+        const view = result.view;
+        document.getElementById("peers").addEventListener("mouseleave", tip.hide);
+        const bar = wireTimeBar(view, F.frameAt, y0, y1,
+          { slider: "peers_slider", label: "peers_year", button: "peers_play", data: "pframe" }, 0.9, tip.hide);
+
+        function apply() {
+          const xv = document.querySelector('input[name="pxm"]:checked').value;
+          const sc = document.querySelector('input[name="scope"]:checked').value;
+          const d = F.domains(xv, sc === "peers");
+          view.signal("xvar", xv).signal("scope", sc).signal("xmin", d[0]).signal("xmax", d[1]).run();
+        }
+        document.querySelectorAll('input[name="pxm"], input[name="scope"]').forEach(r =>
+          r.addEventListener("change", apply));
+
+        document.getElementById("peers_reset").addEventListener("click", () => {
+          bar.stop();
+          document.querySelector('input[name="pxm"][value="' + DEFAULT_X + '"]').checked = true;
+          document.querySelector('input[name="scope"][value="' + DEFAULT_SCOPE + '"]').checked = true;
+          apply();
+          bar.show(y1);
+        });
+      } catch (err) {
+        document.querySelector("#peers").textContent = "Could not load the countries chart: " + err.message;
+        console.error("peers", err);
+      }
+    }
+    embedPeersTime();
+
+    const KIND_LABEL = { 1: "Own-account worker", 2: "Own-account, temporary/unpaid helpers", 3: "Employer (permanent workers)",
+                         4: "Employee", 5: "Casual worker, agriculture", 6: "Casual worker, non-agriculture", 7: "Unpaid family worker" };
+    const KIND_ORDER = ["Employee", "Employer (permanent workers)", "Own-account worker", "Own-account, temporary/unpaid helpers",
+                        "Casual worker, non-agriculture", "Casual worker, agriculture", "Unpaid family worker"];
+
+    function kindsCard(v) {
+      if (v["Informal total (%)"] !== undefined) {
+        return '<div class="tip-card"><div class="tip-title">Informal types of work</div>' +
+          '<div class="tip-sub">' + v["Year"] + '</div>' +
+          '<div class="tip-block"><div class="tip-label">Share of all workers in the five informal types</div><div class="tip-value">' + v["Informal total (%)"] + '%</div></div></div>';
+      }
+      return '<div class="tip-card"><div class="tip-title">' + v["Type of work"] + '</div>' +
+        '<div class="tip-sub">' + v["Year"] + ' &middot; counts as ' + String(v["Counts as"]).toLowerCase() + ' work</div>' +
+        '<div class="tip-block"><div class="tip-label">Share of all workers</div><div class="tip-value">' + v["Share of workers (%)"] + '%</div></div>' +
+        '<div class="tip-block"><div class="tip-label">Number of workers</div><div class="tip-value">' + v["Workers (million)"] + ' million</div></div></div>';
+    }
+
+    function whoCard(v) {
+      return '<div class="tip-card"><div class="tip-title">' + v["Group"] + '</div>' +
+        '<div class="tip-sub">2018 to ' + v["Latest year"] + '</div>' +
+        '<div class="tip-block"><div class="tip-label">Change in the informal share of the group\'s workers</div><div class="tip-value">' + v["Change (points)"] + ' points</div></div>' +
+        '<div class="tip-note">Informal share: ' + v["Informal share in 2018 (%)"] + '% in 2018, ' + v["Informal share in the latest year (%)"] + '% in ' + v["Latest year"] + '</div></div>';
+    }
+
+    async function embedKinds() {
+      try {
+        const work = await getJSON("data/work_status.json");
+        const spec = await getJSON("kinds_chart.json");
+
+        (function () {
+          const el = document.getElementById("kinds_prov_line"); if (!el) return;
+          const inf = {};
+          work.forEach(d => { if (d.region === "INDONESIA" || !d.informal) return; inf[d.region] = inf[d.region] || {}; inf[d.region][d.year] = (inf[d.region][d.year] || 0) + d.share; });
+          const last = Math.max.apply(null, work.map(d => d.year));
+          const rows = Object.keys(inf).filter(r => inf[r][2018] != null && inf[r][2019] != null && inf[r][last] != null)
+            .map(r => ({ k: r, n: prettyProvince(r), gap: inf[r][last] - Math.max(inf[r][2018], inf[r][2019]) }));
+          if (!rows.length) return;
+          const f = r => r.n + " (" + (r.gap >= 0 ? "+" : "-") + Math.abs(r.gap).toFixed(1) + ")";
+          const worse = rows.filter(r => r.gap > 0).sort((a, b) => b.gap - a.gap);
+          const back = rows.filter(r => r.gap <= 0).sort((a, b) => a.gap - b.gap);
+          const f3 = r => r.n + " (" + (r.gap >= 0 ? "+" : "-") + Math.abs(r.gap).toFixed(1) + ")";
+          const exampleOk = r => r.k !== "PAPUA";
+          let s = "By " + last + ", informality is still above its pre-COVID level (the higher of 2018 and 2019) in <strong>" + worse.length + " of " + rows.length + " provinces</strong>";
+          if (worse.length) s += ", most in " + worse.slice(0, 3).map(f3).join(", ");
+          s += ". It is back at or below its 2018 or 2019 level";
+          const ex = back.filter(exampleOk).slice(0, 2);
+          if (ex.length) s += ", for example " + ex.map(f3).join(" and ");
+          if (rows.some(r => r.k === "PAPUA")) s += ". Papua also appears to improve, but only because it was split into four provinces in 2022, so it is not comparable";
+          s += ". The new provinces are left out because their data start in 2024.";
+          el.innerHTML = s;
+        })();
+        const rowsFor = region => work.filter(d => d.region === region).map(d => ({
+          year: d.year, code: d.code, status: KIND_LABEL[d.code], informal: d.informal, share: d.share,
+          workers_m: d.workers / 1e6, ord: KIND_ORDER.indexOf(KIND_LABEL[d.code])
+        }));
+        const sel = document.getElementById("kinds_region");
+        const provinces = [...new Set(work.map(d => d.region))].filter(r => r !== "INDONESIA").sort();
+        sel.innerHTML = '<option value="INDONESIA">Indonesia (National Level)</option>' +
+          provinces.map(r => '<option value="' + r + '">' + prettyProvince(r) + '</option>').join("");
+        spec.datasets = { kdata: rowsFor("INDONESIA") };
+        const tip = makeCardTooltip(kindsCard);
+        const result = await embedChart("#kinds", spec, { renderer: "canvas", tooltip: tip.handler });
+        const view = result.view;
+        const setHover = yr => { if (view.signal("hover_year") !== yr) view.signal("hover_year", yr).run(); };
+        view.addEventListener("mousemove", (event, item) => {
+          setHover(item && item.datum && item.datum.year != null ? item.datum.year : -1);
+        });
+        document.getElementById("kinds").addEventListener("mouseleave", () => { tip.hide(); setHover(-1); });
+        const choose = region => { tip.hide(); setHover(-1); view.data("kdata", rowsFor(region)).run(); };
+        sel.addEventListener("change", () => choose(sel.value));
+      } catch (err) {
+        document.querySelector("#kinds").textContent = "Could not load the types-of-work chart: " + err.message;
+        console.error("kinds", err);
+      }
+    }
+    embedKinds();
+
+    async function embedWho() {
+      try {
+        const rows = await getJSON("data/who_informal.json");
+        const spec = await getJSON("who_chart.json");
+        const yr = Math.max(...rows.map(d => d.year));
+
+        const changes = [];
+        ["Education", "Age", "Sex", "Area"].forEach(dim => {
+          const r = rows.filter(d => d.dimension === dim && d.group !== "All workers");
+          const base = {}, cur = {};
+          r.forEach(d => { if (d.year === 2018) base[d.group_raw] = d.informal_share; if (d.year === yr) cur[d.group_raw] = d.informal_share; });
+          Object.keys(cur).filter(k => base[k] != null).forEach(k => changes.push(cur[k] - base[k]));
+        });
+        const lo0 = Math.min(0, ...changes), hi0 = Math.max(0, ...changes), span0 = (hi0 - lo0) || 1;
+        const L = { lo: Math.floor(lo0 - span0 * 0.25), hi: Math.ceil(hi0 + span0 * 0.25), shown: Math.ceil(hi0) };
+
+        const tip = makeCardTooltip(whoCard);
+        const result = await embedChart("#who", spec, { renderer: "canvas", tooltip: tip.handler });
+        const view = result.view;
+        document.getElementById("who").addEventListener("mouseleave", tip.hide);
+
+        const whoLine = document.getElementById("who_line");
+        const sign = v => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(1);
+        function describeChange(dim) {
+          const r = rows.filter(d => d.dimension === dim);
+          const base = {}, now = {}, name = {};
+          r.forEach(d => {
+            name[d.group_raw] = d.group === "Universitas" ? "University" : d.group === "Diploma I/II/III" ? "Diploma (I to III)" : d.group;
+            if (d.year === 2018) base[d.group_raw] = d.informal_share;
+            if (d.year === yr) now[d.group_raw] = d.informal_share;
+          });
+          const all = Object.keys(now).filter(k => name[k] === "All workers" && base[k] != null).map(k => now[k] - base[k])[0];
+          const list = Object.keys(now).filter(k => name[k] !== "All workers" && base[k] != null).map(k => ({ n: name[k], c: now[k] - base[k] })).sort((a, b) => b.c - a.c);
+          if (!list.length) return "";
+          const item = x => x.n + " (" + sign(x.c) + ")";
+          let s;
+          if (list.length <= 3) s = "Change since 2018, in points: " + list.map(item).join(", ") + ".";
+          else s = "Change since 2018, in points. Highest: " + list.slice(0, 3).map(item).join(", ") + ". Lowest: " + item(list[list.length - 1]) + ".";
+          return s + (all == null ? "" : " All workers: " + sign(all) + ".");
+        }
+
+        const whoRead = document.getElementById("who_read");
+        function readingExample(dim) {
+          const r = rows.filter(d => d.dimension === dim && d.group !== "All workers");
+          const base = {}, now = {}, name = {};
+          r.forEach(d => {
+            name[d.group_raw] = d.group === "Universitas" ? "University" : d.group === "Diploma I/II/III" ? "Diploma (I to III)" : d.group;
+            if (d.year === 2018) base[d.group_raw] = d.informal_share;
+            if (d.year === yr) now[d.group_raw] = d.informal_share;
+          });
+          const top = Object.keys(now).filter(k => base[k] != null).map(k => ({ n: name[k], a: base[k], b: now[k] })).sort((x, y) => (y.b - y.a) - (x.b - x.a))[0];
+          if (!top) return "";
+          const dir = top.b >= top.a ? "increase" : "decrease";
+          return "<strong>How to read the chart:</strong> Hover over a bar to see how informality rates have changed across socioeconomic groups. For example, for <strong>" + top.n + "</strong>, the share working informally " +
+                 (top.b >= top.a ? "rose" : "fell") + " from " + top.a.toFixed(1) + "% in 2018 to " + top.b.toFixed(1) + "% in " + yr + ". The bar represents this " + dir + " of " + Math.abs(top.b - top.a).toFixed(1) +
+                 "pp, not the group\u2019s share of the total informal workforce.";
+        }
+
+        function apply() {
+          const dim = document.querySelector('input[name="dim"]:checked').value;
+          whoRead.innerHTML = readingExample(dim);
+          whoLine.textContent = describeChange(dim);
+          tip.hide();
+          view.signal("dim", dim).signal("yr", yr).signal("xmin", L.lo).signal("xmax", L.hi).signal("shown_max", L.shown).run();
+        }
+        document.querySelectorAll('input[name="dim"]').forEach(r => r.addEventListener("change", apply));
+        apply();
+      } catch (err) {
+        document.querySelector("#who").textContent = "Could not load the who-is-informal chart: " + err.message;
+        console.error("who", err);
+      }
+    }
+    embedWho();
+
+    async function embedEarnings() {
+      try {
+        const spec = await getJSON("earnings_morph.json");
+        const rows = await getJSON("data/earnings_2025.json");
+        const mwRows = await getJSON("data/min_wage_2025.json");
+        const workers = await getJSON("data/scenario_workers.json");
+
+        const place = {};
+        const which = { "Casual workers": "cas", "Own-account workers": "own", "Employees": "emp" };
+        rows.forEach(r => { if (which[r.group]) { (place[r.province] = place[r.province] || {})[which[r.group]] = r.income_million; } });
+        mwRows.forEach(r => { (place[r.province] = place[r.province] || {}).min = r.min_wage_million; });
+        const employed = workers.reduce((s, d) => s + d.employed, 0);
+        place.INDONESIA = { cas: 1.69, own: 2.05, emp: 3.33,
+          min: Math.round(workers.reduce((s, d) => s + ((place[d.province] || {}).min || 0) * d.employed, 0) / employed * 1000) / 1000 };
+
+        const sel = document.getElementById("earn_place");
+        const names = Object.keys(place).filter(p => p !== "INDONESIA").sort();
+        sel.innerHTML = '<option value="INDONESIA">Indonesia (National Level)</option>' +
+          names.map(p => '<option value="' + p + '">' + prettyProvince(p) + '</option>').join("");
+
+        const SIG = { own: "v_own", min: "v_min" };
+        const cur = Object.assign({}, place.INDONESIA);
+        spec.params.forEach(p => { Object.keys(SIG).forEach(k => { if (p.name === SIG[k]) p.value = cur[k]; }); });
+        const result = await embedChart("#earn_morph", spec, { renderer: "canvas" });
+        const view = result.view;
+
+        const line = document.getElementById("earn_line");
+        function taxRate(m) {
+          const pkp = Math.max(0, m * 12 - 54);
+          const tax = 0.05 * Math.min(pkp, 60) + 0.15 * Math.max(0, Math.min(pkp, 250) - 60) + 0.25 * Math.max(0, Math.min(pkp, 500) - 250) +
+                      0.30 * Math.max(0, Math.min(pkp, 5000) - 500) + 0.35 * Math.max(0, pkp - 5000);
+          return m > 0 ? tax / (m * 12) * 100 : 0;
+        }
+        const taxWords = m => taxRate(m) < 0.05 ? "no income tax" : "about " + taxRate(m).toFixed(1) + "% of earnings in income tax";
+        function describe(name) {
+          const t = place[name], where = name === "INDONESIA" ? "Indonesia" : prettyProvince(name);
+          const pc = v => Math.round(v / 4.5 * 100) + "%";
+          line.innerHTML = "In <strong>" + where + "</strong>, own-account workers earn on average <strong>Rp" + t.own.toFixed(2) + " million</strong> a month (" + pc(t.own) +
+                  " of the tax-free level): " + taxWords(t.own) + ". A formal job at the legal minimum wage pays <strong>Rp" + t.min.toFixed(2) + " million</strong> (" + pc(t.min) +
+                  "): " + taxWords(t.min) + ".";
+        }
+        describe("INDONESIA");
+
+        let frame = null;
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        function morphTo(name) {
+          const target = place[name], from = Object.assign({}, cur), t0 = performance.now(), dur = 800;
+          cancelAnimationFrame(frame);
+          const step = now => {
+            const p = Math.min(1, (now - t0) / dur), e = ease(p);
+            Object.keys(SIG).forEach(k => {
+              const to = (target[k] === undefined || isNaN(target[k])) ? from[k] : target[k];
+              cur[k] = from[k] + (to - from[k]) * e;
+              view.signal(SIG[k], cur[k]);
+            });
+            view.run();
+            if (p < 1) frame = requestAnimationFrame(step);
+          };
+          frame = requestAnimationFrame(step);
+          describe(name);
+        }
+        sel.addEventListener("change", () => {
+          morphTo(sel.value);
+          if (window.__prizeSetPlace) window.__prizeSetPlace(sel.value);
+        });
+      } catch (err) {
+        document.querySelector("#earn_morph").textContent = "Could not load the earnings chart: " + err.message;
+        console.error("earnings", err);
+      }
+    }
+    embedEarnings();
+
+    async function embedPrize() {
+      try {
+        const spec = await getJSON("prize.json");
+        const workers = await getJSON("data/scenario_workers.json");
+        const mwRows = await getJSON("data/min_wage_2025.json");
+        const earnRows = await getJSON("data/earnings_2025.json");
+        const mw = {}; mwRows.forEach(d => { mw[d.province] = d.min_wage_million; });
+        const ownBy = {}; earnRows.forEach(r => { if (r.group === "Own-account workers") ownBy[r.province] = r.income_million; });
+        const empBy = {}; workers.forEach(d => { empBy[d.province] = d.employed; });
+
+        const SIGMA = 0.8454;
+        const erf = x => { const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+          return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); };
+        const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+        const call = (m, K) => { const d1 = (Math.log(m / K) + SIGMA * SIGMA / 2) / SIGMA; return m * Phi(d1) - K * Phi(d1 - SIGMA); };
+        const taxPerWorker = m => { const c = [4.5, 114 / 12, 304 / 12, 554 / 12, 5054 / 12].map(K => call(m, K));
+          return 12 * (0.05 * (c[0] - c[1]) + 0.15 * (c[1] - c[2]) + 0.25 * (c[2] - c[3]) + 0.30 * (c[3] - c[4]) + 0.35 * c[4]); };
+
+        const NATIONAL_TAX = 1932.4;
+        const AVG_TAX = Math.round(1932.4 / 60.81 * 100) / 100;
+        const EMPLOYEE_PAY = 3.33;
+        const employed = workers.reduce((s, d) => s + d.employed, 0);
+        const nationalMin = workers.reduce((s, d) => s + (mw[d.province] || 0) * d.employed, 0) / employed;
+
+        function inputsFor(name) {
+          const national = name === "INDONESIA" || !empBy[name] || !ownBy[name] || !mw[name];
+          const wpp = national ? 1.4654 : empBy[name] / 100 / 1e6;
+          const own = national ? 2.05 : ownBy[name], min = national ? nationalMin : mw[name];
+          const rLo = own / EMPLOYEE_PAY, rHi = min / EMPLOYEE_PAY;
+          const raw = 10 * wpp * taxPerWorker(min) * 1.15;
+          const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+          return { label: national ? "Indonesia" : prettyProvince(name), wpp: wpp, perLo: wpp * taxPerWorker(own), perHi: wpp * taxPerWorker(min),
+                   rLo: rLo, rHi: rHi, xmax: Math.ceil(raw / pow * 2) / 2 * pow };
+        }
+        let cur = inputsFor("INDONESIA");
+        const set = (n, v) => spec.params.forEach(p => { if (p.name === n) p.value = v; });
+        set("avg_tax", AVG_TAX); set("wpp", cur.wpp); set("per_lo", cur.perLo); set("per_hi", cur.perHi); set("r_lo", cur.rLo); set("r_hi", cur.rHi); set("ymax", cur.xmax); set("place_name", cur.label); set("nat_tax", NATIONAL_TAX);
+
+        const result = await embedChart("#prize", spec, { renderer: "canvas" });
+        const view = result.view;
+        const slider = document.getElementById("prize_pts"), val = document.getElementById("prize_pts_val"), line = document.getElementById("prize_line");
+        const fmt = v => v < 10 ? v.toFixed(1) : String(Math.round(v));
+        const range = (lo, hi) => hi < 1 ? "Rp" + Math.round(lo * 1000) + " to " + Math.round(hi * 1000) + " billion" : "Rp" + fmt(lo) + " to " + fmt(hi) + " trillion";
+        function update() {
+          const pts = Number(slider.value);
+          val.textContent = pts.toFixed(1) + " points";
+          view.signal("pts", pts).run();
+          if (pts === 0) { line.textContent = "Move the slider to see what a fall in informality would be worth."; return; }
+          const w = pts * cur.wpp * 1e6;
+          line.innerHTML = "In <strong>" + cur.label + "</strong>, a fall of <strong>" + pts.toFixed(1) + " points</strong> means about " +
+            (Math.round(w / 1000) * 1000).toLocaleString("en-US") + " more formal workers. Income tax on their own pay: about <strong>" + range(pts * cur.perLo, pts * cur.perHi) +
+            "</strong> a year (the line below). Not drawn: all taxes, if each worker's tax followed their pay, would be <strong>" + range(pts * cur.wpp * AVG_TAX * cur.rLo, pts * cur.wpp * AVG_TAX * cur.rHi) +
+            "</strong> a year, about " + Math.round(((cur.rLo + cur.rHi) / 2 * cur.wpp * AVG_TAX) / ((cur.perLo + cur.perHi) / 2)) + " times as much.";
+        }
+        slider.addEventListener("input", update);
+        window.__prizeSetPlace = name => {
+          cur = inputsFor(name);
+          view.signal("wpp", cur.wpp).signal("per_lo", cur.perLo).signal("per_hi", cur.perHi).signal("r_lo", cur.rLo).signal("r_hi", cur.rHi).signal("ymax", cur.xmax).signal("place_name", cur.label);
+          update();
+        };
+        update();
+      } catch (err) {
+        document.querySelector("#prize").textContent = "Could not load the prize chart: " + err.message;
+        console.error("prize", err);
+      }
+    }
+    embedPrize();
+
+    const SELF_CHECK = true;
+    async function selfCheck() {
+      const files = [
+        "combined_map.json", "kinds_chart.json", "who_chart.json", "scatter_time.json",
+        "countries.json", "earnings_morph.json", "prize.json",
+        "data/indonesia-38-provinces.topo.json", "data/province_centroids.json", "data/informality_2025.json",
+        "data/informality_sectors.json", "data/informality_income_by_province.json",
+        "data/informal_employment_national.csv", "data/scenario_workers.json", "data/earnings_2025.json", "data/min_wage_2025.json",
+        "data/peers_panel.json", "data/work_status.json", "data/who_informal.json"
+      ];
+      const problems = [];
+      await Promise.all(files.map(async f => {
+        try {
+          const r = await fetch(f);
+          if (!r.ok) { problems.push(f + " (not found, HTTP " + r.status + ")"); return; }
+          const t = await r.text();
+          if (f.endsWith(".json")) { try { JSON.parse(t); } catch (e) { problems.push(f + " (not valid JSON)"); } }
+          if (f === "data/peers_panel.json" && !t.includes('"peer"')) {
+            problems.push(f + " (older version: re-run peers_panel_all.py in Colab and replace this file)");
+          }
+        } catch (e) { problems.push(f + " (" + e.message + ")"); }
+      }));
+      if (problems.length) {
+        const box = document.createElement("div");
+        box.style.cssText = "background:#fff3cd;border:1px solid #e0c36a;padding:8px 12px;font-size:13px;margin:12px 0;";
+        box.innerHTML = "<strong>Files the page could not read:</strong><ul style='margin:4px 0 0 18px'>" +
+          problems.map(p => "<li>" + p + "</li>").join("") + "</ul>";
+        document.body.insertBefore(box, document.body.firstChild);
+      }
+    }
+    if (SELF_CHECK) selfCheck();
   </script>
 </body>
 </html>

@@ -1,0 +1,792 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Map of Indonesia's 38 provinces with three views chosen by buttons: provinces coloured by the percentage of workers in informal jobs, circles sized by the number of workers in informal jobs, or both together. Circles are largest in Java, while the highest percentages are in the east.",
+  "title": {
+    "text": "Share of informal jobs by province in Indonesia (BPS, 2025)",
+    "subtitle": [
+      "Use the buttons on the right to change the view. Hover for the numbers."
+    ],
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "fontSize": 13,
+    "anchor": "start",
+    "offset": 10,
+    "fontWeight": "bold",
+    "subtitleFontStyle": "italic"
+  },
+  "width": 860,
+  "height": 430,
+  "projection": {
+    "type": "mercator",
+    "center": {
+      "expr": "[cx, cy]"
+    },
+    "scale": {
+      "expr": "sc"
+    },
+    "translate": [
+      430.0,
+      215.0
+    ]
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/indonesia-38-provinces.topo.json",
+        "format": {
+          "type": "topojson",
+          "feature": "indonesia-38-prov-topo"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#EEEEEE",
+        "stroke": "white",
+        "strokeWidth": 0.6
+      },
+      "transform": [
+        {
+          "lookup": "properties.PROVINSI",
+          "from": {
+            "data": {
+              "url": "data/informality_2025.json"
+            },
+            "key": "map_name",
+            "fields": [
+              "informal_share"
+            ]
+          }
+        }
+      ],
+      "encoding": {
+        "fill": {
+          "condition": {
+            "test": "mode == 'rate'",
+            "field": "informal_share",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                30,
+                100
+              ],
+              "range": [
+                "#FBE0DC",
+                "#DC3220"
+              ],
+              "clamp": true
+            },
+            "legend": null
+          },
+          "value": "#EEEEEE"
+        },
+        "tooltip": [
+          {
+            "field": "properties.PROVINSI",
+            "title": "Province"
+          },
+          {
+            "field": "informal_share",
+            "title": "Share of workers in informal jobs (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "province": "SUMATERA UTARA",
+            "name": "Sumatera Utara",
+            "llon": 101.2,
+            "llat": 5.7,
+            "anc": "left"
+          },
+          {
+            "province": "JAWA BARAT",
+            "name": "Jawa Barat",
+            "llon": 105.4,
+            "llat": -10.9,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TENGAH",
+            "name": "Jawa Tengah",
+            "llon": 108.6,
+            "llat": -13.0,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TIMUR",
+            "name": "Jawa Timur",
+            "llon": 114.4,
+            "llat": -11.0,
+            "anc": "left"
+          },
+          {
+            "province": "KALIMANTAN BARAT",
+            "name": "Kalimantan Barat",
+            "llon": 108.7,
+            "llat": 3.7,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI SELATAN",
+            "name": "Sulawesi Selatan",
+            "llon": 117.2,
+            "llat": -5.4,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI TENGAH",
+            "name": "Sulawesi Tengah",
+            "llon": 119.8,
+            "llat": 3.5,
+            "anc": "right"
+          },
+          {
+            "province": "NUSA TENGGARA TIMUR",
+            "name": "Nusa Tenggara Timur",
+            "llon": 123.7,
+            "llat": -11.8,
+            "anc": "left"
+          },
+          {
+            "province": "MALUKU",
+            "name": "Maluku",
+            "llon": 131.6,
+            "llat": -7.6,
+            "anc": "left"
+          },
+          {
+            "province": "DKI JAKARTA",
+            "name": "DKI Jakarta (Capital city)",
+            "llon": 107.4,
+            "llat": -4.5,
+            "anc": "left"
+          },
+          {
+            "province": "PAPUA TENGAH",
+            "name": "Papua Tengah",
+            "llon": 135.9,
+            "llat": 0.4,
+            "anc": "right"
+          },
+          {
+            "province": "PAPUA PEGUNUNGAN",
+            "name": "Papua Pegunungan",
+            "llon": 138.7,
+            "llat": 2.3,
+            "anc": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "mode != 'rate'"
+        },
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/province_centroids.json"
+            },
+            "key": "province",
+            "fields": [
+              "lon",
+              "lat"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.lon + (datum.llon - datum.lon) * 1040 / sc",
+          "as": "plon"
+        },
+        {
+          "calculate": "datum.lat + (datum.llat - datum.lat) * 1040 / sc",
+          "as": "plat"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#444444",
+        "strokeWidth": 0.9,
+        "opacity": 0.9,
+        "strokeDash": [
+          4,
+          3
+        ]
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "longitude2": {
+          "field": "lon"
+        },
+        "latitude2": {
+          "field": "plat"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "province": "SUMATERA UTARA",
+            "name": "Sumatera Utara",
+            "llon": 101.2,
+            "llat": 5.7,
+            "anc": "left"
+          },
+          {
+            "province": "JAWA BARAT",
+            "name": "Jawa Barat",
+            "llon": 105.4,
+            "llat": -10.9,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TENGAH",
+            "name": "Jawa Tengah",
+            "llon": 108.6,
+            "llat": -13.0,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TIMUR",
+            "name": "Jawa Timur",
+            "llon": 114.4,
+            "llat": -11.0,
+            "anc": "left"
+          },
+          {
+            "province": "KALIMANTAN BARAT",
+            "name": "Kalimantan Barat",
+            "llon": 108.7,
+            "llat": 3.7,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI SELATAN",
+            "name": "Sulawesi Selatan",
+            "llon": 117.2,
+            "llat": -5.4,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI TENGAH",
+            "name": "Sulawesi Tengah",
+            "llon": 119.8,
+            "llat": 3.5,
+            "anc": "right"
+          },
+          {
+            "province": "NUSA TENGGARA TIMUR",
+            "name": "Nusa Tenggara Timur",
+            "llon": 123.7,
+            "llat": -11.8,
+            "anc": "left"
+          },
+          {
+            "province": "MALUKU",
+            "name": "Maluku",
+            "llon": 131.6,
+            "llat": -7.6,
+            "anc": "left"
+          },
+          {
+            "province": "DKI JAKARTA",
+            "name": "DKI Jakarta (Capital city)",
+            "llon": 107.4,
+            "llat": -4.5,
+            "anc": "left"
+          },
+          {
+            "province": "PAPUA TENGAH",
+            "name": "Papua Tengah",
+            "llon": 135.9,
+            "llat": 0.4,
+            "anc": "right"
+          },
+          {
+            "province": "PAPUA PEGUNUNGAN",
+            "name": "Papua Pegunungan",
+            "llon": 138.7,
+            "llat": 2.3,
+            "anc": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "mode != 'rate'"
+        },
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/province_centroids.json"
+            },
+            "key": "province",
+            "fields": [
+              "lon",
+              "lat"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.lon + (datum.llon - datum.lon) * 1040 / sc",
+          "as": "plon"
+        },
+        {
+          "calculate": "datum.lat + (datum.llat - datum.lat) * 1040 / sc",
+          "as": "plat"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#444444",
+        "strokeWidth": 0.9,
+        "opacity": 0.9,
+        "strokeDash": [
+          4,
+          3
+        ]
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "plat",
+          "type": "quantitative"
+        },
+        "longitude2": {
+          "field": "plon"
+        },
+        "latitude2": {
+          "field": "plat"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/province_centroids.json"
+      },
+      "transform": [
+        {
+          "filter": "mode != 'rate'"
+        },
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/scenario_workers.json"
+            },
+            "key": "province",
+            "fields": [
+              "informal_workers",
+              "informal_share",
+              "employed"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.informal_workers / 1000000",
+          "as": "workers_m"
+        },
+        {
+          "calculate": "max(0, min(1, (datum.informal_share - 30) / 70))",
+          "as": "tcol"
+        },
+        {
+          "calculate": "mode == 'both' ? rgb(round(251 - 31 * datum.tcol), round(224 - 174 * datum.tcol), round(220 - 188 * datum.tcol)) + '' : '#005AB5'",
+          "as": "circle_col"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "opacity": 0.85,
+            "stroke": "#7A1B10",
+            "strokeWidth": 0.6
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "size": {
+              "field": "workers_m",
+              "type": "quantitative",
+              "title": "Workers in informal jobs (millions)",
+              "scale": {
+                "type": "linear",
+                "zero": true,
+                "domain": [
+                  0,
+                  16
+                ],
+                "range": [
+                  25,
+                  2100
+                ],
+                "clamp": true
+              },
+              "legend": null
+            },
+            "color": {
+              "field": "circle_col",
+              "type": "nominal",
+              "scale": null,
+              "legend": null
+            },
+            "order": {
+              "field": "informal_workers",
+              "type": "quantitative",
+              "sort": "descending"
+            },
+            "tooltip": [
+              {
+                "field": "map_name",
+                "title": "Province"
+              },
+              {
+                "field": "workers_m",
+                "title": "Workers in informal jobs (millions)",
+                "format": ".2f"
+              },
+              {
+                "field": "informal_share",
+                "title": "Share of workers in informal jobs (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "employed",
+                "title": "All employed people",
+                "format": ",.0f"
+              }
+            ],
+            "stroke": {
+              "value": "#7A1B10"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "province": "SUMATERA UTARA",
+            "name": "Sumatera Utara",
+            "llon": 101.2,
+            "llat": 5.7,
+            "anc": "left"
+          },
+          {
+            "province": "JAWA BARAT",
+            "name": "Jawa Barat",
+            "llon": 105.4,
+            "llat": -10.9,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TENGAH",
+            "name": "Jawa Tengah",
+            "llon": 108.6,
+            "llat": -13.0,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TIMUR",
+            "name": "Jawa Timur",
+            "llon": 114.4,
+            "llat": -11.0,
+            "anc": "left"
+          },
+          {
+            "province": "KALIMANTAN BARAT",
+            "name": "Kalimantan Barat",
+            "llon": 108.7,
+            "llat": 3.7,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI SELATAN",
+            "name": "Sulawesi Selatan",
+            "llon": 117.2,
+            "llat": -5.4,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI TENGAH",
+            "name": "Sulawesi Tengah",
+            "llon": 119.8,
+            "llat": 3.5,
+            "anc": "right"
+          },
+          {
+            "province": "NUSA TENGGARA TIMUR",
+            "name": "Nusa Tenggara Timur",
+            "llon": 123.7,
+            "llat": -11.8,
+            "anc": "left"
+          },
+          {
+            "province": "MALUKU",
+            "name": "Maluku",
+            "llon": 131.6,
+            "llat": -7.6,
+            "anc": "left"
+          },
+          {
+            "province": "DKI JAKARTA",
+            "name": "DKI Jakarta (Capital city)",
+            "llon": 107.4,
+            "llat": -4.5,
+            "anc": "left"
+          },
+          {
+            "province": "PAPUA TENGAH",
+            "name": "Papua Tengah",
+            "llon": 135.9,
+            "llat": 0.4,
+            "anc": "right"
+          },
+          {
+            "province": "PAPUA PEGUNUNGAN",
+            "name": "Papua Pegunungan",
+            "llon": 138.7,
+            "llat": 2.3,
+            "anc": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "mode != 'rate'"
+        },
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/province_centroids.json"
+            },
+            "key": "province",
+            "fields": [
+              "lon",
+              "lat"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.lon + (datum.llon - datum.lon) * 1040 / sc",
+          "as": "plon"
+        },
+        {
+          "calculate": "datum.lat + (datum.llat - datum.lat) * 1040 / sc",
+          "as": "plat"
+        },
+        {
+          "filter": "datum.anc == 'left'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 5,
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "plon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "plat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "province": "SUMATERA UTARA",
+            "name": "Sumatera Utara",
+            "llon": 101.2,
+            "llat": 5.7,
+            "anc": "left"
+          },
+          {
+            "province": "JAWA BARAT",
+            "name": "Jawa Barat",
+            "llon": 105.4,
+            "llat": -10.9,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TENGAH",
+            "name": "Jawa Tengah",
+            "llon": 108.6,
+            "llat": -13.0,
+            "anc": "right"
+          },
+          {
+            "province": "JAWA TIMUR",
+            "name": "Jawa Timur",
+            "llon": 114.4,
+            "llat": -11.0,
+            "anc": "left"
+          },
+          {
+            "province": "KALIMANTAN BARAT",
+            "name": "Kalimantan Barat",
+            "llon": 108.7,
+            "llat": 3.7,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI SELATAN",
+            "name": "Sulawesi Selatan",
+            "llon": 117.2,
+            "llat": -5.4,
+            "anc": "right"
+          },
+          {
+            "province": "SULAWESI TENGAH",
+            "name": "Sulawesi Tengah",
+            "llon": 119.8,
+            "llat": 3.5,
+            "anc": "right"
+          },
+          {
+            "province": "NUSA TENGGARA TIMUR",
+            "name": "Nusa Tenggara Timur",
+            "llon": 123.7,
+            "llat": -11.8,
+            "anc": "left"
+          },
+          {
+            "province": "MALUKU",
+            "name": "Maluku",
+            "llon": 131.6,
+            "llat": -7.6,
+            "anc": "left"
+          },
+          {
+            "province": "DKI JAKARTA",
+            "name": "DKI Jakarta (Capital city)",
+            "llon": 107.4,
+            "llat": -4.5,
+            "anc": "left"
+          },
+          {
+            "province": "PAPUA TENGAH",
+            "name": "Papua Tengah",
+            "llon": 135.9,
+            "llat": 0.4,
+            "anc": "right"
+          },
+          {
+            "province": "PAPUA PEGUNUNGAN",
+            "name": "Papua Pegunungan",
+            "llon": 138.7,
+            "llat": 2.3,
+            "anc": "right"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "mode != 'rate'"
+        },
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/province_centroids.json"
+            },
+            "key": "province",
+            "fields": [
+              "lon",
+              "lat"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.lon + (datum.llon - datum.lon) * 1040 / sc",
+          "as": "plon"
+        },
+        {
+          "calculate": "datum.lat + (datum.llat - datum.lat) * 1040 / sc",
+          "as": "plat"
+        },
+        {
+          "filter": "datum.anc == 'right'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "dx": -5,
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "plon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "plat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "mode",
+      "value": "both"
+    },
+    {
+      "name": "cx",
+      "value": 118
+    },
+    {
+      "name": "cy",
+      "value": -2.5
+    },
+    {
+      "name": "sc",
+      "value": 1040
+    }
+  ]
+}

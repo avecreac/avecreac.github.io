@@ -1,0 +1,1959 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart of the effective personal income tax rate by annual income, using the five-bracket schedule and the Rp54 million tax-free level for a single taxpayer. Average annual earnings of casual workers, own-account workers and employees all fall below the tax-free level, so their effective rate is zero. A second view shows the MSME final tax, which charges nothing on the first Rp500 million of turnover.",
+  "title": {
+    "text": "At the average informal worker's earnings, income tax is zero",
+    "subtitle": [
+      "Effective tax rate by annual income, single taxpayer, no dependants. Markers show average earnings in",
+      "August 2025 times 12 (net earnings, so a rough guide). Use the buttons to switch to the MSME final tax."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 15,
+    "anchor": "start",
+    "offset": 10
+  },
+  "width": 600,
+  "height": 340,
+  "params": [
+    {
+      "name": "view",
+      "value": "PIT",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "PIT",
+          "MSME"
+        ],
+        "labels": [
+          "Personal income tax",
+          "MSME final tax (turnover)"
+        ],
+        "name": "Show: "
+      }
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "quantitative",
+      "title": "Annual income or turnover (Rp million, log scale)",
+      "scale": {
+        "type": "log",
+        "domain": [
+          10,
+          5000
+        ]
+      },
+      "axis": {
+        "values": [
+          10,
+          20,
+          50,
+          100,
+          250,
+          500,
+          1000,
+          2500,
+          5000
+        ],
+        "format": ",d",
+        "grid": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x1": 10,
+            "x2": 54
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "view == 'PIT'"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#999999",
+        "opacity": 0.12
+      },
+      "encoding": {
+        "x": {
+          "field": "x1",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "x2"
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 340
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "schedule": "PIT",
+            "x": 10.0,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 10.0,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 10.4,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 10.4,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 10.81,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 10.81,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 11.24,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 11.24,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 11.68,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 11.68,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 12.14,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 12.14,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 12.62,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 12.62,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 13.12,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 13.12,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 13.64,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 13.64,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 14.18,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 14.18,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 14.75,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 14.75,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 15.33,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 15.33,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 15.94,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 15.94,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 16.57,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 16.57,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 17.23,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 17.23,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 17.91,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 17.91,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 18.62,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 18.62,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 19.35,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 19.35,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 20.12,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 20.12,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 20.92,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 20.92,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 21.75,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 21.75,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 22.61,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 22.61,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 23.5,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 23.5,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 24.43,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 24.43,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 25.4,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 25.4,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 26.41,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 26.41,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 27.45,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 27.45,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 28.54,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 28.54,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 29.67,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 29.67,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 30.85,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 30.85,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 32.07,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 32.07,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 33.34,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 33.34,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 34.66,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 34.66,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 36.03,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 36.03,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 37.46,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 37.46,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 38.94,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 38.94,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 40.48,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 40.48,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 42.09,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 42.09,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 43.75,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 43.75,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 45.49,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 45.49,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 47.29,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 47.29,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 49.16,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 49.16,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 51.11,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 51.11,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 53.13,
+            "rate": 0.0
+          },
+          {
+            "schedule": "MSME",
+            "x": 53.13,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 55.24,
+            "rate": 0.112
+          },
+          {
+            "schedule": "MSME",
+            "x": 55.24,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 57.42,
+            "rate": 0.298
+          },
+          {
+            "schedule": "MSME",
+            "x": 57.42,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 59.7,
+            "rate": 0.477
+          },
+          {
+            "schedule": "MSME",
+            "x": 59.7,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 62.06,
+            "rate": 0.649
+          },
+          {
+            "schedule": "MSME",
+            "x": 62.06,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 64.52,
+            "rate": 0.815
+          },
+          {
+            "schedule": "MSME",
+            "x": 64.52,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 67.07,
+            "rate": 0.974
+          },
+          {
+            "schedule": "MSME",
+            "x": 67.07,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 69.73,
+            "rate": 1.128
+          },
+          {
+            "schedule": "MSME",
+            "x": 69.73,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 72.49,
+            "rate": 1.275
+          },
+          {
+            "schedule": "MSME",
+            "x": 72.49,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 75.36,
+            "rate": 1.417
+          },
+          {
+            "schedule": "MSME",
+            "x": 75.36,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 78.35,
+            "rate": 1.554
+          },
+          {
+            "schedule": "MSME",
+            "x": 78.35,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 81.45,
+            "rate": 1.685
+          },
+          {
+            "schedule": "MSME",
+            "x": 81.45,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 84.68,
+            "rate": 1.812
+          },
+          {
+            "schedule": "MSME",
+            "x": 84.68,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 88.03,
+            "rate": 1.933
+          },
+          {
+            "schedule": "MSME",
+            "x": 88.03,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 91.52,
+            "rate": 2.05
+          },
+          {
+            "schedule": "MSME",
+            "x": 91.52,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 95.14,
+            "rate": 2.162
+          },
+          {
+            "schedule": "MSME",
+            "x": 95.14,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 98.91,
+            "rate": 2.27
+          },
+          {
+            "schedule": "MSME",
+            "x": 98.91,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 102.83,
+            "rate": 2.374
+          },
+          {
+            "schedule": "MSME",
+            "x": 102.83,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 106.9,
+            "rate": 2.474
+          },
+          {
+            "schedule": "MSME",
+            "x": 106.9,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 111.14,
+            "rate": 2.571
+          },
+          {
+            "schedule": "MSME",
+            "x": 111.14,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 115.54,
+            "rate": 2.796
+          },
+          {
+            "schedule": "MSME",
+            "x": 115.54,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 120.11,
+            "rate": 3.261
+          },
+          {
+            "schedule": "MSME",
+            "x": 120.11,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 124.87,
+            "rate": 3.708
+          },
+          {
+            "schedule": "MSME",
+            "x": 124.87,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 129.82,
+            "rate": 4.139
+          },
+          {
+            "schedule": "MSME",
+            "x": 129.82,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 134.96,
+            "rate": 4.552
+          },
+          {
+            "schedule": "MSME",
+            "x": 134.96,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 140.3,
+            "rate": 4.95
+          },
+          {
+            "schedule": "MSME",
+            "x": 140.3,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 145.86,
+            "rate": 5.333
+          },
+          {
+            "schedule": "MSME",
+            "x": 145.86,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 151.63,
+            "rate": 5.701
+          },
+          {
+            "schedule": "MSME",
+            "x": 151.63,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 157.64,
+            "rate": 6.056
+          },
+          {
+            "schedule": "MSME",
+            "x": 157.64,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 163.88,
+            "rate": 6.396
+          },
+          {
+            "schedule": "MSME",
+            "x": 163.88,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 170.37,
+            "rate": 6.724
+          },
+          {
+            "schedule": "MSME",
+            "x": 170.37,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 177.12,
+            "rate": 7.039
+          },
+          {
+            "schedule": "MSME",
+            "x": 177.12,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 184.14,
+            "rate": 7.343
+          },
+          {
+            "schedule": "MSME",
+            "x": 184.14,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 191.43,
+            "rate": 7.634
+          },
+          {
+            "schedule": "MSME",
+            "x": 191.43,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 199.01,
+            "rate": 7.915
+          },
+          {
+            "schedule": "MSME",
+            "x": 199.01,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 206.89,
+            "rate": 8.185
+          },
+          {
+            "schedule": "MSME",
+            "x": 206.89,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 215.09,
+            "rate": 8.445
+          },
+          {
+            "schedule": "MSME",
+            "x": 215.09,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 223.61,
+            "rate": 8.694
+          },
+          {
+            "schedule": "MSME",
+            "x": 223.61,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 232.46,
+            "rate": 8.934
+          },
+          {
+            "schedule": "MSME",
+            "x": 232.46,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 241.67,
+            "rate": 9.166
+          },
+          {
+            "schedule": "MSME",
+            "x": 241.67,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 251.24,
+            "rate": 9.388
+          },
+          {
+            "schedule": "MSME",
+            "x": 251.24,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 261.19,
+            "rate": 9.602
+          },
+          {
+            "schedule": "MSME",
+            "x": 261.19,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 271.54,
+            "rate": 9.807
+          },
+          {
+            "schedule": "MSME",
+            "x": 271.54,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 282.29,
+            "rate": 10.005
+          },
+          {
+            "schedule": "MSME",
+            "x": 282.29,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 293.47,
+            "rate": 10.195
+          },
+          {
+            "schedule": "MSME",
+            "x": 293.47,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 305.09,
+            "rate": 10.414
+          },
+          {
+            "schedule": "MSME",
+            "x": 305.09,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 317.18,
+            "rate": 10.97
+          },
+          {
+            "schedule": "MSME",
+            "x": 317.18,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 329.74,
+            "rate": 11.505
+          },
+          {
+            "schedule": "MSME",
+            "x": 329.74,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 342.8,
+            "rate": 12.019
+          },
+          {
+            "schedule": "MSME",
+            "x": 342.8,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 356.38,
+            "rate": 12.513
+          },
+          {
+            "schedule": "MSME",
+            "x": 356.38,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 370.49,
+            "rate": 12.989
+          },
+          {
+            "schedule": "MSME",
+            "x": 370.49,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 385.16,
+            "rate": 13.446
+          },
+          {
+            "schedule": "MSME",
+            "x": 385.16,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 400.42,
+            "rate": 13.887
+          },
+          {
+            "schedule": "MSME",
+            "x": 400.42,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 416.28,
+            "rate": 14.31
+          },
+          {
+            "schedule": "MSME",
+            "x": 416.28,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 432.76,
+            "rate": 14.717
+          },
+          {
+            "schedule": "MSME",
+            "x": 432.76,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 449.9,
+            "rate": 15.109
+          },
+          {
+            "schedule": "MSME",
+            "x": 449.9,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 467.72,
+            "rate": 15.486
+          },
+          {
+            "schedule": "MSME",
+            "x": 467.72,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 486.25,
+            "rate": 15.848
+          },
+          {
+            "schedule": "MSME",
+            "x": 486.25,
+            "rate": 0.0
+          },
+          {
+            "schedule": "PIT",
+            "x": 505.5,
+            "rate": 16.197
+          },
+          {
+            "schedule": "MSME",
+            "x": 505.5,
+            "rate": 0.005
+          },
+          {
+            "schedule": "PIT",
+            "x": 525.52,
+            "rate": 16.532
+          },
+          {
+            "schedule": "MSME",
+            "x": 525.52,
+            "rate": 0.024
+          },
+          {
+            "schedule": "PIT",
+            "x": 546.34,
+            "rate": 16.855
+          },
+          {
+            "schedule": "MSME",
+            "x": 546.34,
+            "rate": 0.042
+          },
+          {
+            "schedule": "PIT",
+            "x": 567.98,
+            "rate": 17.288
+          },
+          {
+            "schedule": "MSME",
+            "x": 567.98,
+            "rate": 0.06
+          },
+          {
+            "schedule": "PIT",
+            "x": 590.47,
+            "rate": 17.772
+          },
+          {
+            "schedule": "MSME",
+            "x": 590.47,
+            "rate": 0.077
+          },
+          {
+            "schedule": "PIT",
+            "x": 613.86,
+            "rate": 18.238
+          },
+          {
+            "schedule": "MSME",
+            "x": 613.86,
+            "rate": 0.093
+          },
+          {
+            "schedule": "PIT",
+            "x": 638.17,
+            "rate": 18.686
+          },
+          {
+            "schedule": "MSME",
+            "x": 638.17,
+            "rate": 0.108
+          },
+          {
+            "schedule": "PIT",
+            "x": 663.44,
+            "rate": 19.117
+          },
+          {
+            "schedule": "MSME",
+            "x": 663.44,
+            "rate": 0.123
+          },
+          {
+            "schedule": "PIT",
+            "x": 689.72,
+            "rate": 19.532
+          },
+          {
+            "schedule": "MSME",
+            "x": 689.72,
+            "rate": 0.138
+          },
+          {
+            "schedule": "PIT",
+            "x": 717.04,
+            "rate": 19.931
+          },
+          {
+            "schedule": "MSME",
+            "x": 717.04,
+            "rate": 0.151
+          },
+          {
+            "schedule": "PIT",
+            "x": 745.44,
+            "rate": 20.314
+          },
+          {
+            "schedule": "MSME",
+            "x": 745.44,
+            "rate": 0.165
+          },
+          {
+            "schedule": "PIT",
+            "x": 774.96,
+            "rate": 20.683
+          },
+          {
+            "schedule": "MSME",
+            "x": 774.96,
+            "rate": 0.177
+          },
+          {
+            "schedule": "PIT",
+            "x": 805.65,
+            "rate": 21.038
+          },
+          {
+            "schedule": "MSME",
+            "x": 805.65,
+            "rate": 0.19
+          },
+          {
+            "schedule": "PIT",
+            "x": 837.56,
+            "rate": 21.38
+          },
+          {
+            "schedule": "MSME",
+            "x": 837.56,
+            "rate": 0.202
+          },
+          {
+            "schedule": "PIT",
+            "x": 870.73,
+            "rate": 21.708
+          },
+          {
+            "schedule": "MSME",
+            "x": 870.73,
+            "rate": 0.213
+          },
+          {
+            "schedule": "PIT",
+            "x": 905.22,
+            "rate": 22.024
+          },
+          {
+            "schedule": "MSME",
+            "x": 905.22,
+            "rate": 0.224
+          },
+          {
+            "schedule": "PIT",
+            "x": 941.07,
+            "rate": 22.328
+          },
+          {
+            "schedule": "MSME",
+            "x": 941.07,
+            "rate": 0.234
+          },
+          {
+            "schedule": "PIT",
+            "x": 978.34,
+            "rate": 22.62
+          },
+          {
+            "schedule": "MSME",
+            "x": 978.34,
+            "rate": 0.244
+          },
+          {
+            "schedule": "PIT",
+            "x": 1017.09,
+            "rate": 22.901
+          },
+          {
+            "schedule": "MSME",
+            "x": 1017.09,
+            "rate": 0.254
+          },
+          {
+            "schedule": "PIT",
+            "x": 1057.37,
+            "rate": 23.172
+          },
+          {
+            "schedule": "MSME",
+            "x": 1057.37,
+            "rate": 0.264
+          },
+          {
+            "schedule": "PIT",
+            "x": 1099.25,
+            "rate": 23.432
+          },
+          {
+            "schedule": "MSME",
+            "x": 1099.25,
+            "rate": 0.273
+          },
+          {
+            "schedule": "PIT",
+            "x": 1142.79,
+            "rate": 23.682
+          },
+          {
+            "schedule": "MSME",
+            "x": 1142.79,
+            "rate": 0.281
+          },
+          {
+            "schedule": "PIT",
+            "x": 1188.05,
+            "rate": 23.923
+          },
+          {
+            "schedule": "MSME",
+            "x": 1188.05,
+            "rate": 0.29
+          },
+          {
+            "schedule": "PIT",
+            "x": 1235.1,
+            "rate": 24.154
+          },
+          {
+            "schedule": "MSME",
+            "x": 1235.1,
+            "rate": 0.298
+          },
+          {
+            "schedule": "PIT",
+            "x": 1284.02,
+            "rate": 24.377
+          },
+          {
+            "schedule": "MSME",
+            "x": 1284.02,
+            "rate": 0.305
+          },
+          {
+            "schedule": "PIT",
+            "x": 1334.87,
+            "rate": 24.591
+          },
+          {
+            "schedule": "MSME",
+            "x": 1334.87,
+            "rate": 0.313
+          },
+          {
+            "schedule": "PIT",
+            "x": 1387.74,
+            "rate": 24.797
+          },
+          {
+            "schedule": "MSME",
+            "x": 1387.74,
+            "rate": 0.32
+          },
+          {
+            "schedule": "PIT",
+            "x": 1442.7,
+            "rate": 24.995
+          },
+          {
+            "schedule": "MSME",
+            "x": 1442.7,
+            "rate": 0.327
+          },
+          {
+            "schedule": "PIT",
+            "x": 1499.84,
+            "rate": 25.186
+          },
+          {
+            "schedule": "MSME",
+            "x": 1499.84,
+            "rate": 0.333
+          },
+          {
+            "schedule": "PIT",
+            "x": 1559.24,
+            "rate": 25.37
+          },
+          {
+            "schedule": "MSME",
+            "x": 1559.24,
+            "rate": 0.34
+          },
+          {
+            "schedule": "PIT",
+            "x": 1621.0,
+            "rate": 25.546
+          },
+          {
+            "schedule": "MSME",
+            "x": 1621.0,
+            "rate": 0.346
+          },
+          {
+            "schedule": "PIT",
+            "x": 1685.2,
+            "rate": 25.716
+          },
+          {
+            "schedule": "MSME",
+            "x": 1685.2,
+            "rate": 0.352
+          },
+          {
+            "schedule": "PIT",
+            "x": 1751.94,
+            "rate": 25.879
+          },
+          {
+            "schedule": "MSME",
+            "x": 1751.94,
+            "rate": 0.357
+          },
+          {
+            "schedule": "PIT",
+            "x": 1821.32,
+            "rate": 26.036
+          },
+          {
+            "schedule": "MSME",
+            "x": 1821.32,
+            "rate": 0.363
+          },
+          {
+            "schedule": "PIT",
+            "x": 1893.46,
+            "rate": 26.187
+          },
+          {
+            "schedule": "MSME",
+            "x": 1893.46,
+            "rate": 0.368
+          },
+          {
+            "schedule": "PIT",
+            "x": 1968.45,
+            "rate": 26.332
+          },
+          {
+            "schedule": "MSME",
+            "x": 1968.45,
+            "rate": 0.373
+          },
+          {
+            "schedule": "PIT",
+            "x": 2046.41,
+            "rate": 26.472
+          },
+          {
+            "schedule": "MSME",
+            "x": 2046.41,
+            "rate": 0.378
+          },
+          {
+            "schedule": "PIT",
+            "x": 2127.46,
+            "rate": 26.606
+          },
+          {
+            "schedule": "MSME",
+            "x": 2127.46,
+            "rate": 0.382
+          },
+          {
+            "schedule": "PIT",
+            "x": 2211.72,
+            "rate": 26.736
+          },
+          {
+            "schedule": "MSME",
+            "x": 2211.72,
+            "rate": 0.387
+          },
+          {
+            "schedule": "PIT",
+            "x": 2299.32,
+            "rate": 26.86
+          },
+          {
+            "schedule": "MSME",
+            "x": 2299.32,
+            "rate": 0.391
+          },
+          {
+            "schedule": "PIT",
+            "x": 2390.38,
+            "rate": 26.98
+          },
+          {
+            "schedule": "MSME",
+            "x": 2390.38,
+            "rate": 0.395
+          },
+          {
+            "schedule": "PIT",
+            "x": 2485.05,
+            "rate": 27.095
+          },
+          {
+            "schedule": "MSME",
+            "x": 2485.05,
+            "rate": 0.399
+          },
+          {
+            "schedule": "PIT",
+            "x": 2583.48,
+            "rate": 27.205
+          },
+          {
+            "schedule": "MSME",
+            "x": 2583.48,
+            "rate": 0.403
+          },
+          {
+            "schedule": "PIT",
+            "x": 2685.8,
+            "rate": 27.312
+          },
+          {
+            "schedule": "MSME",
+            "x": 2685.8,
+            "rate": 0.407
+          },
+          {
+            "schedule": "PIT",
+            "x": 2792.17,
+            "rate": 27.414
+          },
+          {
+            "schedule": "MSME",
+            "x": 2792.17,
+            "rate": 0.41
+          },
+          {
+            "schedule": "PIT",
+            "x": 2902.75,
+            "rate": 27.513
+          },
+          {
+            "schedule": "MSME",
+            "x": 2902.75,
+            "rate": 0.414
+          },
+          {
+            "schedule": "PIT",
+            "x": 3017.72,
+            "rate": 27.607
+          },
+          {
+            "schedule": "MSME",
+            "x": 3017.72,
+            "rate": 0.417
+          },
+          {
+            "schedule": "PIT",
+            "x": 3137.24,
+            "rate": 27.699
+          },
+          {
+            "schedule": "MSME",
+            "x": 3137.24,
+            "rate": 0.42
+          },
+          {
+            "schedule": "PIT",
+            "x": 3261.49,
+            "rate": 27.786
+          },
+          {
+            "schedule": "MSME",
+            "x": 3261.49,
+            "rate": 0.423
+          },
+          {
+            "schedule": "PIT",
+            "x": 3390.66,
+            "rate": 27.871
+          },
+          {
+            "schedule": "MSME",
+            "x": 3390.66,
+            "rate": 0.426
+          },
+          {
+            "schedule": "PIT",
+            "x": 3524.95,
+            "rate": 27.952
+          },
+          {
+            "schedule": "MSME",
+            "x": 3524.95,
+            "rate": 0.429
+          },
+          {
+            "schedule": "PIT",
+            "x": 3664.56,
+            "rate": 28.03
+          },
+          {
+            "schedule": "MSME",
+            "x": 3664.56,
+            "rate": 0.432
+          },
+          {
+            "schedule": "PIT",
+            "x": 3809.69,
+            "rate": 28.105
+          },
+          {
+            "schedule": "MSME",
+            "x": 3809.69,
+            "rate": 0.434
+          },
+          {
+            "schedule": "PIT",
+            "x": 3960.58,
+            "rate": 28.177
+          },
+          {
+            "schedule": "MSME",
+            "x": 3960.58,
+            "rate": 0.437
+          },
+          {
+            "schedule": "PIT",
+            "x": 4117.44,
+            "rate": 28.246
+          },
+          {
+            "schedule": "MSME",
+            "x": 4117.44,
+            "rate": 0.439
+          },
+          {
+            "schedule": "PIT",
+            "x": 4280.51,
+            "rate": 28.313
+          },
+          {
+            "schedule": "MSME",
+            "x": 4280.51,
+            "rate": 0.442
+          },
+          {
+            "schedule": "PIT",
+            "x": 4450.04,
+            "rate": 28.378
+          },
+          {
+            "schedule": "MSME",
+            "x": 4450.04,
+            "rate": 0.444
+          },
+          {
+            "schedule": "PIT",
+            "x": 4626.29,
+            "rate": 28.439
+          },
+          {
+            "schedule": "MSME",
+            "x": 4626.29,
+            "rate": 0.446
+          },
+          {
+            "schedule": "PIT",
+            "x": 4809.52,
+            "rate": 28.499
+          },
+          {
+            "schedule": "PIT",
+            "x": 5000.0,
+            "rate": 28.556
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.schedule == view"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#DC3220",
+        "strokeWidth": 3,
+        "interpolate": "linear"
+      },
+      "encoding": {
+        "y": {
+          "field": "rate",
+          "type": "quantitative",
+          "title": "Effective tax rate (% of income or turnover)",
+          "scale": {
+            "domainMin": 0,
+            "domainMax": {
+              "expr": "view == 'PIT' ? 35 : 0.5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 54,
+            "label": "Tax-free level: Rp54m a year"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "view == 'PIT'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "color": "#222222",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 54,
+            "label": "Tax-free level: Rp54m a year"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "view == 'PIT'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -6,
+        "baseline": "bottom",
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 500,
+            "label": "First Rp500m of turnover is tax-free"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "view == 'MSME'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "color": "#222222",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 500,
+            "label": "First Rp500m of turnover is tax-free"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "view == 'MSME'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "dy": -6,
+        "baseline": "bottom",
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "label": "Casual workers (average)",
+            "x": 20.2,
+            "rate": 0.0
+          },
+          {
+            "label": "Own-account workers (average)",
+            "x": 24.6,
+            "rate": 0.0
+          },
+          {
+            "label": "Employees (average)",
+            "x": 40.0,
+            "rate": 0.0
+          },
+          {
+            "label": "Employees in Jakarta",
+            "x": 58.5,
+            "rate": 0.39
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "view == 'PIT'"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 110,
+        "color": "#005AB5",
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "label",
+            "title": "Group"
+          },
+          {
+            "field": "x",
+            "title": "Annual earnings (Rp million)",
+            "format": ".1f"
+          },
+          {
+            "field": "rate",
+            "title": "Effective tax rate (%)",
+            "format": ".2f"
+          }
+        ],
+        "shape": {
+          "field": "label",
+          "type": "nominal",
+          "title": "Average annual earnings",
+          "scale": {
+            "domain": [
+              "Casual workers (average)",
+              "Own-account workers (average)",
+              "Employees (average)",
+              "Employees in Jakarta"
+            ],
+            "range": [
+              "circle",
+              "triangle-up",
+              "square",
+              "diamond"
+            ]
+          },
+          "legend": {
+            "orient": "top-left",
+            "labelFontSize": 11,
+            "titleFontSize": 11,
+            "symbolFillColor": "#005AB5",
+            "fillColor": "white",
+            "padding": 6,
+            "labelLimit": 300,
+            "titleLimit": 300
+          }
+        }
+      }
+    }
+  ]
+}

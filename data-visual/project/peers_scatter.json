@@ -1,0 +1,165 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of tax revenue as a share of GDP against the informal share of employment for countries with income per person similar to Indonesia's, with a fitted line. Indonesia is highlighted.",
+  "title": {
+    "text": "Do countries with less informal work collect more tax?",
+    "subtitle": [
+      "Tax-to-GDP ratio (incl. social contributions) against informal",
+      "employment (ILO definition). Countries with income 0.6 to 1.6 times Indonesia's."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 14
+  },
+  "width": 440,
+  "height": 380,
+  "data": {
+    "url": "data/peers.json"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "color": "#555555",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "informal_share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "fitted",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 0.9
+      },
+      "encoding": {
+        "x": {
+          "field": "informal_share",
+          "type": "quantitative",
+          "title": "Informal employment (% of workers, ILO definition)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "tax_gdp",
+          "type": "quantitative",
+          "title": "Tax-to-GDP ratio (%)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Indonesia",
+              "Peer country"
+            ],
+            "range": [
+              "#DC3220",
+              "#005AB5"
+            ]
+          },
+          "legend": {
+            "orient": "bottom"
+          }
+        },
+        "shape": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Indonesia",
+              "Peer country"
+            ],
+            "range": [
+              "triangle-up",
+              "circle"
+            ]
+          }
+        },
+        "size": {
+          "condition": {
+            "test": "datum.group == 'Indonesia'",
+            "value": 220
+          },
+          "value": 70
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "informal_share",
+            "title": "Informal employment (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "inf_year",
+            "title": "Informality year",
+            "format": "d"
+          },
+          {
+            "field": "tax_gdp",
+            "title": "Tax-to-GDP ratio (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "tax_year",
+            "title": "Tax year",
+            "format": "d"
+          },
+          {
+            "field": "gdp_pc",
+            "title": "GDP per person (PPP, constant $)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 8,
+        "color": "#333333"
+      },
+      "encoding": {
+        "x": {
+          "field": "informal_share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "tax_gdp",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  }
+}

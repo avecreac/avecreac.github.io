@@ -1,0 +1,327 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Horizontal bar chart of the change in the informal share of workers from 2018 to the latest year, in percentage points, for groups of workers compared by education, age, sex or urban versus rural. Each bar is labelled with the change and with the group's informal share in 2018 and in the latest year. A dashed line marks all workers. The title and the choice of comparison sit above the chart on the page.",
+  "width": 520,
+  "height": {
+    "step": 34
+  },
+  "padding": {
+    "top": 22,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "data/who_informal.json"
+  },
+  "params": [
+    {
+      "name": "dim",
+      "value": "Education"
+    },
+    {
+      "name": "yr",
+      "value": 2025
+    },
+    {
+      "name": "xmin",
+      "value": -8
+    },
+    {
+      "name": "xmax",
+      "value": 6
+    },
+    {
+      "name": "shown_max",
+      "value": 0
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.dimension == dim"
+    },
+    {
+      "calculate": "datum.group == 'Universitas' ? 'University' : (datum.group == 'Diploma I/II/III' ? 'Diploma (I to III)' : datum.group)",
+      "as": "g"
+    },
+    {
+      "calculate": "indexof([\"University\", \"Diploma (I to III)\", \"Upper secondary (vocational)\", \"Upper secondary (general)\", \"Lower secondary\", \"Primary\", \"Did not finish primary\", \"No schooling\", \"Youth (16 to 30)\", \"Elderly (60 and over)\", \"Women\", \"Men\", \"Urban\", \"Rural\", \"All workers\"], datum.g)",
+      "as": "ord"
+    },
+    {
+      "calculate": "datum.year == 2018 ? datum.informal_share : null",
+      "as": "b18"
+    },
+    {
+      "calculate": "datum.year == yr ? datum.informal_share : null",
+      "as": "cy"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "b18",
+          "as": "base"
+        },
+        {
+          "op": "max",
+          "field": "cy",
+          "as": "cur"
+        }
+      ],
+      "groupby": [
+        "g"
+      ]
+    },
+    {
+      "filter": "datum.year == yr"
+    },
+    {
+      "calculate": "datum.cur - datum.base",
+      "as": "chg"
+    },
+    {
+      "calculate": "0",
+      "as": "z0"
+    },
+    {
+      "calculate": "max(0, datum.chg)",
+      "as": "lx"
+    },
+    {
+      "calculate": "format(datum.chg, '+.1f') + ' points'",
+      "as": "lab"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.g == 'All workers'"
+        },
+        {
+          "calculate": "'All workers ' + format(datum.chg, '+.1f')",
+          "as": "reflab"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#444444",
+            "strokeDash": [
+              5,
+              4
+            ],
+            "strokeWidth": 1,
+            "opacity": 0.5
+          },
+          "encoding": {
+            "x": {
+              "field": "chg",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "bottom",
+            "dx": -4,
+            "dy": -3,
+            "fontSize": 10,
+            "fontWeight": "normal",
+            "color": "#222222"
+          },
+          "encoding": {
+            "x": {
+              "field": "chg",
+              "type": "quantitative"
+            },
+            "y": {
+              "value": 0
+            },
+            "text": {
+              "field": "reflab",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.g != 'All workers'"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "g",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "ord",
+            "op": "min"
+          },
+          "axis": {
+            "labelLimit": 198,
+            "labelFontSize": 11,
+            "minExtent": 210,
+            "maxExtent": 210
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "height": {
+              "band": 0.72
+            },
+            "stroke": "#9A9A9A",
+            "strokeWidth": 0.4
+          },
+          "encoding": {
+            "x": {
+              "field": "z0",
+              "type": "quantitative",
+              "title": "Change in the informal share of the group's workers since 2018 (percentage points)",
+              "scale": {
+                "domainMin": {
+                  "expr": "xmin"
+                },
+                "domainMax": {
+                  "expr": "xmax"
+                },
+                "clamp": true
+              },
+              "axis": {
+                "labelExpr": "datum.value > shown_max ? '' : (datum.value == 0 ? '0' : format(datum.value, '+d'))",
+                "values": {
+                  "expr": "sequence(2 * ceil(xmin / 2), 2 * floor(xmax / 2) + 1, 2)"
+                },
+                "labelOverlap": false
+              }
+            },
+            "x2": {
+              "field": "chg"
+            },
+            "tooltip": [
+              {
+                "field": "g",
+                "title": "Group"
+              },
+              {
+                "field": "base",
+                "title": "Informal share in 2018 (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "cur",
+                "title": "Informal share in the latest year (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "year",
+                "title": "Latest year",
+                "format": "d"
+              },
+              {
+                "field": "chg",
+                "title": "Change (points)",
+                "format": "+.1f"
+              }
+            ],
+            "color": {
+              "condition": {
+                "test": "datum.chg >= 0",
+                "value": "#EE9B8C"
+              },
+              "value": "#CFCFCF"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.chg < 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -6,
+            "fontSize": 11,
+            "fontWeight": "normal",
+            "color": "#222222"
+          },
+          "encoding": {
+            "x": {
+              "field": "chg",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "chg",
+              "type": "quantitative",
+              "format": "+.1f"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.chg >= 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 6,
+            "fontSize": 11,
+            "fontWeight": "normal",
+            "color": "#222222"
+          },
+          "encoding": {
+            "x": {
+              "field": "chg",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "chg",
+              "type": "quantitative",
+              "format": "+.1f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rn0"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rn0 == 1"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#222222",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "z0",
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+}

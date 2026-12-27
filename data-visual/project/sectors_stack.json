@@ -1,0 +1,37 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Stacked horizontal bar chart for 2024. Each province's share of workers in informal employment is split into points from non-farm work and points from farm work. Provinces are sorted by total informality.",
+  "title": {
+    "text": "What kind of informal work? Informal employment by sector, 2024",
+    "subtitle": ["Percentage of all workers who are in informal employment, split by farm and non-farm work."],
+    "subtitleFontSize": 11, "subtitleColor": "#555555", "fontSize": 14, "anchor": "start", "offset": 10
+  },
+  "width": 520,
+  "height": {"step": 16},
+  "data": {"url": "data/informality_sectors.json"},
+  "transform": [
+    {"filter": "datum.year == 2024"},
+    {"fold": ["contrib_nonag", "contrib_agri"], "as": ["sector_key", "points"]},
+    {"calculate": "datum.sector_key == 'contrib_nonag' ? 'Non-farm work' : 'Farm work'", "as": "sector"},
+    {"calculate": "datum.sector_key == 'contrib_nonag' ? 0 : 1", "as": "sector_order"}
+  ],
+  "mark": "bar",
+  "encoding": {
+    "y": {"field": "province", "type": "nominal", "sort": {"field": "informal_share", "order": "descending"}, "title": null},
+    "x": {"field": "points", "type": "quantitative", "title": "Informal workers as % of all workers", "scale": {"domain": [0, 100]}},
+    "color": {
+      "field": "sector", "type": "nominal", "title": "Sector",
+      "scale": {"domain": ["Non-farm work", "Farm work"], "range": ["#DC3220", "#80ADDA"]},
+      "legend": {"orient": "top"}
+    },
+    "order": {"field": "sector_order", "type": "quantitative"},
+    "tooltip": [
+      {"field": "province", "title": "Province"},
+      {"field": "informal_share", "title": "All informal (%)", "format": ".1f"},
+      {"field": "contrib_nonag", "title": "Non-farm points", "format": ".1f"},
+      {"field": "contrib_agri", "title": "Farm points", "format": ".1f"},
+      {"field": "informal_nonag", "title": "Informal rate within non-farm work (%)", "format": ".1f"},
+      {"field": "agri_share_implied", "title": "Workers in farming (%, implied)", "format": ".1f"}
+    ]
+  }
+}

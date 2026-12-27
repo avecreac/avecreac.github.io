@@ -1,0 +1,258 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Horizontal bars of average monthly earnings for one place at a time: own-account workers (the largest informal group) and a formal job paid the legal minimum wage, with a dashed line at the Rp4.5 million monthly tax-free level. Own-account workers' average is below the line almost everywhere; the bars move smoothly when the place is changed.",
+  "width": 470,
+  "height": {
+    "step": 62
+  },
+  "padding": {
+    "top": 26,
+    "left": 8,
+    "right": 60,
+    "bottom": 8
+  },
+  "params": [
+    {
+      "name": "v_own",
+      "value": 2.05
+    },
+    {
+      "name": "v_min",
+      "value": 2.85
+    },
+    {
+      "name": "free",
+      "value": 4.5
+    }
+  ],
+  "data": {
+    "values": [
+      {
+        "k": "own",
+        "label": "Own-account workers",
+        "tag": "informal",
+        "ord": 1
+      },
+      {
+        "k": "min",
+        "label": "Formal job at minimum wage",
+        "tag": "formal",
+        "ord": 2
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "datum.k == 'own' ? v_own : v_min",
+      "as": "val"
+    },
+    {
+      "calculate": "'Rp' + format(datum.val, '.2f') + ' million'",
+      "as": "txt"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": {
+            "field": "ord",
+            "op": "min"
+          },
+          "title": null,
+          "axis": {
+            "labelLimit": 260,
+            "labelFontSize": 12,
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "x": {
+          "field": "val",
+          "type": "quantitative",
+          "title": "Average monthly earnings (Rp million)",
+          "scale": {
+            "domain": [
+              0,
+              6.3
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "grid": true
+          }
+        },
+        "color": {
+          "field": "k",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": [
+              "own",
+              "min"
+            ],
+            "range": [
+              "#DC3220",
+              "#E69F00"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "label",
+            "title": "Group"
+          },
+          {
+            "field": "txt",
+            "title": "Average a month"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.val < 2.9"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": {
+            "field": "ord",
+            "op": "min"
+          }
+        },
+        "x": {
+          "field": "val",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "txt",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.val >= 2.9"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": {
+            "field": "ord",
+            "op": "min"
+          }
+        },
+        "x": {
+          "datum": 0
+        },
+        "text": {
+          "field": "txt",
+          "type": "nominal"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.k == 'own'",
+            "value": "#FFFFFF"
+          },
+          "value": "#222222"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 4.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#222222",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 4.5,
+            "t": "Tax-free level: Rp4.5 million a month"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 5,
+        "dy": -3,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

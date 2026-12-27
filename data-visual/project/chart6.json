@@ -1,0 +1,78 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Map of Indonesia's 38 provinces coloured by the share of informal employment in 2025. Darker red means a higher informal share.",
+  "title": "Informal employment by province, 2025",
+  "width": 700,
+  "height": 300,
+  "data": {
+    "url": "data/indonesia-38-provinces.topo.json",
+    "format": {
+      "type": "topojson",
+      "feature": "indonesia-38-prov-topo"
+    }
+  },
+  "transform": [
+    {
+      "lookup": "properties.PROVINSI",
+      "from": {
+        "data": {
+          "url": "data/informality_2025.json"
+        },
+        "key": "map_name",
+        "fields": [
+          "province",
+          "informal_share",
+          "grdp_pc_million",
+          "expenditure_pc_million"
+        ]
+      }
+    }
+  ],
+  "projection": {
+    "type": "mercator"
+  },
+  "mark": {
+    "type": "geoshape",
+    "stroke": "white",
+    "strokeWidth": 0.5
+  },
+  "encoding": {
+    "color": {
+      "field": "informal_share",
+      "type": "quantitative",
+      "title": "Informal (%)",
+      "scale": {
+        "range": [
+          "#FBE0DC",
+          "#DC3220"
+        ]
+      },
+      "legend": {
+        "titleLimit": 200
+      }
+    },
+    "tooltip": [
+      {
+        "field": "properties.PROVINSI",
+        "title": "Province (map)"
+      },
+      {
+        "field": "province",
+        "title": "Province (data)"
+      },
+      {
+        "field": "informal_share",
+        "title": "Informal %",
+        "format": ".1f"
+      },
+      {
+        "field": "expenditure_pc_million",
+        "title": "Spending per person (Rp million)"
+      },
+      {
+        "field": "grdp_pc_million",
+        "title": "GRDP per person (Rp million)"
+      }
+    ]
+  }
+}

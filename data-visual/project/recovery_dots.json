@@ -1,0 +1,146 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Dot plot for 32 provinces showing informal employment share in 2019, at its peak in 2020 to 2025, and in 2025. Provinces are sorted from the largest fall since 2019 at the top to the largest rise at the bottom.",
+  "title": {
+    "text": "Did informality return to its 2019 level?",
+    "subtitle": [
+      "Informal share of all workers by province: 2019, peak year (2020 to 2025) and 2025.",
+      "Sorted from the largest fall since 2019 (top) to the largest rise (bottom). Papua and Papua Barat are excluded because their boundaries changed."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 10
+  },
+  "width": 520,
+  "height": {
+    "step": 16
+  },
+  "data": {
+    "url": "data/recovery.json"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#cccccc",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "sort": {
+            "field": "change_2019_2025",
+            "op": "min",
+            "order": "ascending"
+          },
+          "title": null
+        },
+        "x": {
+          "aggregate": "min",
+          "field": "value",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              25,
+              85
+            ]
+          },
+          "title": "Informal employment (% of workers)"
+        },
+        "x2": {
+          "aggregate": "max",
+          "field": "value"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 75,
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "sort": {
+            "field": "change_2019_2025",
+            "op": "min",
+            "order": "ascending"
+          }
+        },
+        "x": {
+          "field": "value",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "stage",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "2019",
+              "Peak, 2020 to 2025",
+              "2025"
+            ],
+            "range": [
+              "#005AB5",
+              "#DC3220",
+              "#222222"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "labelLimit": 300
+          }
+        },
+        "shape": {
+          "field": "stage",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "2019",
+              "Peak, 2020 to 2025",
+              "2025"
+            ],
+            "range": [
+              "circle",
+              "triangle-up",
+              "diamond"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "stage",
+            "title": "Point"
+          },
+          {
+            "field": "value",
+            "title": "Informal (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "peak_year",
+            "title": "Peak year",
+            "format": "d"
+          },
+          {
+            "field": "change_2019_2025",
+            "title": "Change 2019 to 2025 (points)",
+            "format": "+.1f"
+          }
+        ]
+      }
+    }
+  ]
+}

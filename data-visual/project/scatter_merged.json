@@ -1,0 +1,376 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of informal employment against income per person for Indonesian provinces, with a fitted line. A year slider, informality and income selectors and a checkbox change the view. The provinces furthest above and below the line are labelled, showing where informality is higher or lower than income alone would predict.",
+  "title": {
+    "text": "Informality, income and what income does not explain",
+    "subtitle": [
+      "Provinces furthest above the line have more informality than their income predicts."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 14
+  },
+  "width": 440,
+  "height": 380,
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "data/informality_sectors.json"
+  },
+  "params": [
+    {
+      "name": "yr",
+      "value": 2024,
+      "bind": {
+        "input": "range",
+        "min": 2018,
+        "max": 2024,
+        "step": 1,
+        "name": "Year: "
+      }
+    },
+    {
+      "name": "yvar",
+      "value": "informal_nonag",
+      "bind": {
+        "input": "select",
+        "options": [
+          "informal_nonag",
+          "informal_share"
+        ],
+        "labels": [
+          "Non-farm work only",
+          "All work"
+        ],
+        "name": "Informality: "
+      }
+    },
+    {
+      "name": "xvar",
+      "value": "expenditure_pc_million",
+      "bind": {
+        "input": "select",
+        "options": [
+          "expenditure_pc_million",
+          "grdp_pc_million"
+        ],
+        "labels": [
+          "Household spending per person",
+          "GRDP per person"
+        ],
+        "name": "Income: "
+      }
+    },
+    {
+      "name": "excl_new",
+      "value": false,
+      "bind": {
+        "input": "checkbox",
+        "name": "Exclude the four newest Papua provinces: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.year == yr"
+    },
+    {
+      "filter": "!excl_new || indexof(['PAPUA SELATAN','PAPUA TENGAH','PAPUA PEGUNUNGAN','PAPUA BARAT DAYA'], datum.province) < 0"
+    },
+    {
+      "calculate": "datum[xvar]",
+      "as": "x"
+    },
+    {
+      "calculate": "datum[yvar]",
+      "as": "y"
+    },
+    {
+      "filter": "isValid(datum.x) && isValid(datum.y)"
+    },
+    {
+      "calculate": "datum.x * datum.y",
+      "as": "xy"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "x",
+          "as": "mx"
+        },
+        {
+          "op": "mean",
+          "field": "y",
+          "as": "my"
+        },
+        {
+          "op": "mean",
+          "field": "xy",
+          "as": "mxy"
+        },
+        {
+          "op": "variancep",
+          "field": "x",
+          "as": "vx"
+        },
+        {
+          "op": "variancep",
+          "field": "y",
+          "as": "vy"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.mxy - datum.mx * datum.my) / datum.vx",
+      "as": "slope"
+    },
+    {
+      "calculate": "datum.my - datum.slope * datum.mx",
+      "as": "icpt"
+    },
+    {
+      "calculate": "datum.icpt + datum.slope * datum.x",
+      "as": "fitted"
+    },
+    {
+      "calculate": "datum.y - datum.fitted",
+      "as": "resid"
+    },
+    {
+      "calculate": "(datum.mxy - datum.mx * datum.my) / sqrt(datum.vx * datum.vy)",
+      "as": "r"
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "rank_hi"
+        }
+      ],
+      "sort": [
+        {
+          "field": "resid",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "rank_lo"
+        }
+      ],
+      "sort": [
+        {
+          "field": "resid",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.rank_hi <= 5 ? 'Above what income predicts' : datum.rank_lo <= 3 ? 'Below what income predicts' : 'Close to what income predicts'",
+      "as": "flag"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "quantitative",
+      "title": "Income per person (Rp million a year)",
+      "scale": {
+        "zero": false
+      }
+    },
+    "y": {
+      "field": "y",
+      "type": "quantitative",
+      "title": "Informal share of workers (%)",
+      "scale": {
+        "zero": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "color": "#555555",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "fitted",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.flag != 'Close to what income predicts'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#999999",
+        "strokeDash": [
+          2,
+          2
+        ]
+      },
+      "encoding": {
+        "y2": {
+          "field": "fitted"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 0.95
+      },
+      "encoding": {
+        "color": {
+          "field": "flag",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Above what income predicts",
+              "Close to what income predicts",
+              "Below what income predicts"
+            ],
+            "range": [
+              "#DC3220",
+              "#B0B0B0",
+              "#005AB5"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "labelLimit": 300,
+            "columns": 1
+          }
+        },
+        "shape": {
+          "field": "flag",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Above what income predicts",
+              "Close to what income predicts",
+              "Below what income predicts"
+            ],
+            "range": [
+              "triangle-up",
+              "circle",
+              "diamond"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "y",
+            "title": "Informal share (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "fitted",
+            "title": "Predicted by income (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "resid",
+            "title": "Difference (points)",
+            "format": "+.1f"
+          },
+          {
+            "field": "x",
+            "title": "Income (Rp million)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.flag != 'Close to what income predicts'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 9,
+        "color": "#222222"
+      },
+      "encoding": {
+        "text": {
+          "field": "province",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rowi"
+            }
+          ],
+          "sort": [
+            {
+              "field": "resid",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rowi == 1"
+        },
+        {
+          "calculate": "'Fitted line: ' + format(datum.slope, '+.2f') + ' points per Rp1 million  |  correlation ' + format(datum.r, '.2f')",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -4
+        },
+        "text": {
+          "field": "readout",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

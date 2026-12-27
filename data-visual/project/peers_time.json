@@ -1,0 +1,402 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Animated bubble scatter plot of countries with income per person similar to Indonesia's, 2016 to 2023: informal share of employment on the vertical axis, against either the tax-to-GDP ratio or GDP per person on the horizontal axis. Bubble area is population and colour is world region. Indonesia is outlined in red. A fitted line shows the overall relationship in each year.",
+  "title": {
+    "text": "Informal employment against tax and income, across similar countries",
+    "subtitle": [
+      "Countries with income per person 0.6 to 1.6 times Indonesia's. Bubble area: population. Colour: world region.",
+      "Informality is estimated between survey years. Choose the horizontal axis on the right; press play to watch the years."
+    ],
+    "subtitleFontSize": 10,
+    "subtitleColor": "#555555",
+    "fontSize": 13,
+    "anchor": "start",
+    "offset": 22
+  },
+  "width": 700,
+  "height": 420,
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "data": {
+    "name": "pframe"
+  },
+  "params": [
+    {
+      "name": "xvar",
+      "value": "tax_gdp"
+    },
+    {
+      "name": "show_all",
+      "value": false
+    },
+    {
+      "name": "playing",
+      "value": false
+    },
+    {
+      "name": "xmin",
+      "value": 0
+    },
+    {
+      "name": "xmax",
+      "value": 45
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "datum[xvar]",
+      "as": "x"
+    },
+    {
+      "filter": "isValid(datum.x) && isValid(datum.informal_share)"
+    },
+    {
+      "calculate": "datum.x * datum.informal_share",
+      "as": "xy"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "x",
+          "as": "mx"
+        },
+        {
+          "op": "mean",
+          "field": "informal_share",
+          "as": "my"
+        },
+        {
+          "op": "mean",
+          "field": "xy",
+          "as": "mxy"
+        },
+        {
+          "op": "variancep",
+          "field": "x",
+          "as": "vx"
+        },
+        {
+          "op": "variancep",
+          "field": "informal_share",
+          "as": "vy"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.mxy - datum.mx * datum.my) / datum.vx",
+      "as": "slope"
+    },
+    {
+      "calculate": "datum.my - datum.slope * datum.mx",
+      "as": "icpt"
+    },
+    {
+      "calculate": "datum.icpt + datum.slope * datum.x",
+      "as": "fitted"
+    },
+    {
+      "calculate": "abs(datum.informal_share - datum.fitted)",
+      "as": "gap"
+    },
+    {
+      "calculate": "(datum.mxy - datum.mx * datum.my) / sqrt(datum.vx * datum.vy)",
+      "as": "r"
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "rank_gap"
+        }
+      ],
+      "sort": [
+        {
+          "field": "gap",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "calculate": "isValid(datum.population_m) ? datum.population_m : 1",
+      "as": "pop"
+    },
+    {
+      "calculate": "datum.informal_obs ? 'Survey year' : 'Estimated between survey years'",
+      "as": "obs_note"
+    },
+    {
+      "calculate": "xvar == 'tax_gdp' ? 'Tax-to-GDP ratio (%)' : 'GDP per person (PPP, constant international $)'",
+      "as": "xlabel"
+    },
+    {
+      "calculate": "round(datum.year)",
+      "as": "year_r"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domainMin": {
+          "expr": "xmin"
+        },
+        "domainMax": {
+          "expr": "xmax"
+        },
+        "clamp": true
+      },
+      "axis": {
+        "format": ",.0f"
+      }
+    },
+    "y": {
+      "field": "informal_share",
+      "type": "quantitative",
+      "title": "Informal employment (% of workers, ILO definition)",
+      "scale": {
+        "domain": [
+          0,
+          100
+        ],
+        "clamp": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "color": "#555555",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "fitted",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "opacity": 0.75
+      },
+      "encoding": {
+        "size": {
+          "field": "pop",
+          "type": "quantitative",
+          "legend": null,
+          "scale": {
+            "type": "sqrt",
+            "zero": true,
+            "domain": [
+              0,
+              1500
+            ],
+            "range": [
+              25,
+              1500
+            ],
+            "clamp": true
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Asia",
+              "Africa",
+              "Europe",
+              "South America",
+              "North America",
+              "Oceania"
+            ],
+            "range": [
+              "#0072B2",
+              "#D55E00",
+              "#009E73",
+              "#E69F00",
+              "#CC79A7",
+              "#56B4E9"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "columns": 3,
+            "labelFontSize": 10,
+            "symbolSize": 80,
+            "labelLimit": 160,
+            "offset": 28
+          }
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.group == 'Indonesia'",
+            "value": "#DC3220"
+          },
+          "value": "white"
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.group == 'Indonesia'",
+            "value": 3
+          },
+          "value": 0.8
+        },
+        "order": {
+          "field": "pop",
+          "type": "quantitative",
+          "sort": "descending"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "year_r",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "informal_share",
+            "title": "Informal share (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "tax_gdp",
+            "title": "Tax-to-GDP ratio (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "gdp_pc",
+            "title": "GDP per person (PPP $)",
+            "format": ",.0f"
+          },
+          {
+            "field": "pop",
+            "title": "Population (million)",
+            "format": ",.1f"
+          },
+          {
+            "field": "obs_note",
+            "title": "Informality data"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.group == 'Indonesia' || (!playing && (show_all || datum.rank_gap <= 4))"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 9,
+        "fontSize": 9,
+        "color": "#222222"
+      },
+      "encoding": {
+        "text": {
+          "field": "country",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rowi"
+            }
+          ],
+          "sort": [
+            {
+              "field": "gap",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rowi == 1"
+        },
+        {
+          "calculate": "round(datum.year) + ':  ' + (xvar == 'tax_gdp' ? '+1 point of tax-to-GDP = ' + format(datum.slope, '+.1f') + ' points of informality' : '+$1,000 of GDP per person = ' + format(datum.slope * 1000, '+.1f') + ' points of informality') + '  |  correlation ' + format(datum.r, '.2f')",
+          "as": "readout"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": -4
+        },
+        "text": {
+          "field": "readout",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rowj"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rowj == 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "value": 350.0
+        },
+        "y": {
+          "value": 450
+        },
+        "text": {
+          "field": "xlabel",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

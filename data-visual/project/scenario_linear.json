@@ -1,0 +1,464 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart of the personal income tax that would be collected from newly formal workers in a chosen province, as a function of their average monthly earnings. Dashed vertical lines mark the province's average earnings today for own-account workers and the 2025 minimum wage; a grey line marks the Rp4.5 million tax-free level. Controls set the share of informal workers who formalise, their earnings and whether earnings are spread out around the average.",
+  "title": {
+    "text": "What if informal workers became formal?",
+    "subtitle": [
+      "An illustration, not a forecast: personal income tax only, single taxpayer with no dependants (Rp54m tax-free a year), no deductions and no change in behaviour.",
+      "Dashed lines mark today's own-account average for the province (as in the chart above) and the 2025 minimum wage. \u201cSpread out\u201d lets earnings vary around the average (assumed Gini 0.45)."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 15,
+    "anchor": "start",
+    "offset": 18
+  },
+  "width": 600,
+  "height": 300,
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "right": 8,
+    "bottom": 8
+  },
+  "data": {
+    "url": "data/scenario_workers.json"
+  },
+  "params": [
+    {
+      "name": "sel",
+      "value": "SULAWESI BARAT"
+    },
+    {
+      "name": "share",
+      "value": 50
+    },
+    {
+      "name": "earn",
+      "value": 5
+    },
+    {
+      "name": "national_tax",
+      "value": 1869200
+    },
+    {
+      "name": "gini",
+      "value": 0
+    },
+    {
+      "name": "sigma",
+      "expr": "gini > 0 ? sqrt(2) * quantileNormal((gini + 1) / 2, 0, 1) : 0"
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.province == sel"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "sequence(1, 12.05, 0.1)",
+          "as": "grid"
+        },
+        {
+          "flatten": [
+            "grid"
+          ],
+          "as": [
+            "m"
+          ]
+        },
+        {
+          "calculate": "max(0, datum.m * 12 - 54)",
+          "as": "pkp"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.m * cumulativeNormal(((log(datum.m / 4.5) + sigma * sigma / 2) / sigma), 0, 1) - 4.5 * cumulativeNormal(((log(datum.m / 4.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c0"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.m * cumulativeNormal(((log(datum.m / 9.5) + sigma * sigma / 2) / sigma), 0, 1) - 9.5 * cumulativeNormal(((log(datum.m / 9.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c1"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.m * cumulativeNormal(((log(datum.m / 25.333333333333332) + sigma * sigma / 2) / sigma), 0, 1) - 25.333333333333332 * cumulativeNormal(((log(datum.m / 25.333333333333332) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c2"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.m * cumulativeNormal(((log(datum.m / 46.166666666666664) + sigma * sigma / 2) / sigma), 0, 1) - 46.166666666666664 * cumulativeNormal(((log(datum.m / 46.166666666666664) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c3"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.m * cumulativeNormal(((log(datum.m / 421.1666666666667) + sigma * sigma / 2) / sigma), 0, 1) - 421.1666666666667 * cumulativeNormal(((log(datum.m / 421.1666666666667) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c4"
+        },
+        {
+          "calculate": "sigma > 0 ? 12 * (0.05 * (datum.c0 - datum.c1) + 0.15 * (datum.c1 - datum.c2) + 0.25 * (datum.c2 - datum.c3) + 0.30 * (datum.c3 - datum.c4) + 0.35 * datum.c4) : (0.05*min(datum.pkp,60) + 0.15*max(0,min(datum.pkp,250)-60) + 0.25*max(0,min(datum.pkp,500)-250) + 0.30*max(0,min(datum.pkp,5000)-500) + 0.35*max(0,datum.pkp-5000))",
+          "as": "tax"
+        },
+        {
+          "calculate": "datum.informal_workers * share / 100 * datum.tax / 1000",
+          "as": "rev"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#DC3220",
+        "strokeWidth": 3,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "m",
+          "type": "quantitative",
+          "title": "Monthly earnings of the newly formal workers (Rp million)",
+          "scale": {
+            "domain": [
+              1,
+              12
+            ]
+          },
+          "axis": {
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        },
+        "y": {
+          "field": "rev",
+          "type": "quantitative",
+          "title": "Income tax per year (Rp billion)",
+          "scale": {
+            "domainMin": 0
+          },
+          "axis": {
+            "format": ",.0f"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": [
+            "own_account_m",
+            "min_wage_m"
+          ],
+          "as": [
+            "k",
+            "v"
+          ]
+        },
+        {
+          "calculate": "datum.k == 'own_account_m' ? 'Own-account workers' : 'Minimum wage 2025'",
+          "as": "grp"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "grp",
+          "type": "nominal",
+          "title": "Province average today",
+          "scale": {
+            "domain": [
+              "Own-account workers",
+              "Minimum wage 2025"
+            ],
+            "range": [
+              "#DC3220",
+              "#E69F00"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "labelFontSize": 11,
+            "titleFontSize": 11,
+            "columns": 2,
+            "labelLimit": 220,
+            "titleLimit": 260
+          }
+        },
+        "tooltip": [
+          {
+            "field": "grp",
+            "title": "Group"
+          },
+          {
+            "field": "v",
+            "title": "Average monthly earnings (Rp million)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 4.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#888888",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 4.5,
+            "t": "Tax-free level Rp4.5m"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "dy": 0,
+        "baseline": "top",
+        "fontSize": 10,
+        "color": "#666666"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 6
+        },
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "earn",
+          "as": "e_sel"
+        },
+        {
+          "calculate": "max(0, datum.e_sel * 12 - 54)",
+          "as": "pkp"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 4.5) + sigma * sigma / 2) / sigma), 0, 1) - 4.5 * cumulativeNormal(((log(datum.e_sel / 4.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c0"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 9.5) + sigma * sigma / 2) / sigma), 0, 1) - 9.5 * cumulativeNormal(((log(datum.e_sel / 9.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c1"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 25.333333333333332) + sigma * sigma / 2) / sigma), 0, 1) - 25.333333333333332 * cumulativeNormal(((log(datum.e_sel / 25.333333333333332) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c2"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 46.166666666666664) + sigma * sigma / 2) / sigma), 0, 1) - 46.166666666666664 * cumulativeNormal(((log(datum.e_sel / 46.166666666666664) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c3"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 421.1666666666667) + sigma * sigma / 2) / sigma), 0, 1) - 421.1666666666667 * cumulativeNormal(((log(datum.e_sel / 421.1666666666667) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c4"
+        },
+        {
+          "calculate": "sigma > 0 ? 12 * (0.05 * (datum.c0 - datum.c1) + 0.15 * (datum.c1 - datum.c2) + 0.25 * (datum.c2 - datum.c3) + 0.30 * (datum.c3 - datum.c4) + 0.35 * datum.c4) : (0.05*min(datum.pkp,60) + 0.15*max(0,min(datum.pkp,250)-60) + 0.25*max(0,min(datum.pkp,500)-250) + 0.30*max(0,min(datum.pkp,5000)-500) + 0.35*max(0,datum.pkp-5000))",
+          "as": "tax"
+        },
+        {
+          "calculate": "datum.informal_workers * share / 100 * datum.tax / 1000",
+          "as": "rev"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 170,
+        "color": "#DC3220",
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "e_sel",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rev",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "rev",
+            "title": "Income tax (Rp billion a year)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "earn",
+          "as": "e_sel"
+        },
+        {
+          "calculate": "max(0, datum.e_sel * 12 - 54)",
+          "as": "pkp"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 4.5) + sigma * sigma / 2) / sigma), 0, 1) - 4.5 * cumulativeNormal(((log(datum.e_sel / 4.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c0"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 9.5) + sigma * sigma / 2) / sigma), 0, 1) - 9.5 * cumulativeNormal(((log(datum.e_sel / 9.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c1"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 25.333333333333332) + sigma * sigma / 2) / sigma), 0, 1) - 25.333333333333332 * cumulativeNormal(((log(datum.e_sel / 25.333333333333332) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c2"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 46.166666666666664) + sigma * sigma / 2) / sigma), 0, 1) - 46.166666666666664 * cumulativeNormal(((log(datum.e_sel / 46.166666666666664) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c3"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 421.1666666666667) + sigma * sigma / 2) / sigma), 0, 1) - 421.1666666666667 * cumulativeNormal(((log(datum.e_sel / 421.1666666666667) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c4"
+        },
+        {
+          "calculate": "sigma > 0 ? 12 * (0.05 * (datum.c0 - datum.c1) + 0.15 * (datum.c1 - datum.c2) + 0.25 * (datum.c2 - datum.c3) + 0.30 * (datum.c3 - datum.c4) + 0.35 * datum.c4) : (0.05*min(datum.pkp,60) + 0.15*max(0,min(datum.pkp,250)-60) + 0.25*max(0,min(datum.pkp,500)-250) + 0.30*max(0,min(datum.pkp,5000)-500) + 0.35*max(0,datum.pkp-5000))",
+          "as": "tax"
+        },
+        {
+          "calculate": "datum.informal_workers * share / 100 * datum.tax / 1000",
+          "as": "rev"
+        },
+        {
+          "calculate": "'Rp' + format(datum.rev, ',.0f') + ' billion a year  (' + (datum.rev / national_tax * 100 >= 1 ? '+' + format(datum.rev / national_tax * 100, '.1f') : datum.rev / national_tax * 100 >= 0.01 ? '+' + format(datum.rev / national_tax * 100, '.2f') : '+' + format(datum.rev / national_tax * 100, '.3f')) + '% on national tax revenue)'",
+          "as": "big"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "color": "#DC3220"
+      },
+      "encoding": {
+        "x": {
+          "value": 8
+        },
+        "y": {
+          "value": -64
+        },
+        "text": {
+          "field": "big",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "earn",
+          "as": "e_sel"
+        },
+        {
+          "calculate": "max(0, datum.e_sel * 12 - 54)",
+          "as": "pkp"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 4.5) + sigma * sigma / 2) / sigma), 0, 1) - 4.5 * cumulativeNormal(((log(datum.e_sel / 4.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c0"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 9.5) + sigma * sigma / 2) / sigma), 0, 1) - 9.5 * cumulativeNormal(((log(datum.e_sel / 9.5) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c1"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 25.333333333333332) + sigma * sigma / 2) / sigma), 0, 1) - 25.333333333333332 * cumulativeNormal(((log(datum.e_sel / 25.333333333333332) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c2"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 46.166666666666664) + sigma * sigma / 2) / sigma), 0, 1) - 46.166666666666664 * cumulativeNormal(((log(datum.e_sel / 46.166666666666664) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c3"
+        },
+        {
+          "calculate": "sigma > 0 ? datum.e_sel * cumulativeNormal(((log(datum.e_sel / 421.1666666666667) + sigma * sigma / 2) / sigma), 0, 1) - 421.1666666666667 * cumulativeNormal(((log(datum.e_sel / 421.1666666666667) + sigma * sigma / 2) / sigma) - sigma, 0, 1) : 0",
+          "as": "c4"
+        },
+        {
+          "calculate": "sigma > 0 ? 12 * (0.05 * (datum.c0 - datum.c1) + 0.15 * (datum.c1 - datum.c2) + 0.25 * (datum.c2 - datum.c3) + 0.30 * (datum.c3 - datum.c4) + 0.35 * datum.c4) : (0.05*min(datum.pkp,60) + 0.15*max(0,min(datum.pkp,250)-60) + 0.25*max(0,min(datum.pkp,500)-250) + 0.30*max(0,min(datum.pkp,5000)-500) + 0.35*max(0,datum.pkp-5000))",
+          "as": "tax"
+        },
+        {
+          "calculate": "datum.informal_workers * share / 100 * datum.tax / 1000",
+          "as": "rev"
+        },
+        {
+          "calculate": "'in personal income tax if ' + share + '% of ' + datum.province + \"'s \" + format(datum.informal_workers, ',.0f') + ' informal workers earned Rp' + format(earn, '.1f') + 'm a month on average' + (gini > 0 ? ', spread out' : ', all equal')",
+          "as": "line2"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11,
+        "color": "#333333"
+      },
+      "encoding": {
+        "x": {
+          "value": 8
+        },
+        "y": {
+          "value": -34
+        },
+        "text": {
+          "field": "line2",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

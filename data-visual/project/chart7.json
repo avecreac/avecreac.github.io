@@ -1,0 +1,45 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Stacked bar chart of Indonesia's tax revenue as a share of GDP by tax type, 2013 to 2018. Income tax and VAT are the two largest components. Total tax ratio falls from 11.9 percent to 10.2 percent.",
+  "title": "Indonesia's tax revenue by type, % of GDP, 2013 to 2018",
+  "width": 500,
+  "height": 340,
+  "data": {"url": "data/tax_ratio_by_type.json"},
+  "transform": [{
+    "calculate": "datum.tax_type == 'Pajak penghasilan' ? 'Income tax' : indexof(datum.tax_type, 'pertambahan') >= 0 ? 'VAT and luxury goods sales tax' : datum.tax_type == 'Pajak bumi dan bangunan' ? 'Land and building tax' : datum.tax_type == 'Pajak cukai' ? 'Excise' : datum.tax_type == 'Pajak lainnya' ? 'Other taxes' : datum.tax_type == 'Bea masuk' ? 'Import duties' : 'Export tax'",
+    "as": "tax_label"
+  }],
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "x": {"field": "year", "type": "ordinal", "title": "Year", "axis": {"labelAngle": 0}},
+        "y": {"field": "pct_gdp", "type": "quantitative", "title": "Tax revenue (% of GDP)"},
+        "color": {
+          "field": "tax_label",
+          "type": "nominal",
+          "title": "Tax type",
+          "sort": ["Income tax", "VAT and luxury goods sales tax", "Land and building tax", "Excise", "Other taxes", "Import duties", "Export tax"],
+          "scale": {
+            "domain": ["Income tax", "VAT and luxury goods sales tax", "Land and building tax", "Excise", "Other taxes", "Import duties", "Export tax"],
+            "range": ["#DC3220", "#005AB5", "#8c6bb1", "#e6ab02", "#a6761d", "#d98fa5", "#aaaaaa"]
+          }
+        },
+        "tooltip": [
+          {"field": "year", "title": "Year"},
+          {"field": "tax_label", "title": "Tax type"},
+          {"field": "pct_gdp", "title": "% of GDP", "format": ".2f"}
+        ]
+      }
+    },
+    {
+      "transform": [{"aggregate": [{"op": "sum", "field": "pct_gdp", "as": "total"}], "groupby": ["year"]}],
+      "mark": {"type": "text", "dy": -6},
+      "encoding": {
+        "x": {"field": "year", "type": "ordinal"},
+        "y": {"field": "total", "type": "quantitative"},
+        "text": {"field": "total", "type": "quantitative", "format": ".1f"}
+      }
+    }
+  ]
+}

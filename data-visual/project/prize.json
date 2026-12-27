@@ -1,0 +1,426 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart of the income tax that newly formal workers would pay on their own pay, per year, as the informal share of workers falls by 0 to 10 points, for Indonesia or the place chosen above, with a shaded range. A dashed marker shows the fall chosen with the slider and the value there. Taxes beyond workers' own income tax are not drawn.",
+  "width": 800,
+  "height": 380,
+  "padding": {
+    "top": 6,
+    "left": 8,
+    "right": 16,
+    "bottom": 8
+  },
+  "title": {
+    "text": {
+      "expr": "'Showing: ' + place_name"
+    },
+    "anchor": "start",
+    "fontSize": 13,
+    "offset": 10
+  },
+  "params": [
+    {
+      "name": "pts",
+      "value": 1.9
+    },
+    {
+      "name": "per_lo",
+      "value": 0.29
+    },
+    {
+      "name": "per_hi",
+      "value": 0.74
+    },
+    {
+      "name": "avg_tax",
+      "value": 31.78
+    },
+    {
+      "name": "wpp",
+      "value": 1.4654
+    },
+    {
+      "name": "r_lo",
+      "value": 0.616
+    },
+    {
+      "name": "r_hi",
+      "value": 0.855
+    },
+    {
+      "name": "ymax",
+      "value": 500
+    },
+    {
+      "name": "place_name",
+      "value": "Indonesia"
+    },
+    {
+      "name": "nat_tax",
+      "value": 1932.4
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "series": "inc",
+            "name": "Income tax on their own pay"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "sequence(0, 10.05, 0.1)",
+          "as": "g"
+        },
+        {
+          "flatten": [
+            "g"
+          ],
+          "as": [
+            "x"
+          ]
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_lo : datum.x * wpp * avg_tax * r_lo",
+          "as": "lo"
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_hi : datum.x * wpp * avg_tax * r_hi",
+          "as": "hi"
+        },
+        {
+          "calculate": "(datum.lo + datum.hi) / 2",
+          "as": "mid"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "opacity": 0.22
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": "Fall in the informal share of workers (points)",
+          "scale": {
+            "domain": [
+              0,
+              10
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "lo",
+          "type": "quantitative",
+          "title": "Income tax per year",
+          "scale": {
+            "domainMin": 0,
+            "domainMax": {
+              "expr": "ymax"
+            },
+            "nice": false
+          },
+          "axis": {
+            "grid": true,
+            "tickCount": 5,
+            "labelExpr": "ymax < 1 ? 'Rp' + format(datum.value * 1000, '.0f') + ' bn' : 'Rp' + format(datum.value, ymax < 10 ? '.1f' : '.0f') + ' tn'"
+          }
+        },
+        "y2": {
+          "field": "hi"
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "inc"
+            ],
+            "range": [
+              "#DC3220"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "series": "inc",
+            "name": "Income tax on their own pay"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "sequence(0, 10.05, 0.1)",
+          "as": "g"
+        },
+        {
+          "flatten": [
+            "g"
+          ],
+          "as": [
+            "x"
+          ]
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_lo : datum.x * wpp * avg_tax * r_lo",
+          "as": "lo"
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_hi : datum.x * wpp * avg_tax * r_hi",
+          "as": "hi"
+        },
+        {
+          "calculate": "(datum.lo + datum.hi) / 2",
+          "as": "mid"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": "Fall in the informal share of workers (points)",
+          "scale": {
+            "domain": [
+              0,
+              10
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "mid",
+          "type": "quantitative",
+          "title": "Income tax per year",
+          "scale": {
+            "domainMin": 0,
+            "domainMax": {
+              "expr": "ymax"
+            },
+            "nice": false
+          },
+          "axis": {
+            "grid": true,
+            "tickCount": 5,
+            "labelExpr": "ymax < 1 ? 'Rp' + format(datum.value * 1000, '.0f') + ' bn' : 'Rp' + format(datum.value, ymax < 10 ? '.1f' : '.0f') + ' tn'"
+          }
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "inc"
+            ],
+            "range": [
+              "#DC3220"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Estimate"
+          },
+          {
+            "field": "x",
+            "title": "Fall (points)",
+            "format": ".1f"
+          },
+          {
+            "field": "lo",
+            "title": "Low (Rp trillion)",
+            "format": ".2f"
+          },
+          {
+            "field": "hi",
+            "title": "High (Rp trillion)",
+            "format": ".2f"
+          }
+        ],
+        "strokeWidth": {
+          "value": 4
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "z": 1
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "pts",
+          "as": "x"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "color": "#222222",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "series": "inc",
+            "name": "Income tax on their own pay"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "pts",
+          "as": "x"
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_lo : datum.x * wpp * avg_tax * r_lo",
+          "as": "lo"
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_hi : datum.x * wpp * avg_tax * r_hi",
+          "as": "hi"
+        },
+        {
+          "calculate": "(datum.lo + datum.hi) / 2",
+          "as": "mid"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 170,
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "inc"
+            ],
+            "range": [
+              "#DC3220"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "series": "inc",
+            "name": "Income tax on their own pay"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "pts",
+          "as": "x"
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_lo : datum.x * wpp * avg_tax * r_lo",
+          "as": "lo"
+        },
+        {
+          "calculate": "datum.series == 'inc' ? datum.x * per_hi : datum.x * wpp * avg_tax * r_hi",
+          "as": "hi"
+        },
+        {
+          "calculate": "(datum.lo + datum.hi) / 2",
+          "as": "mid"
+        },
+        {
+          "filter": "datum.series == 'inc'"
+        },
+        {
+          "calculate": "datum.name + ': ' + (datum.hi < 1 ? 'Rp' + format(datum.lo * 1000, '.0f') + ' to ' + format(datum.hi * 1000, '.0f') + ' billion' : 'Rp' + (datum.lo < 10 ? format(datum.lo, '.1f') : format(datum.lo, '.0f')) + ' to ' + (datum.hi < 10 ? format(datum.hi, '.1f') : format(datum.hi, '.0f')) + ' trillion') + (datum.hi / nat_tax * 100 < 0.01 ? ' (under +0.01% of tax revenue)' : ' (+' + format(datum.lo / nat_tax * 100, datum.hi / nat_tax * 100 < 0.1 ? '.3f' : datum.hi / nat_tax * 100 < 1 ? '.2f' : '.1f') + '% to +' + format(datum.hi / nat_tax * 100, datum.hi / nat_tax * 100 < 0.1 ? '.3f' : datum.hi / nat_tax * 100 < 1 ? '.2f' : '.1f') + '% of tax revenue)')",
+          "as": "txt"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 8,
+        "dy": 14,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#B2281A"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "txt",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

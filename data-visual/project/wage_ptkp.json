@@ -1,0 +1,141 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bar chart of average monthly net wage of employees by province, August 2025, with a dashed line at the monthly income-tax threshold of Rp4.5 million and a dotted line at the national average.",
+  "title": {
+    "text": "Average employee wage vs. the income-tax threshold, August 2025",
+    "subtitle": [
+      "Dashed line: monthly income-tax threshold for a single taxpayer (Rp4.5 million).",
+      "Dotted line: national average wage (Rp3.33 million)."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 30
+  },
+  "width": 520,
+  "height": {
+    "step": 16
+  },
+  "data": {
+    "url": "data/wages_2025.json"
+  },
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "x": {
+          "field": "wage_million",
+          "type": "quantitative",
+          "title": "Average net monthly wage of employees (Rp million)",
+          "scale": {
+            "domain": [
+              0,
+              5.5
+            ]
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.wage_million >= 4.5",
+            "value": "#DC3220"
+          },
+          "value": "#80ADDA"
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "wage_million",
+            "title": "Wage (Rp million)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#222222",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "datum": 4.5
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "dy": -6,
+        "baseline": "bottom",
+        "fontSize": 11,
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "datum": 4.5
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "value": "Threshold Rp4.5m"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#555555",
+        "strokeDash": [
+          2,
+          3
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "datum": 3.33
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -4,
+        "dy": -6,
+        "baseline": "bottom",
+        "fontSize": 11,
+        "color": "#555555"
+      },
+      "encoding": {
+        "x": {
+          "datum": 3.33
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "value": "Average Rp3.33m"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Dot strip of average monthly earnings for all 38 provinces on one axis, shown as grey dots: own-account workers (top row) and a formal job at the legal minimum wage (bottom row), with a shaded zone below the Rp4.5 million monthly tax-free level. Two large coloured markers (red for own-account workers, gold for the minimum wage) show the place chosen and slide when the place changes. Almost every dot lies below the tax-free level; the exception is the minimum wage in DKI Jakarta.",
+  "width": 560,
+  "height": 210,
+  "padding": {
+    "top": 30,
+    "left": 8,
+    "right": 24,
+    "bottom": 8
+  },
+  "params": [
+    {
+      "name": "v_own",
+      "value": 2.05
+    },
+    {
+      "name": "v_min",
+      "value": 2.85
+    }
+  ],
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "a": 0,
+            "b": 4.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#EFEFEF"
+      },
+      "encoding": {
+        "x": {
+          "field": "a",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          }
+        },
+        "x2": {
+          "field": "b"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": "No income tax below Rp4.5m"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 6,
+        "dy": 4,
+        "fontSize": 11,
+        "color": "#555555"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "t",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/earnings_2025.json"
+      },
+      "transform": [
+        {
+          "filter": "datum.group == 'Own-account workers'"
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "i"
+            }
+          ]
+        },
+        {
+          "calculate": "2 + ((datum.i * 37) % 13) / 13 * 0.5 - 0.25",
+          "as": "y"
+        },
+        {
+          "calculate": "datum.income_million",
+          "as": "x"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 0.6,
+        "color": "#9A9A9A"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "grid": true,
+            "title": "Average monthly earnings (Rp million)"
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.4,
+              2.6
+            ]
+          },
+          "axis": {
+            "values": [
+              1,
+              2
+            ],
+            "labelExpr": "datum.value == 2 ? 'Own-account workers' : 'Formal job, minimum wage'",
+            "domain": false,
+            "ticks": false,
+            "grid": false,
+            "title": null,
+            "labelFontSize": 12,
+            "labelLimit": 240
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "x",
+            "title": "Own-account average (Rp million)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/min_wage_2025.json"
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "i"
+            }
+          ]
+        },
+        {
+          "calculate": "1 + ((datum.i * 37) % 13) / 13 * 0.5 - 0.25",
+          "as": "y"
+        },
+        {
+          "calculate": "datum.min_wage_million",
+          "as": "x"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 0.6,
+        "color": "#9A9A9A"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              6
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "grid": true,
+            "title": "Average monthly earnings (Rp million)"
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.4,
+              2.6
+            ]
+          },
+          "axis": {
+            "values": [
+              1,
+              2
+            ],
+            "labelExpr": "datum.value == 2 ? 'Own-account workers' : 'Formal job, minimum wage'",
+            "domain": false,
+            "ticks": false,
+            "grid": false,
+            "title": null,
+            "labelFontSize": 12,
+            "labelLimit": 240
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "x",
+            "title": "Minimum wage (Rp million)",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/min_wage_2025.json"
+      },
+      "transform": [
+        {
+          "filter": "datum.province == 'DKI JAKARTA'"
+        },
+        {
+          "calculate": "datum.min_wage_million",
+          "as": "x"
+        },
+        {
+          "calculate": "1",
+          "as": "y"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "dy": 14,
+        "fontSize": 10.5,
+        "color": "#555555"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "DKI Jakarta"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "k": "own",
+            "y": 2,
+            "c": "#DC3220"
+          },
+          {
+            "k": "min",
+            "y": 1,
+            "c": "#E69F00"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "datum.k == 'own' ? v_own : v_min",
+          "as": "x"
+        },
+        {
+          "calculate": "'Rp' + format(datum.x, '.2f') + ' million'",
+          "as": "txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 340,
+            "stroke": "white",
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "color": {
+              "field": "k",
+              "type": "nominal",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "own",
+                  "min"
+                ],
+                "range": [
+                  "#DC3220",
+                  "#E69F00"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -17,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#222222"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "txt",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 4.5,
+            "t": "Tax-free level"
+          }
+        ]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "color": "#222222",
+            "strokeDash": [
+              6,
+              4
+            ],
+            "strokeWidth": 1.8
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "dx": 5,
+            "dy": -3,
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "value": 0
+            },
+            "text": {
+              "field": "t",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

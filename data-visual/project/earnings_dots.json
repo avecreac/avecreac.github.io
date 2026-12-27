@@ -1,0 +1,295 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Dot plot of average monthly earnings by province for employees, own-account workers and casual workers, August 2025, with the provincial minimum wage and a dashed line at the monthly income-tax threshold of Rp4.5 million. Informal workers' averages are below the threshold in every province; the minimum wage is below it in every province except DKI Jakarta.",
+  "title": {
+    "text": "Average monthly earnings by type of worker vs. the income-tax threshold, August 2025",
+    "subtitle": [
+      "Net monthly earnings in Rp million. Dashed line: tax-free level for a single taxpayer (Rp4.5 million a month).",
+      "Employees count as formal workers; own-account and casual workers as informal. Gold squares: legal minimum wage in 2025 (gross), the pay floor of a full-time formal job."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 10
+  },
+  "width": 520,
+  "height": {
+    "step": 16
+  },
+  "data": {
+    "url": "data/earnings_2025.json"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#cccccc",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "sort": {
+            "field": "mean_inc",
+            "op": "max",
+            "order": "descending"
+          },
+          "title": null
+        },
+        "x": {
+          "aggregate": "min",
+          "field": "income_million",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              5.5
+            ]
+          },
+          "title": "Average net monthly earnings (Rp million)"
+        },
+        "x2": {
+          "aggregate": "max",
+          "field": "income_million"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "sort": {
+            "field": "mean_inc",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "income_million",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Employees",
+              "Own-account workers",
+              "Casual workers",
+              "Minimum wage 2025"
+            ],
+            "range": [
+              "#005AB5",
+              "#DC3220",
+              "#80ADDA",
+              "#E69F00"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "columns": 4,
+            "labelLimit": 220,
+            "symbolSize": 80
+          }
+        },
+        "shape": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Employees",
+              "Own-account workers",
+              "Casual workers",
+              "Minimum wage 2025"
+            ],
+            "range": [
+              "circle",
+              "triangle-up",
+              "diamond",
+              "square"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "group",
+            "title": "Worker type"
+          },
+          {
+            "field": "income_million",
+            "title": "Rp million a month",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60,
+        "opacity": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "sort": {
+            "field": "mean_inc",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "income_million",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Employees",
+              "Own-account workers",
+              "Casual workers",
+              "Minimum wage 2025"
+            ],
+            "range": [
+              "#005AB5",
+              "#DC3220",
+              "#80ADDA",
+              "#E69F00"
+            ]
+          }
+        },
+        "shape": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Employees",
+              "Own-account workers",
+              "Casual workers",
+              "Minimum wage 2025"
+            ],
+            "range": [
+              "circle",
+              "triangle-up",
+              "diamond",
+              "square"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "group",
+            "title": "Benchmark"
+          },
+          {
+            "field": "income_million",
+            "title": "Rp million a month",
+            "format": ".2f"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.group == 'Employees'"
+        },
+        {
+          "lookup": "province",
+          "from": {
+            "data": {
+              "url": "data/min_wage_2025.json"
+            },
+            "key": "province",
+            "fields": [
+              "min_wage_million"
+            ]
+          }
+        },
+        {
+          "calculate": "'Minimum wage 2025'",
+          "as": "group"
+        },
+        {
+          "calculate": "datum.min_wage_million",
+          "as": "income_million"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#222222",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "datum": 4.5
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -3,
+        "baseline": "bottom",
+        "fontSize": 11,
+        "color": "#222222",
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "datum": 4.5
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "value": "Rp4.5m"
+        }
+      }
+    }
+  ],
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "mean",
+          "field": "income_million",
+          "as": "mean_inc"
+        }
+      ],
+      "groupby": [
+        "province"
+      ]
+    }
+  ]
+}

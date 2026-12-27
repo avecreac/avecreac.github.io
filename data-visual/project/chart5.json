@@ -1,0 +1,70 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Dumbbell chart comparing each province's rank by GRDP per person with its rank by household spending per person in 2025. Long lines mean the two measures disagree.",
+  "title": "Rich on paper? Province rank by GRDP vs. household spending, 2025",
+  "width": 500,
+  "height": {"step": 16},
+  "data": {"url": "data/informality_income_by_province.json"},
+  "transform": [
+    {"filter": "datum.year == 2025"},
+    {"window": [{"op": "rank", "field": "grdp_pc_million", "as": "rank_grdp"}],
+     "sort": [{"field": "grdp_pc_million", "order": "descending"}]},
+    {"window": [{"op": "rank", "field": "expenditure_pc_million", "as": "rank_exp"}],
+     "sort": [{"field": "expenditure_pc_million", "order": "descending"}]},
+    {"calculate": "datum.rank_exp - datum.rank_grdp", "as": "gap"}
+  ],
+  "encoding": {
+    "y": {
+      "field": "province",
+      "type": "nominal",
+      "sort": {"field": "gap", "order": "descending"},
+      "title": null
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "rule", "color": "#999999", "strokeWidth": 2},
+      "encoding": {
+        "x": {"field": "rank_grdp", "type": "quantitative", "title": "Rank (1 = highest)", "scale": {"domain": [1, 38]}},
+        "x2": {"field": "rank_exp"}
+      }
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 70, "opacity": 1},
+      "encoding": {
+        "x": {"field": "rank_grdp", "type": "quantitative"},
+        "color": {
+          "datum": "Rank by GRDP per person",
+          "type": "nominal",
+          "scale": {"domain": ["Rank by GRDP per person", "Rank by household spending per person"], "range": ["#DC3220", "#005AB5"]},
+          "legend": {"title": null, "orient": "top"}
+        },
+        "tooltip": [
+          {"field": "province", "title": "Province"},
+          {"field": "rank_grdp", "title": "GRDP rank"},
+          {"field": "rank_exp", "title": "Spending rank"},
+          {"field": "gap", "title": "Gap (spending rank minus GRDP rank)"},
+          {"field": "grdp_pc_million", "title": "GRDP per person (Rp million)"},
+          {"field": "expenditure_pc_million", "title": "Spending per person (Rp million)"}
+        ]
+      }
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 70, "opacity": 1},
+      "encoding": {
+        "x": {"field": "rank_exp", "type": "quantitative"},
+        "color": {
+          "datum": "Rank by household spending per person",
+          "type": "nominal",
+          "scale": {"domain": ["Rank by GRDP per person", "Rank by household spending per person"], "range": ["#DC3220", "#005AB5"]}
+        },
+        "tooltip": [
+          {"field": "province", "title": "Province"},
+          {"field": "rank_grdp", "title": "GRDP rank"},
+          {"field": "rank_exp", "title": "Spending rank"},
+          {"field": "gap", "title": "Gap (spending rank minus GRDP rank)"}
+        ]
+      }
+    }
+  ]
+}

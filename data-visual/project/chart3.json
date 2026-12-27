@@ -1,0 +1,39 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Line chart of informal employment share by year for Indonesian provinces. One selected province is highlighted against all others in grey and the national average as a dotted line.",
+  "title": "Informal employment over time: choose a province",
+  "width": 560,
+  "height": 340,
+  "data": {"url": "data/informality_income_by_province.json"},
+  "params": [{
+    "name": "sel",
+    "value": "ACEH",
+    "bind": {"input": "select", "options": ["ACEH", "BALI", "BANTEN", "BENGKULU", "DI YOGYAKARTA", "DKI JAKARTA", "GORONTALO", "JAMBI", "JAWA BARAT", "JAWA TENGAH", "JAWA TIMUR", "KALIMANTAN BARAT", "KALIMANTAN SELATAN", "KALIMANTAN TENGAH", "KALIMANTAN TIMUR", "KALIMANTAN UTARA", "KEP. BANGKA BELITUNG", "KEP. RIAU", "LAMPUNG", "MALUKU", "MALUKU UTARA", "NUSA TENGGARA BARAT", "NUSA TENGGARA TIMUR", "PAPUA", "PAPUA BARAT", "PAPUA BARAT DAYA", "PAPUA PEGUNUNGAN", "PAPUA SELATAN", "PAPUA TENGAH", "RIAU", "SULAWESI BARAT", "SULAWESI SELATAN", "SULAWESI TENGAH", "SULAWESI TENGGARA", "SULAWESI UTARA", "SUMATERA BARAT", "SUMATERA SELATAN", "SUMATERA UTARA"]
+, "name": "Province: "}
+  }],
+  "encoding": {
+    "x": {"field": "year", "type": "ordinal", "title": "Year"},
+    "y": {"field": "informal_share", "type": "quantitative", "title": "Informal employment (% of workers)", "scale": {"zero": false}}
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "color": "#bbbbbb", "opacity": 0.6, "strokeWidth": 1},
+      "encoding": {"detail": {"field": "province", "type": "nominal"}}
+    },
+    {
+      "data": {"url": "data/informal_employment_national.csv"},
+      "mark": {"type": "line", "color": "#444444", "strokeDash": [2, 2], "strokeWidth": 2}
+    },
+    {
+      "transform": [{"filter": "datum.province == sel"}],
+      "mark": {"type": "line", "color": "#DC3220", "strokeWidth": 3, "point": true},
+      "encoding": {
+        "tooltip": [
+          {"field": "province", "title": "Province"},
+          {"field": "year", "title": "Year"},
+          {"field": "informal_share", "title": "Informal %"}
+        ]
+      }
+    }
+  ]
+}
