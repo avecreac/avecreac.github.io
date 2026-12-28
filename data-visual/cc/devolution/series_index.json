@@ -1,0 +1,56 @@
+[
+  {
+    "name": "scotland_unemployment_rate",
+    "title": "LFS: ILO unemployment rate: Scotland: All: %: SA",
+    "unit": "%",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/ycnn/lms",
+    "first": "1992-04-01",
+    "last": "2026-09-01",
+    "points": 414
+  },
+  {
+    "name": "scotland_inactivity_rate",
+    "title": "LFS: Economic inactivity rate: Scotland: Aged 16-64: All: %: SA",
+    "unit": "%",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf5k/lms",
+    "first": "1992-04-01",
+    "last": "2026-09-01",
+    "points": 414
+  },
+  {
+    "name": "scotland_inactive_level",
+    "title": "Scotland - 16-64 inactive levels: 000s: SA: People",
+    "unit": "",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf95/lms",
+    "first": "1992-04-01",
+    "last": "2026-09-01",
+    "points": 414
+  },
+  {
+    "name": "scotland_claimant_count",
+    "title": "Regional Claimant count SA: Scotland - thousands",
+    "unit": "",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/dpbf/lms",
+    "first": "1974-04-01",
+    "last": "2017-01-01",
+    "points": 514
+  },
+  {
+    "name": "scotland_claimant_rate_men",
+    "title": "Claimant Count : S92000003 Scotland : Men : SA : Percentage (%)",
+    "unit": "%",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqh/unem",
+    "first": "1974-04-01",
+    "last": "2026-11-01",
+    "points": 632
+  },
+  {
+    "name": "scotland_claimant_rate_women",
+    "title": "Female claimant count rate SA:Scotland - %",
+    "unit": "%",
+    "source": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/outofworkbenefits/timeseries/zmqj/lms",
+    "first": "1974-04-01",
+    "last": "2017-01-01",
+    "points": 514
+  }
+]
