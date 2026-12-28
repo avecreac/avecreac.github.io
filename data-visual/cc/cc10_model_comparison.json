@@ -1,0 +1,144 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Farm share predicts provincial informality",
+      "better than income does"
+    ],
+    "subtitle": [
+      "Cross-validated R-squared: the share of variation explained for provinces the model has not seen."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 340,
+  "height": 210,
+  "data": {
+    "url": "cc10_model_comparison.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "cv_r2": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.model === 'Farm share of jobs only' || datum.model === 'All three together' ? 'Uses farm share' : 'Income only'",
+      "as": "kind"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "model",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "cv_r2",
+        "order": "descending"
+      },
+      "axis": {
+        "labelFontSize": 12,
+        "labelLimit": 240,
+        "ticks": false,
+        "domain": false
+      }
+    },
+    "x": {
+      "field": "cv_r2",
+      "type": "quantitative",
+      "title": "Cross-validated R-squared",
+      "scale": {
+        "domain": [
+          0,
+          0.8
+        ]
+      },
+      "axis": {
+        "format": ".1f",
+        "grid": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "color": "#cccccc"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "x2": {
+          "field": "cv_r2"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 120,
+        "opacity": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Income only",
+              "Uses farm share"
+            ],
+            "range": [
+              "#4269d0",
+              "#ff725c"
+            ]
+          },
+          "legend": {
+            "orient": "bottom"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "model",
+            "title": "Predictors"
+          },
+          {
+            "field": "cv_r2",
+            "title": "Cross-validated R-squared",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "cv_r2",
+          "type": "quantitative",
+          "format": ".2f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axisY": {
+      "labelLimit": 300
+    }
+  }
+}

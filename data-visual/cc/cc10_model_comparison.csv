@@ -1,0 +1,6 @@
+model,cv_r2
+All three together,0.76
+Farm share of jobs only,0.64
+Spending and GRDP,0.57
+Household spending only,0.47
+GRDP per person only,0.31

@@ -1,0 +1,220 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "7 of 12 menu items rose faster than",
+      "official restaurant inflation since 2019"
+    ],
+    "subtitle": [
+      "Change in the median menu price, 2019 to 2025, UK city regions.",
+      "Dashed line: ONS consumer prices for restaurants and cafes."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 420,
+  "height": 360,
+  "layer": [
+    {
+      "data": {
+        "url": "menu_iconic_by_year_region.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "median_price": "number",
+            "prices": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.itl1_id === 'UK' && (datum.year === 2019 || datum.year === 2025)"
+        },
+        {
+          "pivot": "year",
+          "value": "median_price",
+          "groupby": [
+            "item"
+          ]
+        },
+        {
+          "calculate": "datum['2025'] / datum['2019'] - 1",
+          "as": "rise"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "item",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "rise",
+            "order": "descending"
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "ticks": false,
+            "domain": false,
+            "labelLimit": 220
+          }
+        },
+        "x": {
+          "field": "rise",
+          "type": "quantitative",
+          "title": "Rise in median price, 2019 to 2025",
+          "axis": {
+            "format": ".0%",
+            "grid": true
+          },
+          "scale": {
+            "domain": [
+              0,
+              0.55
+            ]
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2,
+            "color": "#9aa7d6"
+          },
+          "encoding": {
+            "x": {
+              "datum": 0
+            },
+            "x2": {
+              "field": "rise"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 90,
+            "color": "#4269d0",
+            "opacity": 1
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 9,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#333333"
+          },
+          "encoding": {
+            "text": {
+              "field": "rise",
+              "type": "quantitative",
+              "format": "+.0%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "ons_cpi_restaurants_cafes.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "cpi_restaurants_cafes": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.year === 2019 || datum.year === 2025"
+        },
+        {
+          "pivot": "year",
+          "value": "cpi_restaurants_cafes"
+        },
+        {
+          "calculate": "datum['2025'] / datum['2019'] - 1",
+          "as": "ons_rise"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "color": "#333333"
+      },
+      "encoding": {
+        "x": {
+          "field": "ons_rise",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "ons_cpi_restaurants_cafes.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "cpi_restaurants_cafes": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.year === 2019 || datum.year === 2025"
+        },
+        {
+          "pivot": "year",
+          "value": "cpi_restaurants_cafes"
+        },
+        {
+          "calculate": "datum['2025'] / datum['2019'] - 1",
+          "as": "ons_rise"
+        },
+        {
+          "calculate": "'ONS: ' + format(datum.ons_rise, '+.0%')",
+          "as": "ons_label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 4,
+        "dy": -2,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#333333"
+      },
+      "encoding": {
+        "x": {
+          "field": "ons_rise",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "ons_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

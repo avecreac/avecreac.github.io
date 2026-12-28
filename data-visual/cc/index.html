@@ -43,10 +43,7 @@
             <h1>CC 1 - Hosting and Displaying Charts in Sites</h1>
             <h2>Exports and Imports of Goods in Indonesia</h2>
             <p>
-                This chart shows Indonesia’s goods exports and imports in US dollars from 2000 to 2025. 
-                Both grew strongly over the period, with exports peaking at about $292 billion in 2022. 
-                Indonesia recorded a goods trade surplus in 21 of the 26 years, with deficits in 2012-2014 and 2018-2019. 
-                Exports are valued free on board (FOB) and imports include insurance and freight (CIF), so the two are not perfectly like-for-like.
+                This line chart is adapted from the Vega-Lite examples, with the data swapped for Indonesia's goods trade.
             </p>
         </div>
         <figure id="Location1"></figure> 
@@ -57,9 +54,7 @@
         <div class="chart-description">
             <h2>Indonesia's Tax Revenue by Type</h2>
             <p> 
-                This chart shows Indonesia's tax revenue by type from 2020 to 2024 (Indonesian Rupiah billions). 
-                The chart highlights the composition of tax revenue, showing how different types of taxes contribute to the overall revenue. 
-                It provides insights into the government's fiscal policy and the economic environment in Indonesia during this period.
+                Bar chart is adapted from the Vega-Lite examples with data retained from the OECD Data Explorer.
             </p>
         </div>
         <figure id="chart2"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
@@ -71,8 +66,7 @@
             <h1>CC 2 - Creating Visualisations</h1>
             <h2>Indonesia's Nickel Exports by Destination</h2>
             <p> 
-                This chart shows Indonesia's nickel exports by destination from 2010 to 2024 across different regions in Asia.
-            </p>
+                 Stacked bar chart is derived from the Vega-Lite examples. Data was downloaded with CSV format from UNCTADstat.
         </div>
         <figure id="chart3"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
         <p class="source">Source: UNCTAD Statistics</p>
@@ -93,14 +87,7 @@
         <div class="chart-description">
             <h1>CC 3 - Policy Debate</h1>
             <h2>Funding Electricity with Carbon Tax Revenue in Indonesia </h2>
-            <p> The policy question we want to answer is: Should Indonesia raise its carbon tax well above the Rp30,000 per tonne floor and extend it to captive coal to help fund electricity subsidies? 
-                Using four pricing schemes of Rp 30,000 (Indonesia's existing base price), Rp 80,000 (Singapore's 2019-2023 price), Rp 400,000 (Lower Singapore's 2026 price), and Rp 800,000
-                (Lower bound of the US$50100 range the High-Level Commission on Carbon Prices links to Paris goals by 2030) per tonne, we find that the carbon 
-                tax revenue could be used to fund electricity subsidies starting from using the Rp 400,000 per tonne scheme. 
-                The chart shows the potential revenue from carbon tax under different pricing schemes and coverage scenarios.
-
-                It is also suggested that the government could consider taxing captive coal power plants, which is currently exempt from the carbon tax, to increase revenue.
-        </div>
+            <p> Should Indonesia raise its carbon tax well above the Rp30,000 per tonne floor and extend it to captive coal to help fund electricity subsidies?
         <figure id="chart5"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
         <p class="source">Source: Global Energy Monitor, APBN KiTA</p>
     </section>
@@ -109,52 +96,186 @@
         <div class="chart-description">
             <h2>Coal Power Plant Capacity Growth </h2>
             <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                The growth of coal-fired power capacity in Indonesia is shown in this chart, with data from the Global Energy Monitor.
-                The chart highlights the increase in coal-fired power capacity over time.
+                Chart is a stepped line in Vega-Lite, with cumulative capacity calculated inside the chart from the plant list. Data: Global Energy Monitor (Global Coal Plant Tracker, July 2026).
             </p>
         </div>
         <figure id="chart6"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
     </section>
 
-    <<section>
+    <!-- CC 4 -->
+    <section>
         <div class="chart-description">
-            <h1>Coding Challenge 3</h1>
-            <h2>insert title here</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-               xxxx
+            <h1>CC 4 - Replication</h1>
+            <h2>Interest on Government Debt in the OECD</h2>
+            <p>
+                I traced the bar heights from a screenshot of the original, rebuilt the chart in Vega-Lite, then made an improved version.
             </p>
+            <h3>Original</h3>
         </div>
-        <figure id="chart7"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-        <p class="source">Source: IMF, International Trade in Goods statistics.</p>
+        <img src="ft_original.png" alt="Original chart: stacked bars of gross interest expenditure by OECD economy, 2006-2025" style="max-width: 100%; width: 480px;">
+        <p class="source">Original chart: Financial Times (screenshot).</p>
     </section>
 
     <section>
         <div class="chart-description">
-            <h2>insert title here</h2>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                This is the data of income and tax revenue across countries in 2019
-            </p>
+            <h3>Replica in Vega-Lite</h3>
         </div>
-        <figure id="chart8"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
+        <figure id="chart10"></figure>
+        <p class="source">Values traced from the original, so approximate.</p>
     </section>
 
     <section>
         <div class="chart-description">
-            <h1>CC 3 - Policy Debate</h1>
-            <h2>Funding Electricity with Carbon Tax Revenue in Indonesia </h2>
-            <p> The policy question we want to answer is: Should Indonesia raise its carbon tax well above the Rp30,000 per tonne floor and extend it to captive coal to help fund electricity subsidies? 
-                Using four pricing schemes of Rp 30,000 (Indonesia's existing base price), Rp 80,000 (Singapore's 2019-2023 price), Rp 400,000 (Lower Singapore's 2026 price), and Rp 800,000
-                (Lower bound of the US$50100 range the High-Level Commission on Carbon Prices links to Paris goals by 2030) per tonne, we find that the carbon 
-                tax revenue could be used to fund electricity subsidies starting from using the Rp 400,000 per tonne scheme. 
-                The chart shows the potential revenue from carbon tax under different pricing schemes and coverage scenarios.
-
-                It is also suggested that the government could consider taxing captive coal power plants, which is currently exempt from the carbon tax, to increase revenue.
+            <h3>Improved version</h3>
         </div>
-        <figure id="chart9"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-        <p class="source">Source: Global Energy Monitor, APBN KiTA</p>
+        <figure id="chart11"></figure>
+        <p>
+            Added a $2tn reference line, reordered the legend to match the stack, used distinct colours, and a title naming the US as the driver.
+        </p>
     </section>
-    
+
+    <!-- CC 5 -->
+    <section>
+        <div class="chart-description">
+            <h1>CC 5 - Accessing Data</h1>
+            <h2>API: Vulnerable Employment in Indonesia and ASEAN Peers</h2>
+            <p>
+                This chart loads its data live from the World Bank API each time the page opens, so it updates when the World Bank revises the series.
+            </p>
+        </div>
+        <figure id="chart12"></figure>
+        <p class="source">Source: World Bank, World Development Indicators (ILO modelled estimates), via the World Bank Indicators API.</p>
+        <p><strong>Base URL:</strong> https://api.worldbank.org/v2/ (no API key needed).</p>
+        <p><strong>Elements needed to call the data:</strong> the country codes separated by semicolons (IDN;MYS;THA;VNM;PHL), an indicator code (SL.EMP.VULN.ZS), and the options format=json, per_page=500 and date=2000:2024.</p>
+        <p><strong>Data returned:</strong> JSON, as a two-item list: page details first, then one record per country and year.</p>
+        <p><strong>URL:</strong> <a href="https://api.worldbank.org/v2/country/IDN;MYS;THA;VNM;PHL/indicator/SL.EMP.VULN.ZS?format=json&amp;per_page=500&amp;date=2000:2024">https://api.worldbank.org/v2/country/IDN;MYS;THA;VNM;PHL/indicator/SL.EMP.VULN.ZS?format=json&amp;per_page=500&amp;date=2000:2024</a></p>
+    </section>
+
+    <section>
+        <div class="chart-description">
+            <h2>Scraper: Human Development Index by Province</h2>
+        </div>
+        <figure id="chart13"></figure>
+        <p class="source">Source: Wikipedia, List of Indonesian provinces by Human Development Index (data from Statistics Indonesia).</p>
+        <p><a href="https://colab.research.google.com/drive/1JaXUnjox5aGTe5aplQG_7cNzO0mSuSM1?usp=sharing">Access Google Colab notebook</a></p>
+
+    </section>
+
+    <!-- CC 6 -->
+    <section>
+        <div class="chart-description">
+            <h1>CC 6 - Loops: Devolution Dashboard</h1>
+            <p>
+                Six charts on Scotland's labour market, downloaded with a Python loop and embedded with a JavaScript loop.
+            </p>
+            <p><a href="DevolutionDashboard.html">Open the Devolution Dashboard</a></p>
+        </div>
+    </section>
+
+    <!-- CC 7 -->
+    <section>
+        <div class="chart-description">
+            <h1>CC 7 - Maps</h1>
+            <h2>Coordinates Map: Wind Farms in the UK Nations</h2>
+            <p>
+                For this map, I filtered a worldwide power plant database to UK wind farms and plotted them by latitude and longitude over an outline of the UK.
+            </p>
+        </div>
+        <figure id="chart14"></figure>
+        <p class="source">Source: Global Power Plant Database v1.3.0 (World Resources Institute, CC BY 4.0). UK outlines from the ONS Open Geography Portal.</p>
+    </section>
+
+    <section>
+        <div class="chart-description">
+            <h2>Choropleth: Deprivation in the Liverpool City Region</h2>
+            <p>
+                This map measures how deprived each neighbourhood in the Liverpool City Region is compared with the rest of England, combining income, employment, education, health, crime, housing and living environment. 
+                I joined deprivation deciles to neighbourhood (LSOA) boundaries by code in the Liverpool City Region.
+            </p>
+        </div>
+        <figure id="chart15"></figure>
+        <p class="source">Source: English Indices of Deprivation 2025 (MHCLG); neighbourhood and local authority boundaries from the ONS Open Geography Portal.</p>
+    </section>
+
+    <!-- CC 8 -->
+    <section>
+        <div class="chart-description">
+            <h1>CC 8 - Big Data</h1>
+            <p>
+                For this chart, I read the big data menu and cut them to medians in pandas. I compared each item's 2019 to 2025 rise with ONS inflation for restaurants and cafes. A second chart compares regional latte prices.
+            </p>
+            <h2>Menu Price Rises, 2019 to 2025</h2>
+        </div>
+        <figure id="chart16"></figure>
+        <p class="source">Source: LSE Growth Lab, AutoCPI (menu photos), from 25 UK city regions; ONS, CPI index 11.1.1 Restaurants and cafes (series D7EW).</p>
+        <p><a href="https://colab.research.google.com/drive/1X-1fVVITwOtm-iuR4E-PhwB4Ft3ytna0?usp=sharing">Access Google Colab notebook</a></p>
+    </section>
+
+    <section>
+        <div class="chart-description">
+            <h2>Latte Prices across the UK Regions</h2>
+        </div>
+        <figure id="chart17"></figure>
+        <p class="source">Source: LSE Growth Lab, AutoCPI (menu photos). Prices are from 25 UK city regions.</p>
+    </section>
+
+    <!-- CC 9 -->
+    <section>
+        <div class="chart-description">
+            <h1>CC 9 - Interactive Charts</h1>
+            <h2>Informal Employment and Income across Provinces</h2>
+            <p>
+                Both charts come from my project on informality in Indonesia. Here the slider changes the year, the dropdown switches the income measure between household spending and GRDP per person, and the checkbox leaves out the four new Papua provinces. The line is fitted to the provinces shown.
+            </p>
+        </div>
+        <figure id="chart18"></figure>
+        <p class="source">Source: BPS (Statistics Indonesia), Sakernas labour force survey, August rounds 2018 to 2025; GRDP per person and household spending per person (BPS web API).</p>
+    </section>
+
+    <section>
+        <div class="chart-description">
+            <h2>Informal Employment over Time, by Province</h2>
+            <p>
+                Choosing a province in the dropdown highlights it in red against every other province in grey and the national average as a dotted line.
+            </p>
+        </div>
+        <figure id="chart19"></figure>
+        <p class="source">Source: BPS (Statistics Indonesia), Sakernas labour force survey, August rounds 2018 to 2025 (BPS web API).</p>
+    </section>
+
+    <!-- CC 10 -->
+    <section>
+        <div class="chart-description">
+            <h1>CC 10 - Advanced Analysis and Machine Learning</h1>
+            <h2>Which Provinces in Indonesia Have More Informality than Their Income Explains?</h2>
+            <p>
+                A regression line shows how much non-farm informality household spending explains.
+            </p>
+        </div>
+        <figure id="chart20"></figure>
+        <p class="source">Source: BPS (Statistics Indonesia), Sakernas labour force survey, August 2024 (BPS web API); my calculations.</p>
+    </section>
+
+    <section>
+        <div class="chart-description">
+            <h2>What Predicts Informality across Provinces?</h2>
+            <p>
+                <strong>Hypothesis:</strong> Farm employment share predicts a province's informality better than income per person, because farming jobs are mostly informal.
+            </p>
+        </div>
+        <figure id="chart21"></figure>
+        <figure id="chart22"></figure>
+        <p class="source">Source: BPS (Statistics Indonesia) web API. Model: linear regression in scikit-learn, cross-validated by province.</p>
+        <p>
+            Farm share alone explained 59% of variation in unseen provinces, against 36% for household spending. Combining all three predictors raised this to 72%.
+        </p>
+        <p><a href="https://colab.research.google.com/drive/1jiWmeBiHABq8k0CLCrYP4bpIebuYOY0h?usp=sharing">Access Google Colab notebook</a></p>
+    </section>
+
+
+
   
+    
 
     <!-- This is a script, it's a way to run JavaScript code on the page -->
     <script>
@@ -180,6 +301,45 @@
 
         let figure_7_spec = "coal_plants_map.json";
         vegaEmbed('#chart7', figure_7_spec)
+
+        let figure_10_spec = "ft_interest_replica.json";
+        vegaEmbed('#chart10', figure_10_spec)
+
+        let figure_11_spec = "ft_interest_improved.json";
+        vegaEmbed('#chart11', figure_11_spec)
+
+        let figure_12_spec = "wb_vulnerable_employment.json";
+        vegaEmbed('#chart12', figure_12_spec)
+
+        let figure_13_spec = "hdi_dumbbell.json";
+        vegaEmbed('#chart13', figure_13_spec)
+
+        let figure_14_spec = "uk_wind_map.json";
+        vegaEmbed('#chart14', figure_14_spec)
+
+        let figure_15_spec = "lcr_deprivation_map.json";
+        vegaEmbed('#chart15', figure_15_spec)
+
+        let figure_16_spec = "cc8_price_rises.json";
+        vegaEmbed('#chart16', figure_16_spec)
+
+        let figure_17_spec = "cc8_latte_regions.json";
+        vegaEmbed('#chart17', figure_17_spec)
+
+        let figure_18_spec = "cc9_informality_income.json";
+        vegaEmbed('#chart18', figure_18_spec)
+
+        let figure_19_spec = "cc9_province_trend.json";
+        vegaEmbed('#chart19', figure_19_spec)
+
+        let figure_20_spec = "cc10_residuals.json";
+        vegaEmbed('#chart20', figure_20_spec)
+
+        let figure_21_spec = "cc10_model_comparison.json";
+        vegaEmbed('#chart21', figure_21_spec)
+
+        let figure_22_spec = "cc10_predictions.json";
+        vegaEmbed('#chart22', figure_22_spec)
 
     </script>
 <a class="back-home" href="../../">Back to Home</a>

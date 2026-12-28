@@ -1,0 +1,138 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Scotland has two-fifths of the UK's",
+      "wind farm capacity"
+    ],
+    "subtitle": [
+      "UK wind farm capacity by nation (MW)."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 520,
+  "height": 720,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "uk_itl1_boundaries.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#ebe2c8",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "uk_wind_farms.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "lat": "number",
+            "lon": "number",
+            "capacity_mw": "number"
+          }
+        }
+      },
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.4,
+        "opacity": 0.75
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "order": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "sort": "descending"
+        },
+        "color": {
+          "field": "nation",
+          "type": "nominal",
+          "title": "Nation",
+          "scale": {
+            "domain": [
+              "Scotland",
+              "Wales",
+              "Northern Ireland",
+              "England"
+            ],
+            "range": [
+              "#4269d0",
+              "#ff725c",
+              "#3ca951",
+              "#9498a0"
+            ]
+          }
+        },
+        "size": {
+          "field": "capacity_mw",
+          "type": "quantitative",
+          "title": "Capacity (MW)",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              1,
+              1200
+            ],
+            "range": [
+              10,
+              700
+            ]
+          },
+          "legend": {
+            "values": [
+              10,
+              100,
+              500,
+              1000
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "type": "nominal",
+            "title": "Wind farm"
+          },
+          {
+            "field": "nation",
+            "type": "nominal",
+            "title": "Nation"
+          },
+          {
+            "field": "capacity_mw",
+            "type": "quantitative",
+            "title": "Capacity (MW)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null,
+      "clip": true
+    }
+  }
+}

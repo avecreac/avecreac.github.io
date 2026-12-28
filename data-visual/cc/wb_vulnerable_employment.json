@@ -1,0 +1,139 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Share of workers in vulnerable employment, Indonesia and ASEAN peers",
+    "subtitle": [
+      "% of total employment"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 560,
+  "height": 340,
+  "data": {
+    "url": "https://api.worldbank.org/v2/country/IDN;MYS;THA;VNM;PHL/indicator/SL.EMP.VULN.ZS?format=json&per_page=500&date=2000:2024",
+    "format": {
+      "type": "json",
+      "property": "1"
+    }
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.value)"
+    },
+    {
+      "calculate": "toNumber(datum.date)",
+      "as": "year"
+    },
+    {
+      "calculate": "datum.country.value",
+      "as": "economy"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "year",
+          "as": "last_year"
+        }
+      ],
+      "groupby": [
+        "economy"
+      ]
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2000,
+          2031
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          2000,
+          2005,
+          2010,
+          2015,
+          2020,
+          2025
+        ],
+        "format": "d",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "% of total employment",
+      "scale": {
+        "zero": false
+      }
+    },
+    "color": {
+      "field": "economy",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "domain": [
+          "Indonesia",
+          "Malaysia",
+          "Thailand",
+          "Vietnam",
+          "Philippines"
+        ],
+        "range": [
+          "#4269d0",
+          "#9498a0",
+          "#9498a0",
+          "#9498a0",
+          "#9498a0"
+        ]
+      }
+    },
+    "strokeWidth": {
+      "condition": {
+        "test": "datum.economy === 'Indonesia'",
+        "value": 4
+      },
+      "value": 1.8
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line"
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year === datum.last_year"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "economy"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

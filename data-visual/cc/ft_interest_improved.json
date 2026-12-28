@@ -1,0 +1,181 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 480,
+  "height": 320,
+  "title": {
+    "text": [
+      "OECD interest bills passed $2tn a year,",
+      "and the US is about two-thirds of it"
+    ],
+    "subtitle": [
+      "Gross interest expenditure, $tn."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 12,
+    "subtitleColor": "#555555",
+    "subtitlePadding": 8
+  },
+  "data": {
+    "url": "interest_oecd.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "stack_order": "number",
+        "interest_usd_tn": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "ordinal",
+          "title": null,
+          "axis": {
+            "labelExpr": "datum.value % 5 === 0 ? datum.value : ''",
+            "labelAngle": 0,
+            "ticks": false,
+            "labelFontSize": 12
+          }
+        },
+        "y": {
+          "field": "interest_usd_tn",
+          "type": "quantitative",
+          "title": "$tn per year",
+          "stack": "zero",
+          "scale": {
+            "domain": [
+              0,
+              2.5
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5
+            ],
+            "grid": true,
+            "gridColor": "#e6e6e6",
+            "domain": false,
+            "ticks": false,
+            "format": ".1~f"
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "US",
+              "EU",
+              "UK",
+              "Canada",
+              "Japan",
+              "Australia",
+              "Other OECD"
+            ],
+            "range": [
+              "#4269d0",
+              "#efb118",
+              "#ff725c",
+              "#6cc5b0",
+              "#3ca951",
+              "#ff8ab7",
+              "#9498a0"
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "symbolType": "square",
+            "values": [
+              "Other OECD",
+              "Australia",
+              "Japan",
+              "Canada",
+              "UK",
+              "EU",
+              "US"
+            ],
+            "labelFontSize": 12
+          }
+        },
+        "order": {
+          "field": "stack_order",
+          "type": "quantitative",
+          "sort": "ascending"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "color": "#333333"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 2,
+            "label": "$2tn"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "x": 2,
+        "dy": -4,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#333333"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

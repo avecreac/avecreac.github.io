@@ -1,0 +1,781 @@
+name,capacity_mw,lat,lon,nation
+Hornsea 1 - Heron & Njord,1200.0,53.6815,1.4207,England
+Walney 3,660.0,54.09,-3.74,England
+London Array,630.0,51.6217,1.4958,England
+Beatrice,588.0,58.0882,-2.9502,Scotland
+Gwynt y Mor,576.0,53.454,-3.6266,Wales
+Greater Gabbard,504.0,51.9176,1.9284,England
+Dudgeon East,402.0,53.1175,0.6135,England
+Rampion Offshore Wind Farm (Hastings Zone),400.0,50.64,-0.18,England
+West of Duddon Sands,389.0,53.9851,-3.462,England
+Galloper Wind Farm,353.0,51.88,2.04,England
+Clyde Wind Farm,350.0,55.4416,-3.5427,Scotland
+Whitelee,322.0,55.6812,-4.2791,Scotland
+Sheringham Shoal BMU 1 & 2,316.0,53.1353,1.1479,England
+Thanet,300.0,51.4299,1.6334,England
+Race Bank (Phase 1),286.5,53.136,0.5892,England
+Lincs,270.0,53.1842,0.4981,England
+Burbo Bank Extension (Burbo Bank 2),258.0,53.48,-3.27,England
+Kilgallioch wind farm,239.0,54.9885,-4.8017,Scotland
+Stronelairg Wind Farm,228.0,57.1269,-4.5264,Scotland
+Pen y Cymoedd,228.0,51.6555,-3.6957,Wales
+Humber Gateway,219.0,53.3875,0.5006,England
+Whitelee 2,217.02,55.6772,-4.2868,Scotland
+Westermost Rough,210.0,53.0977,0.5615,England
+Griffin,188.6,56.5812,-3.7338,Scotland
+Walney 2,184.0,54.0807,-3.609,England
+Walney 1,184.0,54.0394,-3.5158,England
+Dorenell Wind Farm (Previously Site A and B Scaut Hill),177.0,57.3509,-3.1317,Scotland
+Clyde Wind Farm Extension (Clyde 2),172.8,55.5041,-3.5479,Scotland
+Ormonde,150.0,54.0889,-3.4386,England
+Fallago Rig,144.0,55.8313,-2.688,Scotland
+Crystal Rig 2,138.0,55.8995,-2.5293,Scotland
+Harestanes,136.0,55.239,-3.5742,Scotland
+Black Law,124.2,55.7622,-3.7626,Scotland
+Arecleoch,120.0,55.0688,-4.7971,Scotland
+Hadyard Hill,119.6,55.2568,-4.7319,Scotland
+Bhlaraidh (previously Balmacaan),110.0,57.2191,-4.5819,Scotland
+Whitelee Windfarm Extension phase 2,109.0,55.6394,-4.3176,Scotland
+Gunfleet Sands 1,108.0,51.7308,1.218,England
+Lynn,97.0,53.1356,0.4515,England
+Inner Dowsing,97.0,53.188,0.4465,England
+Dunmaglass,94.1,57.2515,-4.2558,Scotland
+European Offshore Wind Deployment Centre (EOWDC) (Aberdeen Bay - Demonstration site),93.2,57.1462,-2.0728,Scotland
+Farr,92.0,57.3339,-4.103,Scotland
+Robin Rigg West,90.0,54.7473,-3.7293,Scotland
+Kentish Flats,90.0,51.4606,1.0938,England
+Robin Rigg East,90.0,54.7642,-3.6955,Scotland
+Rhyl Flats,90.0,53.3776,-3.6402,Wales
+Barrow,90.0,53.9915,-3.2983,England
+Burbo Bank,90.0,53.4882,-3.1849,England
+Kype Muir Wind Farm,88.4,55.6327,-4.0361,Scotland
+Beinneun,85.0,57.0956,-4.9655,Scotland
+Mid Hill,75.9,56.9688,-2.4862,Scotland
+Slieve Kirk,73.6,54.9203,-7.2889,Northern Ireland
+Braes of Doune Wind Farm,72.0,56.2698,-4.0589,Scotland
+Gordonbush,70.0,58.0595,-3.9591,Scotland
+Lochluichart,69.0,57.6546,-4.8167,Scotland
+Corriegarth,69.0,57.1901,-4.3596,Scotland
+Dersalloch,69.0,55.3043,-4.4882,Scotland
+Keadby,68.0,53.6118,-0.7637,England
+Strathy North,67.65,58.49,-4.0336,Scotland
+Kilbraur,67.5,57.9924,-3.9787,Scotland
+Berry Burn,66.7,57.4466,-3.4754,Scotland
+Fullabrook Down Wind Farm,66.0,51.1569,-4.1027,England
+Galawhistle,66.0,55.5396,-3.9754,Scotland
+Millennium,65.0,57.1552,-4.8836,Scotland
+Gunfleet Sands 2,65.0,51.7272,1.2459,England
+Scout Moor,65.0,53.669,-2.2679,England
+Paul's Hill,64.0,57.4462,-3.4762,Scotland
+Crystal Rig,63.0,55.883,-2.5075,Scotland
+Teesside,62.0,54.6453,-1.0955,England
+Windy Standard II Wind Farm (Brockloch Rig Phase 1),61.5,55.2922,-4.2031,Scotland
+Aikengall II  Wester Dod Community Wind Farm,60.8,55.9172,-2.4901,Scotland
+Moy,60.0,57.3888,-4.0488,Scotland
+Scroby Sands,60.0,52.6439,1.7889,England
+North Hoyle,60.0,53.4172,-3.4486,Wales
+Little Cheyne Court,59.8,50.9638,0.8227,England
+Cefn Croes,59.0,52.405,-3.7507,Wales
+Mid Hill I,57.5,56.9688,-2.4862,Scotland
+Brechfa Forest West,57.4,51.9606,-4.1234,Wales
+Mark Hill,56.0,55.1284,-4.7463,Scotland
+Black Law 2,55.42,55.7622,-3.7626,Scotland
+Ray,54.4,55.1822,-2.0714,England
+Middlemoor,54.0,55.4986,-1.7678,England
+Slieve Rushen Extension,54.0,54.1903,-7.6284,Northern Ireland
+Blackcraig,53.0,55.1199,-4.0321,Scotland
+Baillie,52.5,58.5679,-3.677,Scotland
+Harburnhead Wind Farm,51.7,55.8087,-3.5322,Scotland
+Middle Muir Wind Farm,51.0,55.5129,-3.804,Scotland
+Rothes,51.0,57.5373,-3.363,Scotland
+Frodsham Wind Farm Ltd,50.4,53.3006,-2.7689,England
+Camster,50.0,58.4087,-3.2715,Scotland
+Afton Wind Farm,50.0,55.3116,-4.1743,Scotland
+Kentish Flats Extension,49.5,51.45,1.08,England
+Hill of Towie,48.3,57.6228,-3.341,Scotland
+Causeymire,48.3,58.4435,-3.0854,Scotland
+Aikengall,48.0,55.9172,-2.4901,Scotland
+Corriemoillie,47.5,57.6687,-4.773,Scotland
+Kilbraur Windfarm,47.5,58.0404,-4.0588,Scotland
+Carraig Gheal,46.0,56.339,-5.2945,Scotland
+Tween Bridge,44.0,53.6223,-0.9356,England
+Beinn an Tuirc 2,43.7,55.5732,-5.5874,Scotland
+A'Chruach,42.6,56.1528,-5.3102,Scotland
+Windyhill Road (Dunbeg) Wind Farm,42.0,55.0804,-6.8886,Northern Ireland
+Blyth Offshore Wind Test Site,41.5,55.167,-1.3644,England
+Rothes 2,41.4,57.5373,-3.363,Scotland
+Edinbane,41.0,57.4691,-6.4322,Scotland
+Fairburn,40.0,57.5329,-4.6315,Scotland
+Millennium Windfarm,40.0,57.1552,-4.8836,Scotland
+Tom Nan Clach (redesign),39.0,57.3929,-3.8917,Scotland
+Pollnalaght (Cornavarrow),38.4,54.5683,-7.441,Northern Ireland
+Longpark,38.0,55.6692,-2.8275,Scotland
+Achany,38.0,58.0019,-4.5,Scotland
+Brenig Wind Farm (Resubmission),37.6,53.109,-3.5031,Wales
+Earlsburn,37.5,56.0708,-4.0955,Scotland
+Brockaghboy Wind Farm,37.5,54.9806,-6.765,Northern Ireland
+Clashindarroch,36.9,57.3665,-2.8661,Scotland
+Minsca,36.8,55.1221,-3.3529,Scotland
+Novar 2,36.8,57.71,-4.427,Scotland
+Drumderg,36.8,56.6222,-3.232,Scotland
+Andershaw,36.3,55.5093,-3.8463,Scotland
+Auchrobert Wind Farm,36.0,55.624,-3.9842,Scotland
+Green Rigg,36.0,55.1323,-2.127,England
+Airies Farm,35.0,54.8021,-4.6577,Scotland
+Goole Fields 2,34.85,53.6768,-0.8868,England
+Mynydd y Betws,34.5,51.7728,-3.929,Wales
+Tievenameenta,34.5,54.705,-7.591,Northern Ireland
+Halsary Wind Farm,34.0,58.4309,-3.4444,Scotland
+Garreg Lwyd,34.0,52.4131,-3.2841,Wales
+Carno,33.6,52.5494,-3.6082,Wales
+Goole Fields,33.0,53.6659,-0.8893,England
+Mynydd Y Gwair Wind Farm (resubmission),32.8,51.7492,-3.9381,Wales
+Sanquhar Community Windfarm,32.4,55.3442,-4.0466,Scotland
+Calliachar,32.2,56.6277,-3.8761,Scotland
+Ffynnon Oer,32.0,51.683,-3.6287,Wales
+Llandinam Windfarm,31.0,52.4421,-3.4308,Wales
+Beck Burn (resubmission),31.0,55.0107,-3.0263,England
+Dalswinton,30.8,55.1841,-3.6506,Scotland
+Tormywheel,30.8,55.8048,-3.6721,Scotland
+Burnfoot Hill,30.1,56.2091,-3.7728,Scotland
+Roughside Hill,30.0,55.7046,-3.0677,Scotland
+Curraghamulkin (Dooish Wind Farm),30.0,54.5778,-7.5141,Northern Ireland
+Slieve Divena,30.0,54.5086,-7.1064,Northern Ireland
+West Browncastle,30.0,55.659,-4.2091,Scotland
+Hywind Scotland Pilot Park (Hywind 2) Demonstrator,30.0,57.5075,-1.4426,Scotland
+Lissett,29.95,54.0071,-0.2885,England
+Stroupster,29.9,58.5719,-3.137,Scotland
+Quixwood Moor,29.9,55.8674,-2.3527,Scotland
+Coire Na Cloiche Wind Farm,29.9,57.7696,-4.3732,Scotland
+Hill of Stroupster Windfarm,29.9,58.5793,-3.1324,Scotland
+Beinn Tharsuinn Windfarm Project,29.8,57.8053,-4.329,Scotland
+Beinn Tharsuinn,29.75,57.7882,-4.2482,Scotland
+Cruach Mhor,29.75,56.039,-5.1559,Scotland
+Dun Law 2,29.75,55.7868,-2.8423,Scotland
+Beinn an Tuirc 1,29.7,55.5732,-5.5874,Scotland
+Fraisthorpe Wind Farm,29.7,54.0479,-0.2307,England
+Penmanshiel Wind Farm,28.7,55.8969,-2.3213,Scotland
+Twin Rivers,28.7,53.6082,-0.905,England
+Drone Hill,28.6,55.8979,-2.2619,Scotland
+Black Hill,28.6,55.7992,-2.4322,Scotland
+Tappaghan Wind Farm,28.5,54.5471,-7.6956,Northern Ireland
+Calder Water Community Wind Farm,28.0,55.6374,-4.2119,Scotland
+Kelburn,28.0,55.7563,-4.8062,Scotland
+Crighshane,28.0,54.6399,-7.7526,Northern Ireland
+Ben Aketil,27.6,57.4298,-6.4583,Scotland
+Long Mountain,27.6,54.9841,-6.442,Northern Ireland
+Assel Valley,27.6,55.2265,-4.7787,Scotland
+Glenconway 2 (formerly Altahullion Phase III),27.6,54.9705,-7.0348,Northern Ireland
+Toddleburn,27.6,55.7686,-2.8774,Scotland
+Hill of Glaschyle Wind Farm,27.6,57.5105,-3.6156,Scotland
+Glenchamber,27.5,54.9634,-4.7543,Scotland
+Green Knowes,27.0,56.2492,-3.6663,Scotland
+Bad a Cheo Wind Farm,26.7,58.4205,-3.4292,Scotland
+Lynemouth,26.0,55.2016,-1.5396,England
+Wryde Croft,26.0,52.6422,-0.0323,England
+Bicker Fen,26.0,52.9379,-0.2178,England
+Dungavel,26.0,55.6086,-4.0977,Scotland
+Glens of Foudland,26.0,57.4253,-2.6361,Scotland
+Wadlow,26.0,52.166,0.316,England
+Altahullion,26.0,54.9702,-6.9996,Northern Ireland
+Maesgwyn,26.0,51.7365,-3.6596,Wales
+Burnhead Moss,26.0,55.9121,-3.7748,Scotland
+Hagshaw Hill 2,26.0,55.5666,-3.9203,Scotland
+Whiteside Hill,25.3,55.3574,-4.0294,Scotland
+Little Raith Farm,25.0,56.1194,-3.2522,Scotland
+Minnygap (Resubmission),25.0,55.2488,-3.5148,Scotland
+Castlecraig,25.0,54.6309,-7.5872,Northern Ireland
+St. Johns Hill,25.0,56.8886,-2.2724,Scotland
+Easter Tulloch Wind Farm (Tullo Extension),25.0,56.8364,-2.3957,Scotland
+Pant y wal,25.0,51.6129,-3.505,Wales
+Gruig,25.0,55.0188,-6.2857,Northern Ireland
+Rosehall,24.7,57.9956,-4.547,Scotland
+Hall Farm Routh,24.6,53.8737,-0.3609,England
+Tirgwynt,24.6,52.6105,-3.4791,Wales
+Ardrossan,24.0,55.6439,-4.8061,Scotland
+West Durham Wind Farm,24.0,54.7638,-1.815,England
+Rusholme,24.0,53.7303,-0.948,England
+Hyndburn Wind Farm,24.0,53.7143,-2.389,England
+Maerdy,24.0,51.6978,-3.5179,Wales
+Red Tile,24.0,52.4305,-0.0292,England
+Inverclyde Wind Farm (Corlic Hill),24.0,55.9185,-4.7289,Scotland
+Beinneun Windfarm Extension,23.8,57.0956,-4.9655,Scotland
+Crook Hill (Revised Application - Rochdale MBC) 2 of 2,23.8,53.6705,-2.1148,England
+Blaengwen (Re-Submission),23.0,51.9778,-4.238,Wales
+Alltwalis,23.0,51.8555,-4.3053,Wales
+Freasdail Wind Farm,22.5,55.777,-5.4706,Scotland
+Burn of Whilk,22.5,58.3568,-3.2039,Scotland
+Mynydd Bwllfa Wind Farm - Resubmission,22.5,51.7147,-3.5098,Wales
+North Rhins,22.0,54.8771,-5.0881,Scotland
+Glen App,22.0,55.0007,-4.9897,Scotland
+Glenkerie,22.0,55.5385,-3.4205,Scotland
+Elginny Hill Resubmission,22.0,54.9326,-6.1929,Northern Ireland
+Swinford,22.0,52.4119,-1.1663,England
+Windy Standard,21.6,55.2971,-4.1829,Scotland
+Tir Mostyn & Foel Goch,21.25,53.117,-3.4911,Wales
+Dunmore,21.0,55.0687,-6.889,Northern Ireland
+Rathsherry (Revised Application),21.0,54.9515,-6.1757,Northern Ireland
+Ewe Hill II,20.7,55.1071,-3.3339,Scotland
+Crystal Rig Extension II,20.7,55.9129,-2.5455,Scotland
+Townlands of Carrickatane,20.7,54.8949,-7.1997,Northern Ireland
+Middlewick,20.7,51.6631,0.8925,England
+Sixpenny Wood,20.5,53.738,-0.8114,England
+Bradwell,20.5,51.7098,0.821,England
+Cour Wind Farm,20.5,55.6807,-5.4849,Scotland
+Wandylaw,20.5,55.5196,-1.7642,England
+Llanbabo Wind Farm,20.4,53.3544,-4.4656,Wales
+Llyn Alaw,20.4,53.3534,-4.4379,Wales
+Craigengelt,20.0,56.0543,-4.0497,Scotland
+Carland Cross RP,20.0,50.3509,-5.0306,England
+Screggagh,20.0,54.4624,-7.3329,Northern Ireland
+Pant y wal extension,20.0,51.5872,-3.522,Wales
+Langford Wind Farm,20.0,52.059,-0.2453,England
+Hunter's Hill,20.0,54.439,-7.3415,Northern Ireland
+Burton Wold Windfarm,20.0,52.3608,-0.6431,England
+Stags Holt,20.0,52.5698,0.1233,England
+Land approx 75m South of 141,20.0,54.6863,-7.0886,Northern Ireland
+Penny Hill Lane,19.8,53.3834,-1.2975,England
+Artfield Fell,19.5,54.9704,-4.7746,Scotland
+An Suidhe,19.3,56.2187,-5.2194,Scotland
+Pearie Law,19.2,55.8205,-3.5624,Scotland
+Slieve Divena Phase 2 Wind Farm,18.8,54.5086,-7.1064,Northern Ireland
+Tangy,18.7,55.4953,-5.6666,Scotland
+North Steads Wind Farm,18.5,55.265,-1.6248,England
+Wathegar 2 Wind Farm,18.5,58.4352,-3.2159,Scotland
+Batsworthy Cross,18.45,50.9717,-3.6891,England
+Glenconway,18.4,54.976,-7.0296,Northern Ireland
+Kildrummy,18.4,57.2253,-2.7029,Scotland
+KELLAS WIND FARM,18.4,57.5677,-3.396,Scotland
+Wether Hill,18.2,55.2231,-4.0452,Scotland
+Llynfi Renewable Energy Park  Land at Mynydd Caerau,18.0,51.6449,-3.6211,Wales
+Wardlaw Wood,18.0,55.7225,-4.7895,Scotland
+Withernwick,18.0,53.8457,-0.1726,England
+Millour Hill Community Windfarm (Re-submission),18.0,55.7307,-4.775,Scotland
+Lochluichart (Extension),18.0,57.6801,-4.8414,Scotland
+Den Brook,18.0,50.7801,-3.8666,England
+Edintore Wind Farm,18.0,57.5057,-2.9625,Scotland
+Altaveedan Wind Farm,17.9,55.0847,-6.2578,Northern Ireland
+Tullo,17.5,56.9639,-2.2108,Scotland
+Fforch Nest Wind Farm pt2,17.5,51.6065,-3.496,Wales
+Turncole,17.5,51.6515,0.8678,England
+Dun Law 1,17.16,55.8065,-2.846,Scotland
+Roos,17.1,53.7518,-0.0697,England
+Meall an Tuirc Wind Farm,17.0,57.71,-4.427,Scotland
+Callagheen,16.9,54.4178,-8.093,Northern Ireland
+Carno 'A' Wind Farm,16.8,52.5423,-3.5792,Wales
+Boyndie Airfield,16.7,57.6653,-2.639,Scotland
+Bryn Du,16.4,52.4147,-3.707,Wales
+Gayton Le Marsh Wind Farm,16.4,53.3626,0.166,England
+Cotton Farm,16.4,52.2615,-0.1952,England
+Bishopthorpe,16.4,53.5099,-0.0007,England
+Yelvertoft,16.4,52.3748,-1.1511,England
+Boyndie,16.3,57.6607,-2.6518,Scotland
+Hare Hill 2,16.15,55.3628,-4.1263,Scotland
+Shantavny Scotch,16.1,54.4766,-7.09,Northern Ireland
+Coldham,16.0,52.5972,0.0951,England
+Caton Moor Windfarm Repowering,16.0,54.0698,-2.654,England
+Bagmoor,16.0,53.6277,-0.6672,England
+Langhope Rig,16.0,55.4707,-2.9399,Scotland
+Coldham,16.0,52.603,0.1149,England
+Glass Moor,16.0,52.5186,-0.1088,England
+Knabs Ridge,16.0,53.999,-1.6496,England
+Church Hill,16.0,54.654,-7.7128,Northern Ireland
+Earlseat,16.0,56.1737,-3.0813,Scotland
+Fen Farm,16.0,53.4233,0.069,England
+Deeping,16.0,52.7326,-0.2257,England
+Coal Clough RP,16.0,53.7497,-2.15,England
+Deucheran Hill,15.75,55.6293,-5.544,Scotland
+Bowbeat (Roughside),15.6,55.7117,-3.1336,Scotland
+Carno 'A'and 'B' Wind Farm  (Extension),15.6,52.5423,-3.5792,Wales
+Hagshaw Hill 1,15.6,55.5553,-3.9201,Scotland
+Bowbeat (Emly Bank),15.6,55.7117,-3.1336,Scotland
+Carscreugh Renewable Energy Park,15.3,54.8591,-4.728,Scotland
+Cemmaes,15.3,52.6579,-3.6721,Wales
+Cemmaes 'C' Wind Farm,15.3,52.6399,-3.6743,Wales
+Clachan Flats,15.03,56.2881,-4.9429,Scotland
+Garves Mountain Farm,15.0,55.0018,-6.5649,Northern Ireland
+Wingates,15.0,55.2753,-1.7964,England
+Crockagarran,15.0,54.5502,-7.0168,Northern Ireland
+Crockandun,15.0,54.7395,-6.7719,Northern Ireland
+Curryfree Wind Farm,15.0,54.9293,-7.3167,Northern Ireland
+Cnoc Donn Arnicle,15.0,55.58,-5.5681,Scotland
+Gortfinbar,15.0,54.544,-7.0197,Northern Ireland
+Ora More,15.0,54.3385,-7.8959,Northern Ireland
+Jacks Lane,15.0,52.8841,0.6874,England
+Black Law Extension - 1b,15.0,55.7622,-3.7626,Scotland
+Kingsburn,15.0,56.089,-4.1231,Scotland
+Nutberry,15.0,55.5995,-3.9216,Scotland
+Molly Mountain,15.0,54.1979,-7.6365,Northern Ireland
+Mynydd Clogau,14.5,52.5784,-3.4285,Wales
+New Albion Wind Farm,14.4,52.4502,-0.7554,England
+North Pickenham,14.4,52.6292,0.7321,England
+Burton Wold Wind Farm - Northern Extension (resubmission),14.4,52.3616,-0.6518,England
+Tullymurdoch Wind Farm,14.4,56.6549,-3.3134,Scotland
+Bankend Rig,14.3,55.5783,-4.1342,Scotland
+Whitemill Wind Farm,14.0,52.5926,0.1406,England
+Walkway,14.0,54.6636,-1.3969,England
+Grange,14.0,52.7506,0.1662,England
+Pates Hill,14.0,55.8164,-3.6113,Scotland
+Kiln Pit Hill,14.0,54.886,-1.9144,England
+Milton Keynes Wind Farm,14.0,52.1328,-0.6865,England
+Crystal Rig 3,13.8,55.9264,-2.5345,Scotland
+Cregganconroe,13.8,54.6226,-6.9791,Northern Ireland
+Ewe Hill I,13.8,55.1071,-3.3339,Scotland
+Eglish Mountain,13.8,54.8838,-7.2136,Northern Ireland
+Seegronan,13.8,54.6333,-6.3,Northern Ireland
+Pentland Road,13.8,58.2572,-6.5108,Scotland
+Inishative,13.8,54.5669,-7.0096,Northern Ireland
+Carn Hill,13.8,54.7313,-5.9118,Northern Ireland
+Crook Hill (Revised Application - Calderdale MBC) 1 of 2,13.6,53.6681,-2.1117,England
+Hare Hill,13.2,55.3628,-4.1263,Scotland
+Hallburn Farm (resubmission),13.2,55.0096,-2.9153,England
+Boulfruich,13.0,58.2999,-3.4434,Scotland
+Hunterston Test Centre,13.0,55.736,-4.888,Scotland
+Todmorden,12.5,53.7006,-2.159,England
+Red Gap Moor Wind Farm,12.5,54.6468,-1.3206,England
+Gordonstown,12.5,57.4619,-2.4828,Scotland
+Crockdun,12.5,54.5689,-7.0494,Northern Ireland
+Kelmarsh Wind Farm (Resubmission),12.5,52.4028,-0.9598,England
+Chelveston Renewable Energy Park Wind Farm (East Northamptonshire),12.5,52.3012,-0.5366,England
+Watford Lodge,12.5,52.3265,-1.1069,England
+Muirhall,12.3,55.7669,-3.5858,Scotland
+Winwick,12.3,52.3657,-1.0622,England
+Dummuie,12.3,57.4511,-2.6915,Scotland
+Sober Hill,12.3,53.8349,-0.5967,England
+Grange Resubmission,12.3,53.6379,-0.7001,England
+Rhodders,12.3,56.2042,-3.7824,Scotland
+Goonhilly Downs Wind Farm,12.09,50.0504,-5.2002,England
+Gunfleet Sands 3,12.0,51.703,1.1919,England
+Gedney Marsh,12.0,52.8362,0.1068,England
+Armistead Wind Farm,12.0,54.276,-2.6388,England
+Middleton,12.0,55.7751,-4.3426,Scotland
+Tod Hill Farm Wind Turbines,12.0,56.0325,-3.8621,Scotland
+Methlick Farmers Wind Energy Project,12.0,57.4276,-2.2431,Scotland
+Glass Moor 2,12.0,52.5186,-0.1088,England
+Tallentire,12.0,54.7069,-3.3595,England
+Barmoor,12.0,55.6373,-2.0251,England
+Cloonty Wind Farm,12.0,55.1185,-6.3958,Northern Ireland
+Mynydd Portref Wind Farm extension,12.0,51.5604,-3.4496,Wales
+Monnaboy Wind Farm,12.0,54.9791,-7.1341,Northern Ireland
+Moor House Wind Farm (resubmission),12.0,54.5746,-1.4972,England
+Spaldington,11.75,53.7952,-0.7998,England
+Moel Maelogen A Phase 2,11.7,53.1363,-3.725,Wales
+Altahullion Extension,11.7,54.9626,-7.0341,Northern Ireland
+Furness Wind Farm/High Winds (Harlock Repowering),11.5,54.2091,-3.1476,England
+Upper Holton Wind Farm,11.5,52.3665,1.5311,England
+Teiges,11.0,54.3031,-7.3985,Northern Ireland
+Allt Dearg Wind Farmers LLP,10.8,55.9334,-5.4774,Scotland
+Wharrels Hill Wind Farm,10.4,54.7231,-3.2746,England
+Sancton Hill Wind Farm,10.384,53.8451,-0.6099,England
+Boardinghouse Wind Farm,10.3,52.5351,0.0606,England
+Hook Moor,10.3,53.8119,-1.3355,England
+Stonish Hill Re-submission (Bilsthorpe),10.3,53.1511,-1.0146,England
+Denzell Downs Windfarm,10.2615,50.4659,-4.9615,England
+St Breock,10.261,50.4956,-4.8213,England
+Earls Hall Farm,10.25,51.8092,1.1109,England
+Butterwick Moor Circuit 2,10.25,54.6652,-1.375,England
+Butterwick Moor Circuit 1,10.25,54.6652,-1.375,England
+Reaps Moss Wind Farm (resubmitted),10.2,53.7002,-2.1671,England
+Meikle Carewe,10.2,57.0188,-2.2783,Scotland
+Mynydd Gorddu,10.2,52.4663,-3.971,Wales
+Burton Pidsea (Wadworth Hill) Wind Farm,10.2,53.7492,-0.1135,England
+Woolley Hill,10.0,52.3398,-0.308,England
+Glenurquhart and Strathglass Wind Farm project,10.0,57.2791,-4.7511,Scotland
+Spurness Extension,10.0,59.1893,-2.6925,Scotland
+Cairnborrow - resubmission,10.0,57.4639,-2.8992,Scotland
+Wolf Bog,10.0,54.8043,-6.0806,Northern Ireland
+Bryn Titli,10.0,52.3672,-3.5656,Wales
+Lilbourne Wind Farm,10.0,52.3942,-1.1669,England
+Brockaghboy Wind Farm - extension,10.0,54.8991,-6.8692,Northern Ireland
+Chelveston Renewable Energy Park Wind Farm (Bedford),10.0,52.3076,-0.5373,England
+Carn Vean,10.0,50.1799,-5.1875,England
+Millennium Extension,10.0,57.1502,-4.8912,Scotland
+Craig Wind Farm,10.0,55.1641,-3.069,Scotland
+Fforch Nest Wind Farm pt1,10.0,51.611,-3.4947,Wales
+Wathegar wind farm,10.0,58.4393,-3.2257,Scotland
+Beatrice Demonstrator,10.0,58.2528,-2.8884,Scotland
+Achlachan Wind Farm,10.0,58.4489,-3.4546,Scotland
+Port of Liverpool,10.0,53.4496,-3.005,England
+Tullo Wind Farm South (Ext.),10.0,56.8274,-2.4049,Scotland
+Westfield,9.8,56.1431,-3.2569,Scotland
+Lochelbank,9.6,56.3054,-3.4329,Scotland
+Bambers Farm,9.6,53.3213,0.2384,England
+Hill of Tillymorgan (Kirkton Farm) Wind turbines (resubmission),9.6,57.3441,-2.6104,Scotland
+Bears Down,9.6,50.4703,-4.9556,England
+Coal Clough Wind Farm,9.6,53.7497,-2.15,England
+Mynydd Portref,9.35,51.5564,-3.4597,Wales
+Llangwyryfon,9.35,52.3069,-4.0292,Wales
+Welton Of Creuchies,9.2,56.637,-3.2794,Scotland
+Wern Ddu Wind Farm,9.2,53.0255,-3.4059,Wales
+Delabole (Repowering),9.2,50.6378,-4.7053,England
+Port of Tilbury,9.2,51.4573,0.3368,England
+Ovenden Moor,9.2,53.7708,-1.9408,England
+Glenbuck,9.2,55.0101,-6.4124,Northern Ireland
+Lochend  Wind Farm,9.2,58.5951,-3.2629,Scotland
+NEILSTON WIND FARM,9.2,55.7541,-4.4667,Scotland
+Thornog Windfarm,9.2,54.6064,-7.5596,Northern Ireland
+Thornog Windfarm Extension,9.2,54.6064,-7.5596,Northern Ireland
+Hellrigg,9.2,54.8533,-3.3475,England
+Land at Overside and Greenwellheads Farms,9.2,57.5822,-1.8993,Scotland
+Dalby,9.2,52.8065,-1.0343,England
+Galsworthy,9.2,50.9187,-4.2715,England
+Balmurrie Fell Wind Farm,9.1,54.8725,-4.5165,Scotland
+Out Newton,9.1,53.6689,0.0994,England
+Bin Mountain Wind Farm,9.0,54.6414,-7.6054,Northern Ireland
+Bendealt Wind Farm  Highland,9.0,57.7055,-4.4267,Scotland
+Torrance Farm,9.0,55.8718,-3.7461,Scotland
+Point Wind / Beinn Ghrideag Farm,9.0,58.2079,-6.4807,Scotland
+Avonmouth Port - extension,9.0,51.5029,-2.6988,England
+Taff Ely,9.0,51.5694,-3.4648,Wales
+Hawton Wind Farm,9.0,53.0482,-0.8142,England
+Tappaghan Extension,9.0,54.5471,-7.6956,Northern Ireland
+Lindhurst,9.0,53.1175,-1.1516,England
+Whittlesey,9.0,52.558,-0.1719,England
+Bessy Bell 2,9.0,54.705,-7.4265,Northern Ireland
+Airfield Farm (Podington) (Resubmission),8.6,52.2363,-0.6089,England
+Park Spring,8.55,53.574,-1.4021,England
+Drumduff,8.5,55.9043,-3.779,Scotland
+Sisters,8.4,55.2499,-1.6182,England
+Beinn Ghlas,8.4,56.3823,-5.2977,Scotland
+Parc Cynog Extension,8.4,51.7592,-4.5337,Wales
+Muirhall South,8.3,55.7584,-3.6055,Scotland
+Ramsey 2 Wind Farm,8.2032,52.4681,-0.1224,England
+Low Spinney,8.2,52.5024,-1.1792,England
+Withernwick extension,8.2,53.859,-0.1656,England
+Barlockhart Moor,8.2,54.8657,-4.7879,Scotland
+Avonmouth Wind Power,8.2,51.5115,-2.6735,England
+Chiplow,8.2,52.8569,0.6908,England
+Carsington,8.2,53.0845,-1.6336,England
+Wear Point,8.2,51.7021,-4.9965,Wales
+Port of Sheerness Wind Farm Ltd,8.2,51.443,0.7479,England
+Broomhill,8.0,54.7502,-1.7607,England
+Lambs Hill,8.0,54.5462,-1.3263,England
+Langley,8.0,54.8237,-1.6758,England
+Marr Windfarm,8.0,53.533,-1.2397,England
+Mynydd Brombil,8.0,51.583,-3.7457,Wales
+Hampole Wind Farm,8.0,53.5766,-1.255,England
+Lough Hill,7.8,54.6343,-7.6052,Northern Ireland
+Hagshaw Hill (S15) Wind Farm  Lanarkshire,7.8,55.5554,-3.9203,Scotland
+St John Hill,7.7,56.8935,-2.2724,Scotland
+Tullo Wind Farm North Extension (Shiels Wind Farm),7.5,56.844,-2.4101,Scotland
+Shepham Lane (Resubmission),7.5,50.8295,0.2709,England
+GlaxoSmithKline Wind Project,7.5,55.5979,-4.6339,Scotland
+Blackstone Edge,7.5,53.5433,-1.7062,England
+Lairg Wind Farm,7.5,58.0027,-4.3487,Scotland
+BROWNIELEYS - 3 WIND TURBINES,7.5,56.8399,-2.3791,Scotland
+Blantyre Muir Wind Farm extension,7.5,55.7416,-4.09,Scotland
+Burton Wold Wind Farm South,7.5,52.3536,-0.6565,England
+Crockbaravally Wind Farm,7.5,54.553,-7.0477,Northern Ireland
+Heysham South Wind Farm,7.5,54.0342,-2.865,England
+Tedder Hill,7.5,53.7523,-0.0265,England
+Dunsland Cross Wind Farm,7.5,50.8079,-4.2597,England
+Far Marsh Farm (Resubmission),7.5,53.6775,-0.1141,England
+Lendrum's Bridge Extension,7.3,54.3938,-7.1489,Northern Ireland
+Ardoch and Over Enoch Wind Farm (Ardoch),7.2,55.72,-4.2537,Scotland
+M1 Wind Farm,7.2,52.1617,-0.8617,England
+Potato Pot,7.2,54.6027,-3.5031,England
+Altamuskin Extension,7.1,54.5128,-7.1113,Northern Ireland
+Altamuskin,7.1,54.5222,-7.0946,Northern Ireland
+Levenmouth demonstration turbine (Fife Energy Park),7.0,56.1607,-2.958,Scotland
+Shielburn Farm,6.9,57.4998,-2.542,Scotland
+Slieveglass,6.9,54.6355,-7.5692,Northern Ireland
+Glenbuck II,6.9,55.0101,-6.4124,Northern Ireland
+Alveston Wind Park,6.9,51.5723,-2.4999,England
+Auchadaduie Wind Farm,6.9,55.5447,-5.6602,Scotland
+Eshmore,6.9,54.5506,-6.943,Northern Ireland
+Deuchries,6.9,57.5907,-2.6157,Scotland
+Hoprigshiels Community Wind Farm,6.9,55.9207,-2.3915,Scotland
+Strath of Brydock,6.9,57.6262,-2.5811,Scotland
+Hill of Fiddes,6.9,57.3109,-2.1096,Scotland
+Hill of Auquhirie,6.9,56.9552,-3.1772,Scotland
+Clentrie Wind Farm (Gevens),6.9,56.1177,-3.2526,Scotland
+Hill of Skilmafilly Cloffrickford (Denmore) Wind Farm,6.9,57.4535,-2.1647,Scotland
+Spicer Hill Wind Farm,6.9,53.5368,-1.6922,England
+Lochcarnan Community Windfarm,6.9,57.2337,-7.3479,Scotland
+Jacksbank Wind Farm (Glenbervie),6.8,56.9399,-2.3866,Scotland
+Muirhall Extension,6.8,55.7584,-3.6055,Scotland
+Cold Northcott,6.6,50.6455,-4.5467,England
+Fairfield,6.5,54.5788,-3.5204,England
+Lambrigg,6.5,54.3363,-2.6351,England
+Royd Moor,6.5,53.5322,-1.6696,England
+Westmill Wind Farm,6.5,51.6158,-1.6661,England
+Penrhys Wind Farm/Ferndale Power Factory,6.4,51.6511,-3.4512,Wales
+Ark Hill,6.4,56.5709,-3.0481,Scotland
+Millour Hill Community Windfarm (Extension) resubmission,6.4,55.7358,-4.7809,Scotland
+South Sharpley Wind Farm,6.2304,54.8404,-1.4022,England
+Burnthouse Farm,6.21,52.5373,-0.0337,England
+Achairn,6.2,58.4385,-3.2015,Scotland
+Common Barn Wind Farm,6.2,52.2773,-0.2877,England
+Westnewton,6.2,54.7795,-3.3463,England
+Flimby,6.15,54.6871,-3.514,England
+Carcant Wind Farm,6.0,55.7648,-3.0176,Scotland
+Srondoire Community Wind Farm,6.0,55.9341,-5.4805,Scotland
+St Fergus Moss Wind Farm,6.0,57.572,-1.9111,Scotland
+Boundary Lane,6.0,54.8478,-1.9282,England
+Seamer Windfarm - Stockton on Tees,6.0,54.4942,-1.2585,England
+Hameldon Hill Extension,6.0,53.771,-2.3062,England
+Ranson Moor (phase 1),6.0,52.5127,0.0314,England
+Llynfi Afan Renewable Energy Park,6.0,51.6427,-3.6147,Wales
+Tangy Wind Farm Extension/Tangy 2,6.0,55.4786,-5.5305,Scotland
+Hazlehead,6.0,53.5316,-1.7312,England
+Lochhead,6.0,55.6959,-3.9823,Scotland
+Ardrossan Extension,6.0,55.6439,-4.8061,Scotland
+Winscales Moor,6.0,54.6423,-3.4968,England
+Avonmouth Port,6.0,51.5166,-2.7027,England
+Lendrum's Bridge,5.9,54.3927,-7.1834,Northern Ireland
+Torrance Farm Wind Park Extension,5.7,55.8766,-3.7452,Scotland
+Trysglwyn,5.6,53.3748,-4.3465,Wales
+High Volts RO,5.5,54.6936,-1.3003,England
+Oldside Wind Farm,5.4,54.6596,-3.5564,England
+Dyffryn Brodyn,5.4,51.9112,-4.5907,Wales
+Forss Extension,5.2,58.5927,-3.5259,Scotland
+High Hedley II,5.2,54.7637,-1.7575,England
+Hill of Lybster (Extension),5.2,58.6024,-3.6881,Scotland
+Clochnahill Wind Farm,5.2,56.9335,-2.2906,Scotland
+Trimdon,5.2,54.7204,-1.4426,England
+Southern Law,5.2,54.7222,-1.4349,England
+Pogbie Wind Farm 1,5.1,55.8218,-2.833,Scotland
+Owenreagh Extension,5.1,54.8066,-7.3341,Northern Ireland
+Newton Down,5.0,51.5022,-3.669,Wales
+Bessy Bell 1,5.0,54.704,-7.4405,Northern Ireland
+Betty Hill,5.0,58.5356,-4.1947,Scotland
+Solutia,5.0,51.5666,-2.9626,Wales
+Corkey,5.0,55.0436,-6.2873,Northern Ireland
+Kinegar Quarry (resubmission),5.0,55.9348,-2.3637,Scotland
+Melton Waste Park (resubmission),5.0,53.7172,-0.5336,England
+Elliot's Hill,5.0,54.7389,-6.119,Northern Ireland
+Slieve Rushen Phase 1 Wind Farm,5.0,54.1903,-7.6284,Northern Ireland
+House O'Hill,5.0,57.6219,-2.0425,Scotland
+Humphrey Group,5.0,52.3367,1.1266,England
+Ryder Point Quarry Wind Turbines,5.0,53.0916,-1.6214,England
+Owenreagh Wind Farm,5.0,54.8097,-7.339,Northern Ireland
+Burgar Hill,5.0,59.1176,-3.1492,Scotland
+Rigged Hill,5.0,55.0219,-6.8198,Northern Ireland
+Avonmouth Port II,5.0,51.5383,-2.6739,England
+Corby Knowe,5.0,54.7902,-6.1778,Northern Ireland
+Derby Sewage Treatment Works,5.0,52.9081,-1.4131,England
+Brackagh Quarry,4.98,54.8112,-6.7082,Northern Ireland
+Hill of Lybster,4.9,58.6024,-3.6881,Scotland
+Bambers,4.8,53.3213,0.2384,England
+Pogbie Wind Farm 2,4.8,55.8395,-2.8421,Scotland
+Kirkby Moor,4.8,54.2575,-3.1357,England
+Mynydd Y Gwrhyd Windfarm (resubmission),4.7,51.7784,-3.8472,Wales
+National Wind Turbine Test Site,4.7,55.6907,-4.2844,Scotland
+Lowca Wind Farm,4.7,54.5974,-3.571,England
+Ystgellog Farm Wind Farm,4.6,53.3938,-4.4003,Wales
+Far Old Park Farm Wind Farm,4.6,54.1839,-3.1814,England
+Droop Hill Wind Farm x,4.6,56.9229,-2.4007,Scotland
+Clondermot Turbines,4.6,54.9679,-7.3129,Northern Ireland
+Standford Hill,4.6,51.395,0.8509,England
+Muirake,4.6,57.6114,-2.7244,Scotland
+Mossmorran,4.6,56.0905,-3.3177,Scotland
+Yonderton Wind Cluster,4.6,57.587,-2.4166,Scotland
+Milton of Fisherie Wind Cluster,4.6,57.6204,-2.4191,Scotland
+Strath of Brydock,4.6,57.6262,-2.5811,Scotland
+Ballymena,4.6,54.8795,-6.2332,Northern Ireland
+The Michelin Tyre Factory - Ballymena,4.6,54.8728,-6.1986,Northern Ireland
+Greenhill Croft,4.6,57.5946,-2.2011,Scotland
+Haddo,4.6,57.4287,-2.3076,Scotland
+Brotherton (formerly Paul Matthew Hill wind turbines),4.6,56.8147,-2.3718,Scotland
+Newton Marsh Wind Project,4.6,53.5093,0.009,England
+Woodlands Barton Wind Project,4.6,50.4253,-4.8141,England
+Netherton of Windyhills,4.6,57.6027,-2.8559,Scotland
+Four Burrows,4.5,50.3039,-5.1414,England
+New Barn Farm - Burnley,4.5,53.7732,-2.3034,England
+North Yell Wind Farm (Garth Community Wind Farm),4.5,60.6661,-1.0052,Scotland
+Loscar,4.5,53.3145,-1.236,England
+Little Byth,4.5,57.607,-2.2901,Scotland
+Keith Hill (resubmission),4.5,55.8173,-2.8255,Scotland
+Four Burrows Wind Farm,4.5,50.2889,-5.1374,England
+Ardoch and Over Enoch Wind Farm (Over Enoch),4.3,55.7102,-4.2521,Scotland
+Hammar's Hill,4.3,59.0957,-3.0727,Scotland
+Siddick Wind Farm,4.2,54.6741,-3.543,England
+Orchard End Windfarm,4.1044,53.9001,-2.8657,England
+Great Eppleton (ex NFFO),4.1,54.8273,-1.4272,England
+Great Eppleton RO,4.1,54.8273,-1.4272,England
+Wind Farm Africa Alive,4.1,52.4148,1.7028,England
+High Haswell Wind Farm,4.06,54.7875,-1.4312,England
+French Farm,4.025,52.6635,-0.1043,England
+Greendykeside,4.0,55.912,-3.9032,Scotland
+Greencroft Estate Turbines,4.0,54.8497,-1.7487,England
+Nissan Wind Farm,4.0,54.9139,-1.4808,England
+M1 J18 Wind Turbines,4.0,52.3495,-1.1577,England
+Burnfoot Hill Extension,4.0,56.2154,-3.7689,Scotland
+Garlenick,4.0,50.3069,-4.8851,England
+Oakdale,4.0,51.6869,-3.1714,Wales
+Seamer Wind Farm - Hambleton,4.0,54.4959,-1.2624,England
+Workington (Eastman),4.0,54.6712,-3.5401,England
+Great Orton,4.0,54.8715,-3.0767,England
+Ranson Moor Wind Farm (Phase 2),4.0,52.5106,0.0373,England
+North Pickenham Airfield,4.0,52.6256,0.7335,England
+Middle Balbeggie,4.0,56.1537,-3.1645,Scotland
+Dundee,4.0,56.4836,-2.8938,Scotland
+East Youlstone,4.0,50.9173,-4.4465,England
+MSD Cramlington,4.0,55.1035,-1.6222,England
+Pen Bryn Oer Wind Farm,4.0,51.7749,-3.2759,Wales
+Great Orton,3.96,54.8706,-3.072,England
+Braich Ddu,3.9,52.5951,-3.9576,Wales
+Arnish Moor,3.9,58.1766,-6.4383,Scotland
+High Pow,3.9,54.7895,-3.1912,England
+Blaen Bowi Wind Farm,3.9,51.9971,-4.4413,Wales
+Bilbster,3.9,58.4488,-3.2498,Scotland
+Burradale Hill,3.7,60.1648,-1.2361,Scotland
+Parc Cynog,3.6,51.7569,-4.5297,Wales
+Weston Airfield Wind Turbines,3.6,52.6953,1.0915,England
+Haverigg 3,3.4,54.204,-3.3245,England
+Blyth Harbour Wind Farm (re-power),3.4,55.1205,-1.4906,England
+Castle Pill - Repowering,3.2,51.72,-5.0128,Wales
+St Johns Wells Wind Cluster Extension,3.2,57.4182,-2.3353,Scotland
+Skelmonae Wind Farm,3.2,57.4208,-2.1898,Scotland
+Otterham Down Wind Farm (Resubmission),3.2,50.6849,-4.6103,England
+Seaforth,3.0,53.4652,-3.0393,England
+Energy Works Hull - Wind Turbine,3.0,53.7585,-0.3304,England
+Cathkin Braes,3.0,55.7971,-4.2153,Scotland
+Gremista Wind Farm,3.0,60.1924,-1.1671,Scotland
+Croda Chemicals Europe,3.0,53.6823,-1.0072,England
+Holmside,2.75,54.8471,-1.6776,England
+Hare Hill RO,2.75,54.7616,-1.4151,England
+Hare Hill (B),2.7,54.7616,-1.4151,England
+Rothiesholm,2.7,59.0973,-2.6601,Scotland
+Bu Farm,2.7,59.0973,-2.6601,Scotland
+Loch Sminig Wind Project,2.7,58.3836,-6.493,Scotland
+Advanced Manufacturing Research Centre,2.6,53.3876,-1.3779,England
+High Sharpley,2.6,54.8403,-1.3375,England
+Hafoty Ucha '2' and '3' Wind Turbine,2.6,52.9962,-3.5883,Wales
+Woodlands Wind Farm,2.6,55.6333,-3.9105,Scotland
+Hollies,2.6,53.143,0.2411,England
+Darracott Moor,2.6,50.9299,-4.513,England
+Moel Maelogen A,2.6,53.1363,-3.725,Wales
+Ben Aketil Extension,2.6,57.4298,-6.4583,Scotland
+Cairnmore Farm,2.6,57.3153,-2.8137,Scotland
+Hill of Easterton,2.5,57.3761,-2.3933,Scotland
+Maesgwyn Wind Farm - extension,2.5,51.7406,-3.6442,Wales
+Nash Waste Water Treatment Works Turbine,2.5,51.5511,-2.9591,Wales
+GlaxoSmithKline Wind Project (Turbine 4),2.5,55.5929,-4.6182,Scotland
+Severn Trent STW,2.5,52.698,-1.1179,England
+Crockagarron Ext,2.5,54.5516,-7.009,Northern Ireland
+Crossness Sewage Works Turbine,2.5,51.5022,0.1421,England
+Craig Wind Farm (Extension),2.5,54.8685,-5.0871,Scotland
+Corkey Wind Farm Extension (Resubmission),2.5,55.0445,-6.2797,Northern Ireland
+Harlock Hill Wind Farm,2.5,54.2049,-3.1467,England
+Newthorpe Wind Turbine,2.5,52.9988,-1.2979,England
+Damhead Farm,2.5,55.8539,-3.9335,Scotland
+Crimp,2.43,50.9119,-4.4881,England
+St John's Well,2.4,57.4266,-2.3252,Scotland
+Upper Ardgrain Wind Farm,2.4,57.4064,-2.0598,Scotland
+High Hedley I,2.4,54.7637,-1.7575,England
+West Knock Wind Cluster,2.4,57.4938,-2.0268,Scotland
+Rosehill Wind Turbines,2.4,56.055,-3.8281,Scotland
+LADEHEAD FARM - WIND TURBINES,2.4,55.6495,-3.9221,Scotland
+Auchinderran Wind Farm,2.4,57.5814,-2.6468,Scotland
+Brockholes Wind Cluster,2.4,55.8666,-2.2879,Scotland
+Gawnsmoss Cluster,2.4,57.6223,-2.613,Scotland
+Plascow wind cluster (resubmission),2.4,54.9563,-3.7602,Scotland
+Mains of Hatton,2.4,57.6153,-2.0667,Scotland
+Castle of Auchry Farm,2.4,57.2828,-2.4477,Scotland
+Gairnieston Farm,2.3,57.5936,-2.424,Scotland
+G24 Innovations Turbine,2.3,51.5067,-3.1042,Wales
+Courtstone Wind Turbine,2.3,57.392,-2.261,Scotland
+Denhill,2.3,57.4112,-2.341,Scotland
+Tow Law,2.3,54.7638,-1.8228,England
+Sibelco Brassington,2.3,53.0909,-1.6284,England
+Land near Ventonteague (Resubmission),2.3,50.3208,-5.0556,England
+Mawdesley Moss,2.3,53.6335,-2.7803,England
+Bogenlea Farm,2.3,57.5663,-2.2999,Scotland
+ANP Newport Wind Turbine,2.3,51.5559,-2.9738,Wales
+Thorfinn Wind Farm - NM2000,2.3,59.109,-3.1404,Scotland
+Wind Turbine 1,2.3,54.6879,-6.0196,Northern Ireland
+Bewick Drift,2.3,55.2152,-1.5572,England
+Ness point Wind Turbine 1,2.3,52.4804,1.761,England
+Dagenham,2.3,51.5187,0.1508,England
+Burgar Hill (land Near)  Evie,2.3,59.1176,-3.1492,Scotland
+Mornflake Oats Wind Turbine,2.3,57.6599,-2.6462,Scotland
+Beckton Sewage Treatment Works,2.2,51.5256,0.0799,England
+The Rosti Factory,2.2,55.7247,-3.9606,Scotland
+Rodbaston,2.052,52.7024,-2.1172,England
+Celcon Blocks Ltd,2.0,53.677,-1.0841,England
+West Hill  Flotta,2.0,58.827,-3.1231,Scotland
+Long Hill Road,2.0,52.5731,0.0893,England
+Nissan Motors Plant Extn,2.0,54.9139,-1.4808,England
+Goathill Quarry Turbine,2.0,56.0864,-3.3203,Scotland
+GreenPark,2.0,51.419,-0.9855,England
+Worksopp,2.0,53.2998,-1.0757,England
+Hill of Easterton Extension,2.0,57.3761,-2.3933,Scotland
+Lancaster University (wind),2.0,54.0072,-2.7795,England
+Crockbrack,2.0,54.6145,-6.9552,Northern Ireland
+Forss,2.0,58.5927,-3.5259,Scotland
+Ford Motor Company Ltd (Extension),2.0,51.5287,0.1504,England
+Shooters,2.0,51.2544,-2.5834,England
+Sharpness Docks,2.0,51.7237,-2.4829,England
+Dewlay Cheese,2.0,53.8883,-2.786,England
+Blyth T2,2.0,55.1254,-1.4952,England
+Stags Holt Extension,2.0,52.5698,0.1233,England
+Kingspan,1.8,53.2897,-3.2008,Wales
+Ramsey,1.8,52.4469,-0.1063,England
+Gallowhill,1.8,59.2766,-2.9822,Scotland
+Myres Hill,1.8,55.6919,-4.279,Scotland
+Swaffham II,1.8,52.6577,0.7007,England
+Barns of Ayre Wind Turbines (2),1.8,58.9217,-2.7156,Scotland
+Somerton,1.8,52.7099,1.6545,England
+Flotta,1.8,58.8412,-3.0973,Scotland
+Kirkheaton,1.8,55.0865,-1.989,England
+Connaught Road,1.7,54.7661,-6.3071,Northern Ireland
+Roskrow Barton,1.7,50.1773,-5.1316,England
+Upper Wheedlemont Farm,1.7,57.3233,-2.8752,Scotland
+Hill of Balquhindachy extension,1.7,57.4724,-2.241,Scotland
+The Limes Wind Turbines,1.7,53.7518,-0.2348,England
+Princes Gate Spring Water,1.6,51.772,-4.6844,Wales
+Orton Park Farm,1.6,54.869,-3.0067,England
+Easter Tolmauds,1.6,57.157,-2.6219,Scotland
+Lawrence Landfill,1.6,51.7745,-5.0008,Wales
+Myreton Crossroads,1.6,57.599,-2.8425,Scotland
+North Red Bog,1.6,57.5876,-2.0091,Scotland
+Halifax Farm,1.6,52.6398,-1.3252,England
+Newstead and Annesley Wind Turbine,1.5,53.0753,-1.2178,England
+Nethercott Farm,1.5,50.7443,-4.3354,England
+West of Rhiwfelin Fach Farm,1.5,51.5589,-3.3914,Wales
+Thorfinn Wind Farm - NM1500,1.5,59.1131,-3.1438,Scotland
+March,1.5,52.5713,0.1215,England
+Marshill Farm,1.5,55.6871,-3.9334,Scotland
+Marston Vale Country Park Wind Turbine,1.5,52.0647,-0.5354,England
+Ecotech,1.5,52.6567,0.6833,England
+Fanny House Farm/Heysham Moss,1.5,54.0379,-2.8719,England
+FMC Technologies,1.5,56.0564,-3.4466,Scotland
+F M C Land  Pitreavie Business Park,1.5,56.054,-3.4443,Scotland
+Ferneylea Farm,1.5,55.9148,-2.4178,Scotland
+Greenvale AP Wind Turbine - resubmission,1.5,52.5207,-0.0046,England
+Noble Foods,1.5,56.1641,-3.1593,Scotland
+Quarrendon Fields,1.5,51.8424,-0.836,England
+Longlands Lane,1.5,51.5633,-3.7479,Wales
+Blue Gates Farm,1.5,51.8631,1.0042,England
+Bodtegir,1.5,53.0175,-3.4988,Wales
+Boddington Reservoir,1.5,52.1742,-1.2793,England
+Bonerbo Wind Turbines (resubmission),1.5,56.2594,-2.7467,Scotland
+Southrigg,1.5,55.8711,-3.7295,Scotland
+K L Technologies Wind Turbine,1.5,52.7712,0.3857,England
+Skeddoway Farm Wind Turbine (Resubmission),1.5,56.1665,-3.1593,Scotland
+Skeddoway Farm Wind Turbine,1.5,56.1665,-3.1593,Scotland
+Wythegill,1.5,54.6741,-3.5231,England
+Craigannet Farm Wind Turbine,1.5,56.0455,-4.0685,Scotland
+Easter Melrose Wind Energy Project,1.5,57.6606,-2.4175,Scotland
+Monan Hill Wind Turbines,1.5,57.9417,-6.8318,Scotland
+Double Arches Quarry Wind Turbine,1.5,51.9519,-0.6343,England
+Severn Trent Water - Stoke Bardolph Wind Turbine,1.5,52.9758,-1.044,England
+Loftsome Bridge,1.3,53.7568,-0.9377,England
+Norton Fields Farm,1.3,52.1643,-2.1427,England
+Saltend Wind Turbine,1.3,53.7444,-0.2365,England
+Chelker Reservoir,1.3,53.9624,-1.9142,England
+The Haven,1.2,52.129,-2.3184,England
+Chelker Reservoir (Retention of Turbines),1.2,53.9624,-1.9142,England
+Haverigg Repowering (Haverigg II),1.2,54.204,-3.3245,England
+Magherafelt,1.0,54.769,-6.6477,Northern Ireland
+Sunnyside wind cluster,1.0,55.379,-3.9489,Scotland
+New Holland,1.0,58.9133,-2.8689,Scotland
+Goonabarn Farm Wind Turbines,1.0,50.3497,-4.9606,England
+PROMISED LAND FARM,1.0,53.5113,-2.7378,England
+Lodge Farm 1,1.0,51.7263,-5.0609,Wales
+East Midlands Airport,1.0,52.8262,-1.3427,England
+Moorhouse Farm,1.0,55.9039,-2.2508,Scotland
+Little Belhus Restoration Site,1.0,51.5225,0.2776,England
+Bloodhills - repowering,1.0,52.707,1.6644,England
+Yonderton Farm,1.0,57.4308,-1.9419,Scotland

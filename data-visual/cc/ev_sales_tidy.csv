@@ -1,0 +1,160 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Almost three in ten neighbourhoods in the Liverpool",
+      "City Region are among England's most deprived 10%"
+    ],
+    "subtitle": [
+      "Index of Multiple Deprivation 2025 decile for each neighbourhood (LSOA).",
+      "Darker = more deprived. Lines show the six local authorities."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 640,
+  "height": 640,
+  "projection": {
+    "type": "mercator",
+    "scale": {
+      "expr": "({'Whole region':46937,'Liverpool':130011,'Wirral':107477,'Sefton':73722,'Knowsley':122495,'St. Helens':130002,'Halton':136133})[zoomTo]"
+    },
+    "center": {
+      "expr": "({'Whole region':[-2.903,53.494],'Liverpool':[-2.913,53.401],'Wirral':[-3.079,53.366],'Sefton':[-2.993,53.568],'Knowsley':[-2.833,53.425],'St. Helens':[-2.701,53.458],'Halton':[-2.714,53.354]})[zoomTo]"
+    },
+    "translate": {
+      "expr": "[width/2, height/2]"
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "lcr_lsoa.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "properties.LSOA21CD",
+          "from": {
+            "data": {
+              "url": "lcr_imd2025.csv",
+              "format": {
+                "type": "csv",
+                "parse": {
+                  "imd_decile": "number",
+                  "imd_rank": "number"
+                }
+              }
+            },
+            "key": "lsoa_code",
+            "fields": [
+              "lsoa_name",
+              "lad_name",
+              "imd_rank",
+              "imd_decile"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 0.15
+      },
+      "encoding": {
+        "color": {
+          "field": "imd_decile",
+          "type": "quantitative",
+          "title": [
+            "IMD decile",
+            "(1 = most deprived)"
+          ],
+          "scale": {
+            "scheme": "blues",
+            "reverse": true,
+            "domain": [
+              1,
+              10
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "gradientLength": 160,
+            "values": [
+              1,
+              5,
+              10
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "lsoa_name",
+            "type": "nominal",
+            "title": "Neighbourhood"
+          },
+          {
+            "field": "lad_name",
+            "type": "nominal",
+            "title": "Local authority"
+          },
+          {
+            "field": "imd_decile",
+            "type": "quantitative",
+            "title": "Deprivation decile (1 = most deprived)"
+          },
+          {
+            "field": "imd_rank",
+            "type": "quantitative",
+            "title": "Rank in England (of 33,755)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "lcr_boroughs.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#222222",
+        "strokeWidth": 1.2
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null,
+      "clip": true
+    }
+  },
+  "params": [
+    {
+      "name": "zoomTo",
+      "value": "Whole region",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Whole region",
+          "Liverpool",
+          "Wirral",
+          "Sefton",
+          "Knowsley",
+          "St. Helens",
+          "Halton"
+        ],
+        "name": "Zoom to: "
+      }
+    }
+  ]
+}

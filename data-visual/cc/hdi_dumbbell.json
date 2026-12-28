@@ -1,0 +1,251 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Every province's human development rose since 2010,",
+      "but the gap with Jakarta barely closed"
+    ],
+    "subtitle": [
+      "HDI by province: hollow dot = 2010, filled dot = 2024."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "offset": 22
+  },
+  "width": 520,
+  "height": 470,
+  "layer": [
+    {
+      "data": {
+        "url": "hdi_by_province_tidy.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "hdi": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "(datum.year === 2010 || datum.year === 2024) && isValid(datum.hdi) && datum.province !== 'Indonesia' && datum.province !== 'Papua'"
+        },
+        {
+          "pivot": "year",
+          "value": "hdi",
+          "groupby": [
+            "province",
+            "region"
+          ]
+        },
+        {
+          "filter": "isValid(datum['2010']) && isValid(datum['2024'])"
+        },
+        {
+          "calculate": "datum['2010']",
+          "as": "hdi_2010"
+        },
+        {
+          "calculate": "datum['2024']",
+          "as": "hdi_2024"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "province",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "hdi_2024",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "labelFontSize": 11,
+            "ticks": false,
+            "domain": false
+          }
+        },
+        "color": {
+          "field": "region",
+          "type": "nominal",
+          "title": "Region",
+          "scale": {
+            "domain": [
+              "Sumatra",
+              "Java",
+              "Lesser Sunda Islands",
+              "Kalimantan",
+              "Sulawesi",
+              "Maluku Islands and Papua"
+            ],
+            "scheme": "observable10"
+          }
+        }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeWidth": 2,
+            "opacity": 0.55
+          },
+          "encoding": {
+            "x": {
+              "field": "hdi_2010",
+              "type": "quantitative",
+              "title": "Human Development Index",
+              "scale": {
+                "domain": [
+                  0.55,
+                  0.85
+                ],
+                "nice": false
+              },
+              "axis": {
+                "values": [
+                  0.55,
+                  0.6,
+                  0.65,
+                  0.7,
+                  0.75,
+                  0.8,
+                  0.85
+                ],
+                "format": ".2f",
+                "grid": true
+              }
+            },
+            "x2": {
+              "field": "hdi_2024"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": false,
+            "size": 60,
+            "strokeWidth": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "hdi_2010",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.55,
+                  0.85
+                ],
+                "nice": false
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 70,
+            "opacity": 1
+          },
+          "encoding": {
+            "x": {
+              "field": "hdi_2024",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.55,
+                  0.85
+                ],
+                "nice": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "hdi_by_province_tidy.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "hdi": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.province === 'Indonesia' && datum.year === 2024"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "rule",
+            "strokeDash": [
+              5,
+              4
+            ],
+            "color": "#333333"
+          },
+          "encoding": {
+            "x": {
+              "field": "hdi",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.55,
+                  0.85
+                ],
+                "nice": false
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -6,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#333333"
+          },
+          "encoding": {
+            "x": {
+              "field": "hdi",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.55,
+                  0.85
+                ],
+                "nice": false
+              }
+            },
+            "y": {
+              "value": 0
+            },
+            "text": {
+              "value": "Indonesia in 2024"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axisY": {
+      "grid": true,
+      "gridColor": "#f0f0f0"
+    }
+  }
+}

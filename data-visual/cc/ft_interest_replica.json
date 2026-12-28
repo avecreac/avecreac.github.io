@@ -1,0 +1,149 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#FFF1E5",
+  "width": 470,
+  "height": 300,
+  "padding": {
+    "left": 12,
+    "right": 12,
+    "top": 12,
+    "bottom": 8
+  },
+  "title": {
+    "text": [
+      "Interest on government debt in the OECD",
+      "now exceeds $2tn per year"
+    ],
+    "subtitle": [
+      "Gross interest expenditure ($tn)"
+    ],
+    "anchor": "start",
+    "fontSize": 24,
+    "fontWeight": 400,
+    "color": "#33302E",
+    "lineHeight": 30,
+    "subtitleFontSize": 15,
+    "subtitleFontWeight": 600,
+    "subtitleColor": "#66605C",
+    "subtitlePadding": 14,
+    "offset": 14,
+    "subtitleFont": "'Source Sans 3', Helvetica, Arial, sans-serif"
+  },
+  "data": {
+    "url": "interest_oecd.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "stack_order": "number",
+        "interest_usd_tn": "number"
+      }
+    }
+  },
+  "mark": {
+    "type": "bar",
+    "stroke": "#FFF1E5",
+    "strokeWidth": 0.6
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelExpr": "datum.value % 5 === 0 ? datum.value : ''",
+        "labelAngle": 0,
+        "ticks": false,
+        "domainColor": "#B2A598",
+        "labelColor": "#33302E",
+        "labelFontSize": 14,
+        "labelPadding": 8
+      },
+      "scale": {
+        "paddingInner": 0.1,
+        "paddingOuter": 0.05
+      }
+    },
+    "y": {
+      "field": "interest_usd_tn",
+      "type": "quantitative",
+      "title": null,
+      "stack": "zero",
+      "scale": {
+        "domain": [
+          0,
+          2.5
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5
+        ],
+        "grid": true,
+        "gridColor": "#DDCFC7",
+        "gridWidth": 1,
+        "domain": false,
+        "ticks": false,
+        "labelColor": "#33302E",
+        "labelFontSize": 14,
+        "labelPadding": 8,
+        "format": ".1~f"
+      }
+    },
+    "color": {
+      "field": "region",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "US",
+          "EU",
+          "UK",
+          "Canada",
+          "Japan",
+          "Australia",
+          "Other OECD"
+        ],
+        "range": [
+          "#065989",
+          "#8CD3E6",
+          "#0091C6",
+          "#BA3159",
+          "#FF73A2",
+          "#ADCE77",
+          "#DBCDC4"
+        ]
+      },
+      "legend": {
+        "orient": "top",
+        "direction": "horizontal",
+        "columns": 5,
+        "title": null,
+        "symbolType": "square",
+        "symbolSize": 170,
+        "labelFontSize": 14,
+        "labelColor": "#33302E",
+        "columnPadding": 14,
+        "rowPadding": 6,
+        "offset": 8,
+        "padding": 0
+      }
+    },
+    "order": {
+      "field": "stack_order",
+      "type": "quantitative",
+      "sort": "ascending"
+    }
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "'Source Sans 3', Helvetica, Arial, sans-serif"
+  }
+}

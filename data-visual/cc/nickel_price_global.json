@@ -3,7 +3,7 @@
   "description": "Global nickel price, monthly, IMF via FRED.",
   "title": {
     "text": "Nickel prices spiked in 2022, then settled back",
-    "subtitle": "Global price of nickel, USD per metric ton, monthly average | Source: IMF via FRED",
+    "subtitle": "Global price of nickel, USD per metric ton, monthly average",
     "anchor": "start"
   },
   "width": 600,

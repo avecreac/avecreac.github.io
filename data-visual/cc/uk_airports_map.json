@@ -1,0 +1,107 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Scotland has more airports with scheduled",
+      "flights than any other UK nation"
+    ],
+    "subtitle": [
+      "Each dot is an airport with scheduled passenger flights.",
+      "Dot size shows airport size; England is shown in grey."
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 330,
+  "height": 470,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "uk_itl1_boundaries.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#efefea",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "uk_airports.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "lat": "number",
+            "lon": "number"
+          }
+        }
+      },
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.7,
+        "opacity": 0.95
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "nation",
+          "type": "nominal",
+          "title": "Nation",
+          "scale": {
+            "domain": [
+              "Scotland",
+              "Wales",
+              "Northern Ireland",
+              "England"
+            ],
+            "range": [
+              "#4269d0",
+              "#ff725c",
+              "#3ca951",
+              "#9498a0"
+            ]
+          }
+        },
+        "size": {
+          "field": "size_class",
+          "type": "ordinal",
+          "title": "Airport size",
+          "scale": {
+            "domain": [
+              "Small",
+              "Medium",
+              "Large"
+            ],
+            "range": [
+              30,
+              80,
+              160
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

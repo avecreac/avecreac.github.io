@@ -1,0 +1,119 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "The best model predicts a province's informal",
+      "share to within about 4 points"
+    ],
+    "subtitle": [
+      "Each dot is a province in a year, predicted from spending, GRDP and farm share"
+    ],
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12
+  },
+  "width": 420,
+  "height": 420,
+  "data": {
+    "url": "cc10_predictions.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "actual": "number",
+        "predicted": "number",
+        "year": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "v": 25
+          },
+          {
+            "v": 100
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#555555",
+        "strokeDash": [
+          5,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "v",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 55,
+        "opacity": 0.6,
+        "color": "#4269d0"
+      },
+      "encoding": {
+        "x": {
+          "field": "predicted",
+          "type": "quantitative",
+          "title": "Predicted informal employment (% of workers)",
+          "scale": {
+            "domain": [
+              25,
+              100
+            ]
+          }
+        },
+        "y": {
+          "field": "actual",
+          "type": "quantitative",
+          "title": "Actual informal employment (% of workers)",
+          "scale": {
+            "domain": [
+              25,
+              100
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "year",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "actual",
+            "title": "Actual (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "predicted",
+            "title": "Predicted (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

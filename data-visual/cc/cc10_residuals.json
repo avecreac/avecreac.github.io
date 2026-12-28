@@ -1,0 +1,188 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Scatter plot of informal employment within non-farm work against household spending per person for 38 provinces in 2024, with a fitted line. Provinces far above the line have more non-farm informality than their income level predicts.",
+  "title": {
+    "text": "Which provinces have more non-farm informality than their income explains?",
+    "subtitle": [
+      "Informal share of non-farm workers against household spending per person, 2024.",
+      "Labelled provinces are furthest above or below the fitted line."
+    ],
+    "subtitleFontSize": 11,
+    "subtitleColor": "#555555",
+    "fontSize": 14,
+    "anchor": "start",
+    "offset": 10
+  },
+  "width": 560,
+  "height": 400,
+  "data": {
+    "url": "../project/data/residuals_2024.json"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "color": "#555555",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "expenditure_pc_million",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "fitted",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.flag != 'Close to what income predicts'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#999999",
+        "strokeDash": [
+          2,
+          2
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "expenditure_pc_million",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "informal_nonag",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "fitted"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 80,
+        "opacity": 0.95
+      },
+      "encoding": {
+        "x": {
+          "field": "expenditure_pc_million",
+          "type": "quantitative",
+          "title": "Household spending per person (Rp million a year, adjusted)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "informal_nonag",
+          "type": "quantitative",
+          "title": "Informal share of non-farm workers (%)",
+          "scale": {
+            "zero": false
+          }
+        },
+        "color": {
+          "field": "flag",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Above what income predicts",
+              "Close to what income predicts",
+              "Below what income predicts"
+            ],
+            "range": [
+              "#DC3220",
+              "#B0B0B0",
+              "#005AB5"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "labelLimit": 320,
+            "columns": 3,
+            "symbolType": "circle"
+          }
+        },
+        "shape": {
+          "field": "flag",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Above what income predicts",
+              "Close to what income predicts",
+              "Below what income predicts"
+            ],
+            "range": [
+              "triangle-up",
+              "circle",
+              "diamond"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "informal_nonag",
+            "title": "Non-farm informal (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "fitted",
+            "title": "Predicted by spending (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "resid",
+            "title": "Difference (points)",
+            "format": "+.1f"
+          },
+          {
+            "field": "expenditure_pc_million",
+            "title": "Spending (Rp million)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.flag != 'Close to what income predicts'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 10,
+        "color": "#222222"
+      },
+      "encoding": {
+        "x": {
+          "field": "expenditure_pc_million",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "informal_nonag",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "province",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}
