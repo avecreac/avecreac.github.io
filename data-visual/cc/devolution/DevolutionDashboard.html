@@ -38,17 +38,13 @@
 
     <div id="dashboard" class="dashboard"></div>
 
-    <p class="source">Source: Office for National Statistics, Labour market statistics time series (LMS). Seasonally adjusted. Data downloaded in a loop with this <a href="PASTE-COLAB-LINK-HERE">Google Colab notebook</a> (public link).</p>
+    <p class="source">Source: Office for National Statistics, Labour market statistics time series (LMS). Seasonally adjusted. Data downloaded in a loop with this <a href="https://colab.research.google.com/drive/1o1kccKqPp_E51le6lqNZlvIvlKrdjfOH?usp=sharing">Google Colab notebook</a> (public link).</p>
 
     <script>
-        // --- Where the data files live ---------------------------------------------------------
-        // While testing locally, use the copies in the "devolution" folder next to this page.
-        // After uploading the JSON files to GitHub, set USE_RAW to true to read the "raw" files.
-        const USE_RAW = false;
+        const USE_RAW = true;
         const RAW_BASE = "https://raw.githubusercontent.com/avecreac/avecreac.github.io/main/data-visual/cc/devolution/";
         const DATA_BASE = USE_RAW ? RAW_BASE : "devolution/";
 
-        // --- The six charts: one entry per series ----------------------------------------------
         const SERIES = [
             { file: "scotland_unemployment_rate.json",     title: "Unemployment rate",               subtitle: "% of economically active people aged 16+" },
             { file: "scotland_inactivity_rate.json",       title: "Economic inactivity rate",        subtitle: "% of people aged 16-64" },
@@ -59,7 +55,6 @@
         ];
         const COLOURS = ["#4269d0", "#efb118", "#ff725c", "#6cc5b0", "#3ca951", "#ff8ab7"];
 
-        // --- One chart specification, reused for every series ----------------------------------
         function makeSpec(series, i) {
             return {
                 "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
@@ -77,7 +72,6 @@
             };
         }
 
-        // --- The loop: write the embed once, run it for each series ----------------------------
         const dashboard = document.getElementById("dashboard");
         for (let i = 0; i < SERIES.length; i++) {
             const figure = document.createElement("figure");
